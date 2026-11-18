@@ -183,10 +183,41 @@
     .modal-body h4:first-child { margin-top: 0; }
     .modal-body p, .modal-body li { color: var(--slate); line-height: 1.6; }
     .modal-body ul { margin: 0 0 4px; padding-left: 18px; }
+    .rapport-vel { border: 1px solid var(--line-strong); border-radius: 10px; padding: 20px;
+                   background: var(--surface-alt); }
+    .rv-kop { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+              padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+    .rv-label { font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+                color: var(--seal-ink); }
+    .rv-org { font-size: 17px; font-weight: 600; margin-top: 3px; }
+    .rv-datum { font-size: 12px; color: var(--slate); white-space: nowrap; }
+    .rv-cijfers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+    .rv-cijfers b { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 22px; }
+    .rv-cijfers span { font-size: 11px; color: var(--slate); line-height: 1.35; display: block; }
+    @media (max-width: 520px) { .rv-cijfers { grid-template-columns: 1fr 1fr; } }
+    .rv-fw-rij { display: grid; grid-template-columns: 90px 1fr 42px; gap: 10px; align-items: center;
+                 font-size: 12px; margin-bottom: 7px; }
+    .rv-bar { background: var(--track); height: 6px; border-radius: 3px; overflow: hidden; }
+    .rv-bar i { display: block; height: 100%; background: var(--seal); }
+    .rv-pct { font-family: 'IBM Plex Mono', monospace; text-align: right; }
+    .rv-risico { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .rv-risico b { display: block; font-size: 13.5px; margin: 4px 0 2px; }
+    .rv-risico span { font-size: 12px; color: var(--slate); }
+    .chat-suggesties { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 14px 0 10px; }
+    .cs-label { font-size: 11.5px; color: var(--slate-soft); margin-right: 2px; }
+    .cs-knop { font: inherit; font-size: 12px; background: var(--surface-alt); color: var(--slate);
+               border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; min-height: 44px;
+               cursor: pointer; }
+    .cs-knop:hover { border-color: var(--seal); color: var(--ink); }
     .concept-strip { background: var(--seal-soft); border: 1px solid var(--seal-soft-border);
                      color: var(--seal-ink); border-radius: 8px; padding: 10px 12px; font-size: 12.5px;
                      font-weight: 600; margin-bottom: 16px; }
-    @media (max-width: 860px) { .sidebar-cta { display: none; } }
+    @media (max-width: 860px) {
+      .topbar { position: sticky; top: 0; z-index: 20; background: var(--paper);
+                padding: 10px 0; margin-bottom: 14px; }
+      .sidebar-cta { margin: 0; padding: 9px 14px; font-size: 12.5px; line-height: 20px;
+                     white-space: nowrap; align-self: center; }
+    }
 
   /* ---------- Main ---------- */
   .main { flex: 1; min-width: 0; padding: 22px 32px 60px; overflow-y: auto; }
@@ -402,10 +433,11 @@
     .sidebar { width: 100%; flex-direction: row; align-items: center; padding: 10px 8px; gap: 10px;
                position: static; height: auto; }
     /* Labels blijven zichtbaar, anders zijn Rapporten en Instellingen onvindbaar */
-    .sidebar .nav { flex-direction: row; gap: 2px; overflow-x: auto; -webkit-overflow-scrolling: touch;
-                    scrollbar-width: none; flex: 1; }
-    .sidebar .nav::-webkit-scrollbar { display: none; }
-    .sidebar .nav-item { flex-direction: column; gap: 3px; min-width: 62px; padding: 6px 4px;
+    /* Twee rijen van vier: alle acht tabbladen blijven zichtbaar, geen
+       verborgen items rechts buiten beeld. */
+    .sidebar { flex-wrap: wrap; }
+    .sidebar .nav { flex-direction: row; flex-wrap: wrap; gap: 2px; width: 100%; order: 3; }
+    .sidebar .nav-item { flex: 1 1 22%; flex-direction: column; gap: 3px; padding: 7px 4px;
                          font-size: 10.5px; text-align: center; white-space: nowrap; }
     .sidebar .nav-item span { display: block !important; }
     .sidebar .brand-name { display: none; }
@@ -448,8 +480,8 @@
         <h1 id="view-title">Overview</h1>
       </div>
       <div class="topbar-icons">
-        <span id="icon-search" aria-hidden="true"></span>
-        <span id="icon-bell" aria-hidden="true"></span>
+        
+        
         <div class="avatar" aria-hidden="true"></div>
       </div>
     </div>
@@ -509,13 +541,13 @@
             evidence: "Toegangsbeleid.pdf",
             reasoning: "Het beleid beschrijft het toekennen van toegangsrechten, maar bevat geen formeel proces voor periodieke herziening daarvan.",
             missing: ["Procedure voor periodieke toegangsreview", "Reviewfrequentie", "Verantwoordelijke eigenaar"],
-            recommendation: "Implementeer een kwartaalproces voor toegangsreview.", risk: "High"
+            recommendation: "Implementeer een kwartaalproces voor toegangsreview.", risk: "Hoog"
           },
           {
             id: "a12", title: "A.8.7 — Bescherming tegen malware.", status: "ok",
             evidence: "Endpointbescherming-overzicht.pdf",
             reasoning: "Alle endpoints draaien actuele anti-malware met centraal beheer en logging.",
-            missing: [], recommendation: "Geen actie vereist — blijf kwartaalcontroles uitvoeren.", risk: "Low"
+            missing: [], recommendation: "Geen actie vereist — blijf kwartaalcontroles uitvoeren.", risk: "Laag"
           },
           {
             id: "a17", title: "A.5.30 — ICT-gereedheid voor bedrijfscontinuïteit.", status: "missing",
@@ -526,17 +558,61 @@
           }
         ]
       },
-      { id: "gdpr", name: "GDPR / AVG", score: 82, compliant: 28, partial: 5, missing: 2, requirements: [] },
-      { id: "nis2", name: "NIS2", score: 54, compliant: 19, partial: 14, missing: 17, requirements: [] }
+      { id: "gdpr", name: "GDPR / AVG", score: 82, compliant: 28, partial: 5, missing: 2,
+        requirements: [
+          {
+            id: "g30", title: "Art. 30 — Register van verwerkingsactiviteiten.", status: "ok",
+            evidence: "Verwerkingsregister.xlsx",
+            reasoning: "Het register benoemt per verwerking het doel, de grondslag, de categorieën betrokkenen en de bewaartermijn.",
+            missing: [], recommendation: "Loop het register jaarlijks na, en bij elke nieuwe leverancier.", risk: "Laag"
+          },
+          {
+            id: "g33", title: "Art. 33 — Melden van datalekken binnen 72 uur.", status: "partial",
+            evidence: "Datalekprocedure.pdf",
+            reasoning: "De procedure beschrijft wie beoordeelt of er sprake is van een datalek, maar legt geen termijn en geen vaste meldroute naar de Autoriteit Persoonsgegevens vast.",
+            missing: ["Meldtermijn van 72 uur expliciet benoemd", "Wie meldt namens de organisatie", "Vastleggen van niet-gemelde lekken"],
+            recommendation: "Vul de procedure aan met termijn, rolverdeling en een logboek.", risk: "Hoog"
+          },
+          {
+            id: "g28", title: "Art. 28 — Verwerkersovereenkomsten met leveranciers.", status: "ok",
+            evidence: "Verwerkersovereenkomsten.pdf",
+            reasoning: "Voor de vier leveranciers die persoonsgegevens verwerken, ligt een getekende overeenkomst klaar.",
+            missing: [], recommendation: "Controleer bij elke nieuwe leverancier of een overeenkomst nodig is.", risk: "Laag"
+          }
+        ] },
+      { id: "nis2", name: "NIS2", score: 54, compliant: 19, partial: 14, missing: 17,
+        requirements: [
+          {
+            id: "n21a", title: "Art. 21 — Risicobeheersing en beveiliging van netwerken.", status: "partial",
+            evidence: "Informatiebeveiligingsbeleid.pdf",
+            reasoning: "Het beleid benoemt de maatregelen, maar de open RDP-poort op de backupserver laat zien dat de uitvoering achterloopt op het beleid.",
+            missing: ["Periodieke controle op extern bereikbare diensten", "Eigenaar per systeem"],
+            recommendation: "Sluit de RDP-poort af en leg een maandelijkse controle op externe toegang vast.", risk: "Hoog"
+          },
+          {
+            id: "n23", title: "Art. 23 — Meldplicht bij incidenten.", status: "missing",
+            evidence: null,
+            reasoning: "Er is geen vastgelegde route voor de vroegtijdige melding binnen 24 uur en het volledige bericht binnen 72 uur.",
+            missing: ["Vroegtijdige melding binnen 24 uur", "Volledige melding binnen 72 uur", "Contactgegevens van het meldpunt"],
+            recommendation: "Neem de meldtermijnen op in het incidentresponsplan.", risk: "Hoog"
+          },
+          {
+            id: "n21s", title: "Art. 21 — Beveiliging van de toeleveringsketen.", status: "missing",
+            evidence: null,
+            reasoning: "Er is geen beoordeling van leveranciers op beveiliging; het leveranciersregister ontbreekt.",
+            missing: ["Leveranciersbeleid", "Risicobeoordeling per kritieke leverancier"],
+            recommendation: "Begin bij de leveranciers die bij je systemen kunnen.", risk: "Hoog"
+          }
+        ] }
     ],
     risks: [
       { id: 1, title: "Gebrek aan periodieke toegangsreviews", score: 16, likelihood: 4, impact: 4, frameworks: ["ISO 27001", "NIS2", "GDPR"], evidence: "Toegangsbeleid.pdf", action: "Implementeer kwartaalreview van toegangsrechten.", level: "critical" },
       { id: 2, title: "Verouderde TLS-configuratie op klantportaal", score: 15, likelihood: 3, impact: 5, frameworks: ["NIS2"], evidence: "SSL-scan 14 aug", action: "Forceer TLS 1.2+ en schakel verouderde ciphers uit.", level: "critical" },
       { id: 3, title: "Incidentresponsplan is onvolledig", score: 15, likelihood: 3, impact: 5, frameworks: ["ISO 27001", "NIS2"], evidence: "Incidentresponsplan (concept)", action: "Vul het plan aan met rollen, meldtermijnen en contactgegevens.", level: "critical" },
       { id: 4, title: "Open RDP-poort op backupserver", score: 20, likelihood: 4, impact: 5, frameworks: ["NIS2", "ISO 27001"], evidence: "Poortscan", action: "Sluit poort 3389 extern af en ontsluit de server via VPN.", level: "critical" },
-      { id: 5, title: "Geen leveranciersbeoordeling supply chain", score: 10, likelihood: 2, impact: 5, frameworks: ["NIS2"], evidence: "—", action: "Stel een supplier security-checklist op.", level: "high" }
+      { id: 5, title: "Geen leveranciersbeoordeling supply chain", score: 10, likelihood: 2, impact: 5, frameworks: ["NIS2"], evidence: "—", action: "Stel een beveiligingschecklist voor leveranciers op.", level: "high" }
     ],
-    riskCounts: { critical: 3, high: 7, medium: 12, low: 8 },
+    riskCounts: { critical: 4, high: 6, medium: 12, low: 8 },
     documents: [
       { name: "Informatiebeveiligingsbeleid", status: "ok" },
       { name: "Wachtwoordbeleid", status: "ok" },
@@ -561,11 +637,11 @@
       { name: "Bewaar- en vernietigingsbeleid", status: "missing" }
     ],
     actions: [
-      { title: "Implementeer kwartaalreview van toegangsrechten", due: "14 sep", framework: "ISO 27001", effort: "Medium", reduction: "Hoog", impact: 4, priority: "high", overdue: false, done: false },
-      { title: "Sluit RDP-poort op backupserver af", due: "20 aug", framework: "NIS2", effort: "Laag", reduction: "Hoog", impact: 4, priority: "high", overdue: true, done: false },
-      { title: "Stel incident response procedure op", due: "5 sep", framework: "ISO 27001 · NIS2", effort: "Hoog", reduction: "Hoog", impact: 4, priority: "medium", overdue: false, done: false },
-      { title: "Documenteer leveranciersbeoordeling", due: "1 okt", framework: "NIS2", effort: "Medium", reduction: "Medium", impact: 3, priority: "medium", overdue: false, done: false },
-      { title: "Forceer TLS 1.2+ en schakel verouderde ciphers uit", due: "22 aug", framework: "Technisch", effort: "Laag", reduction: "Medium", impact: 3, priority: "high", overdue: true, done: false }
+      { title: "Implementeer kwartaalreview van toegangsrechten", dueIn: 9, framework: "ISO 27001", effort: "Middel", reduction: "Hoog", impact: 4, priority: "high", done: false },
+      { title: "Sluit RDP-poort op backupserver af", dueIn: -4, framework: "NIS2", effort: "Laag", reduction: "Hoog", impact: 4, priority: "high", done: false },
+      { title: "Stel incident response procedure op", dueIn: 2, framework: "ISO 27001 · NIS2", effort: "Hoog", reduction: "Hoog", impact: 4, priority: "medium", done: false },
+      { title: "Documenteer leveranciersbeoordeling", dueIn: 23, framework: "NIS2", effort: "Middel", reduction: "Medium", impact: 3, priority: "medium", done: false },
+      { title: "Forceer TLS 1.2+ en schakel verouderde ciphers uit", dueIn: -2, framework: "Technisch", effort: "Laag", reduction: "Medium", impact: 3, priority: "high", done: false }
     ]
   };
 
@@ -573,7 +649,7 @@
     short: "Deze score is een door software en AI gegenereerde inschatting, geen certificering of formeel oordeel. Bedoeld ter ondersteuning van je eigen beoordeling.",
     full: "Dit rapport is gegenereerd door het HelderBeveiligd-platform op basis van geautomatiseerde technische scans en AI-ondersteunde documentanalyse. Het vormt uitsluitend een inschatting ten behoeve van interne oriëntatie door de organisatie en vormt uitdrukkelijk geen certificering, formele audit, auditverklaring of accountantsverklaring in de zin van de daarvoor geldende beroeps- en regelgeving. Aan dit rapport kunnen geen rechten worden ontleend jegens HelderBeveiligd door partijen die dit rapport ontvangen van de organisatie. Voor een formeel oordeel dient een daartoe bevoegde, onafhankelijke certificerende instelling, auditor of accountant te worden geraadpleegd.",
     concept: "AI-gegenereerd concept. Dit document is een startpunt, geen kant-en-klaar beleidsdocument. Laat het inhoudelijk reviewen en vaststellen door een bevoegde functionaris binnen uw organisatie voordat het in gebruik wordt genomen.",
-    assistant: "U spreekt met een AI-assistent die antwoordt op basis van uw organisatiedata. Antwoorden kunnen onjuist of onvolledig zijn en vormen geen professioneel advies."
+    assistant: "Je praat met een AI-assistent die antwoordt op basis van je organisatiedata. Antwoorden kunnen onjuist of onvolledig zijn en vormen geen professioneel advies."
   };
 
   var aiThread = [
@@ -589,15 +665,15 @@
       return "Je securityscore staat op " + currentScore() + "/100. De grootste rem is toegangsbeheer: A.5.18 staat op 'gedeeltelijk' omdat er geen periodiek reviewproces is vastgelegd. Los je dat op, dan stijgt zowel je ISO- als NIS2-score merkbaar.";
     }
     if (q.indexOf("nis2") !== -1) {
-      return "Deze demo werkt met een vaste set voorbeeldantwoorden en begrijpt je vraag dus niet echt — ik wil je niet laten denken van wel. Probeer een van de voorbeeldvragen hierboven, of vraag naar je score, NIS2, je documenten of je risico's. In het echte product gaat je vraag naar een model dat alleen jouw eigen documenten en scangegevens mag gebruiken.";
-  }
+      return "Voor NIS2 (nu 54%) wegen drie dingen het zwaarst: sluit de open RDP-poort op de backupserver, leg een incidentresponsprocedure vast vanwege de meldplicht binnen 24 uur, en stel een beveiligingschecklist voor leveranciers op. Samen brengen ze je richting ongeveer 66%.";
+    }
     if (q.indexOf("document") !== -1) {
       return "Je hebt " + docStats().present + " van de " + docStats().total + " vereiste documenten. De twee met de meeste impact op je score zijn het continuïteitsplan (ontbreekt volledig) en het toegangsbeleid (dekt maar deels). Ik kan voor beide een AI-conceptversie voorbereiden.";
     }
     if (q.indexOf("risic") !== -1 || q.indexOf("risk") !== -1) {
       return "Je hebt 3 kritieke risico's openstaan: gebrek aan toegangsreviews, verouderde TLS-configuratie, en het ontbreken van een incident response plan. Alle drie zijn direct gekoppeld aan bewijs uit je documenten en scans — te bekijken onder Risks.";
     }
-    return "Op basis van je organisatiedata: je grootste openstaande gat is toegangsbeheer (A.9), gevolgd door business continuity. Wil je dat ik een concreet actieplan voor een van deze twee opstel?";
+    return "Deze demo werkt met een vaste set voorbeeldantwoorden en begrijpt je vraag dus niet echt — ik laat je liever niet denken van wel. Klik een van de voorbeeldvragen aan, of vraag naar je score, NIS2, je documenten of je risico's. In het echte product gaat je vraag naar een model dat alleen jouw eigen documenten en scangegevens mag gebruiken.";
   }
 
   /* ============================== STATE ============================== */
@@ -605,6 +681,10 @@
     var m = (location.search.match(/[?&]view=([a-z]+)/) || [])[1];
     return (m && VIEW_LABELS[m]) ? m : "overview";
   })();
+  // Eén keer sorteren bij het laden: elk scherm dat DATA.risks[0] gebruikt
+  // toont dan hetzelfde zwaarste risico.
+  DATA.risks.sort(function (a, b) { return b.score - a.score; });
+
   var state = { view: beginView, framework: "iso", requirement: null, risk: null };
 
   /* ============================== HELPERS ============================== */
@@ -697,6 +777,13 @@
       'document is vastgesteld.</p>';
   }
 
+  var MAANDEN = ["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"];
+  function deadline(a) {
+    var d = new Date(); d.setDate(d.getDate() + (a.dueIn || 0));
+    return d.getDate() + " " + MAANDEN[d.getMonth()];
+  }
+  function teLaat(a) { return (a.dueIn || 0) < 0 && !a.done; }
+
   function toast(msg) {
     var el = document.getElementById("toast");
     el.innerHTML = icon("sparkles", 14) + '<span>' + esc(msg) + '</span>';
@@ -742,11 +829,11 @@
       '</div>' +
     '</div><div class="disclaimer">' + esc(DISCLAIMERS.short) + '</div></div>';
 
-    html += '<button type="button" class="card clickable" data-goto="risks"><div class="card-head"><div class="card-title">Critical Risks</div></div>' +
+    html += '<button type="button" class="card clickable" data-goto="risks"><div class="card-head"><div class="card-title">Kritieke risico&#39;s</div></div>' +
       '<div class="stat-row">' +
-        '<div><div class="stat-num" style="color:var(--critical)">' + DATA.riskCounts.critical + '</div><div class="stat-lbl">Critical</div></div>' +
-        '<div><div class="stat-num" style="color:var(--high)">' + DATA.riskCounts.high + '</div><div class="stat-lbl">High</div></div>' +
-        '<div><div class="stat-num" style="color:var(--medium)">' + DATA.riskCounts.medium + '</div><div class="stat-lbl">Medium</div></div>' +
+        '<div><div class="stat-num" style="color:var(--critical)">' + DATA.riskCounts.critical + '</div><div class="stat-lbl">Kritiek</div></div>' +
+        '<div><div class="stat-num" style="color:var(--high)">' + DATA.riskCounts.high + '</div><div class="stat-lbl">Hoog</div></div>' +
+        '<div><div class="stat-num" style="color:var(--medium)">' + DATA.riskCounts.medium + '</div><div class="stat-lbl">Middel</div></div>' +
       '</div>' +
       '<span class="more-link">Bekijk risico\'s ' + icon("chevronRight", 13) + '</span></button>';
 
@@ -761,10 +848,10 @@
       '<div style="font-size:12px;color:var(--critical);margin-top:2px;">' + docs.missing + ' ontbrekende documenten</div>' +
       '<span class="more-link">Upload of genereer ' + icon("chevronRight", 13) + '</span></button>';
 
-    html += '<div class="card insight-card span-2"><div class="card-title" style="margin-bottom:14px;">AI Insight</div>' +
+    html += '<div class="card insight-card span-2"><div class="card-title" style="margin-bottom:14px;">Wat de AI opvalt</div>' +
       '<div class="insight-body">' + icon("sparkles", 18) + '<p>"Je grootste beveiligingsgat is op dit moment toegangsbeheer. We vonden inconsistente toegangsprocedures in 3 documenten."</p></div>' +
       '<button class="more-link" style="color:var(--seal-ink)" data-goto="ai">Vraag de AI ' + icon("chevronRight", 13) + '</button>' +
-      '<div class="disclaimer" style="border-top:none;margin-top:10px;padding-top:0;">' + esc(DISCLAIMERS.short) + '</div></div>';
+      '</div>';
 
     var openActions = DATA.actions.filter(function (a) { return !a.done; }).length;
     var overdue = DATA.actions.filter(function (a) { return a.overdue && !a.done; }).length;
@@ -788,7 +875,7 @@
         '<div class="name">' + esc(f.name) + '</div>' +
         '<div class="pct mono">' + f.score + '%</div>' +
         '<div class="bar-track"><div class="bar-fill" style="width:' + f.score + '%;background:var(--seal);"></div></div>' +
-        '<div class="breakdown">' + f.compliant + ' compliant · ' + f.partial + ' partial · ' + f.missing + ' missing</div>' +
+        '<div class="breakdown">' + f.compliant + ' voldoen · ' + f.partial + ' gedeeltelijk · ' + f.missing + ' ontbreken</div>' +
       '</button>';
     }).join("") + '</div>';
     html += '<div class="disclaimer" style="border-top:none;padding-top:0;margin:-8px 0 20px;">' + esc(DISCLAIMERS.short) + '</div>';
@@ -804,7 +891,7 @@
       '</div><div>' +
         (req.missing.length ? '<span class="label">Ontbrekend bewijs</span><ul class="missing-list">' + req.missing.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join("") + '</ul>' : '') +
         '<span class="label" style="margin-top:16px;">Aanbeveling</span><p class="prose" style="margin-bottom:14px;">' + esc(req.recommendation) + '</p>' +
-        '<span class="' + riskPillClass(req.risk === "High" ? "critical" : req.risk === "Low" ? "low" : "high") + ' pill">Risico: ' + esc(req.risk) + '</span>' +
+        '<span class="' + riskPillClass(req.risk === "Hoog" ? "critical" : req.risk === "Laag" ? "low" : "high") + ' pill">Risico: ' + esc(req.risk) + '</span>' +
         '<div><button class="btn-primary" style="margin-top:16px;" data-toast="Actie aangemaakt uit A.9-requirement.">Maak actie aan ' + icon("chevronRight", 14) + '</button></div>' +
       '</div></div>' +
       '<div class="disclaimer">' + esc(DISCLAIMERS.short) + '</div></div>';
@@ -830,7 +917,7 @@
     var sel = state.risk ? DATA.risks.filter(function (r) { return r.id === state.risk; })[0] : null;
     var counts = DATA.riskCounts;
     var html = '<div class="risks-grid' + (sel ? ' with-detail' : '') + '">';
-    html += '<div class="card"><div class="card-title" style="margin-bottom:14px;">Risk overview</div>' +
+    html += '<div class="card"><div class="card-title" style="margin-bottom:14px;">Risico-overzicht</div>' +
       '<div class="risk-counts">' +
         '<div><div class="risk-count-num" style="color:var(--critical)">' + counts.critical + '</div><div class="stat-lbl">Critical</div></div>' +
         '<div><div class="risk-count-num" style="color:var(--high)">' + counts.high + '</div><div class="stat-lbl">High</div></div>' +
@@ -868,7 +955,7 @@
 
   function viewDocuments() {
     var docs = docStats();
-    var html = '<div class="card"><div class="card-head"><div class="card-title">Document health</div>' +
+    var html = '<div class="card"><div class="card-head"><div class="card-title">Documentdekking</div>' +
       '<button class="btn-primary" data-toast="Documentupload gestart (demo).">' + icon("upload", 14) + ' Upload document</button></div>' +
       '<div class="doc-stats">' +
         '<div><span class="n mono">' + docs.total + '</span><span class="l">vereist</span></div>' +
@@ -894,7 +981,7 @@
             '<button class="check-btn" data-toggle-action="' + i + '">' + icon("checkCircle", 13) + '</button>' +
             '<span class="' + riskPillClass(a.priority === "high" ? "critical" : "medium") + ' pill">' + (a.priority === "high" ? "Hoog" : "Middel") + '</span>' +
             '<div><div class="atitle">' + esc(a.title) + '</div>' +
-            '<div class="ameta' + (a.overdue && !a.done ? ' overdue' : '') + '">Deadline ' + a.due + (a.overdue && !a.done ? " · te laat" : "") + ' · ' + esc(a.framework) + ' · inspanning ' + esc(a.effort) + ' · +' + (a.impact || 3) + ' punten</div></div>' +
+            '<div class="ameta' + (teLaat(a) ? ' overdue' : '') + '">Deadline ' + deadline(a) + (teLaat(a) ? " · te laat" : "") + ' · ' + esc(a.framework) + ' · inspanning ' + esc(a.effort) + ' · +' + (a.impact || 3) + ' punten</div></div>' +
           '</div>' + icon("chevronRight", 14) +
         '</div>';
       }).join("") +
@@ -904,12 +991,21 @@
 
   function viewAi() {
     var html = '<div class="card">' +
-      '<div class="ai-head">' + icon("sparkles", 16) + '<span>AI Assistant — antwoordt uitsluitend op basis van jouw organisatiedata</span>' +
+      '<div class="ai-head">' + icon("sparkles", 16) + '<span>AI-assistent — antwoordt uitsluitend op basis van jouw organisatiedata</span>' +
         '<span class="pill pill-medium" style="margin-left:auto;">Gesimuleerde demo</span>' +
       '</div>' +
       '<p style="font-size:12.5px;color:var(--slate);margin:-8px 0 16px;">' + esc(DISCLAIMERS.assistant) + ' In dit prototype zijn de antwoorden bovendien vooraf gescript op basis van voorbeelddata, ter illustratie van het productconcept.</p>' +
       '<div class="chat-thread" id="chat-thread">' +
         aiThread.map(function (m) { return '<div class="bubble ' + m.role + '">' + esc(m.text) + '</div>'; }).join("") +
+      '</div>' +
+      '<div class="chat-suggesties">' +
+        '<span class="cs-label">Probeer:</span>' +
+        ["Hoe staat mijn score ervoor?",
+         "Wat moet ik deze maand doen richting NIS2?",
+         "Welke documenten ontbreken nog?",
+         "Welke risico's zijn kritiek?"].map(function (v) {
+          return '<button type="button" class="cs-knop" data-vraag="' + esc(v) + '">' + esc(v) + '</button>';
+        }).join("") +
       '</div>' +
       '<form class="chat-form" id="chat-form">' +
         '<input type="text" id="chat-input" placeholder="Stel een vraag over je compliance-status..." autocomplete="off">' +
@@ -920,11 +1016,11 @@
   }
 
   function viewPlaceholder(label) {
-    return '<div class="card"><div class="placeholder">' + icon("fileBarChart", 28, 1.5) + '<p>' + esc(label) + ' volgt in een latere release van dit prototype.</p></div></div>';
+    return '<div class="card"><div class="placeholder">' + icon("fileBarChart", 28, 1.5) + '<p>' + esc(label) + ' volgen in een latere versie van dit prototype.';
   }
 
   var REPORT_SECTIONS = [
-    { title: "Managementsamenvatting", desc: "Organization Security Score, trend t.o.v. vorige periode en risicoprofiel op één pagina — geschikt om vooraan het dossier te zetten." },
+    { title: "Managementsamenvatting", desc: "Organisatie-securityscore, trend t.o.v. vorige periode en risicoprofiel op één pagina — geschikt om vooraan het dossier te zetten." },
     { title: "Technische controle", desc: "Resultaten van doorlopende poort-, SSL/TLS- en CMS/software-scans, met datum van laatste meting." },
     { title: "Beleidsmatige dekking", desc: "Status per domein (toegangsbeheer, back-up, incident response, leveranciers) getoetst aan ISO 27001, NIS2 en AVG." },
     { title: "Openstaande risico's & mitigatieplan", desc: "Kritieke en hoge risico's mét de reeds geplande of lopende acties en een tijdlijn — toont proactief risicobeheer, niet alleen de gaten." },
@@ -945,7 +1041,7 @@
     html += '<div class="card insight-card"><div class="card-head">' +
       '<div class="card-title">Verzekeraarsrapport-export</div><span class="pill pill-navy">Nieuw</span></div>' +
       '<div class="insight-body">' + icon("sparkles", 18) +
-      '<p>Eén pasklaar PDF-dossier, opgebouwd in de taal die cyberverzekeraars spreken. Toon aantoonbaar aan hoe goed je beschermd bent — verzekeraars belonen dat vaak met een lagere premie bij het afsluiten of verlengen van je polis.</p></div></div>';
+      '<p>Eén pasklaar PDF-dossier, opgebouwd in de taal die cyberverzekeraars spreken. Toon aantoonbaar aan hoe goed je beschermd bent — met onderbouwing op tafel sta je steviger in het gesprek over acceptatie en voorwaarden.</p></div></div>';
 
     if (!readiness.ready) {
       html += '<div class="card" style="border-color:var(--critical);">' +
@@ -1020,8 +1116,7 @@
   }
 
   /* ============================== EVENTS ============================== */
-  document.getElementById("icon-search").innerHTML = icon("search", 16);
-  document.getElementById("icon-bell").innerHTML = icon("bell", 16);
+  // Zoeken en meldingen zijn uit de demo gehaald: ze deden niets.
 
   document.addEventListener("click", function (e) {
     var navBtn = e.target.closest("[data-nav]");
@@ -1048,8 +1143,12 @@
     var toggleAction = e.target.closest("[data-toggle-action]");
     if (toggleAction) {
       var idx = parseInt(toggleAction.getAttribute("data-toggle-action"), 10);
-      DATA.actions[idx].done = !DATA.actions[idx].done;
+      var act = DATA.actions[idx];
+      act.done = !act.done;
       render();
+      toast(act.done
+        ? "+" + (act.impact || 3) + " punten · score nu " + currentScore()
+        : "Actie weer open · score nu " + currentScore());
       return;
     }
 
@@ -1061,14 +1160,44 @@
       return;
     }
     if (e.target.closest("[data-report]")) {
-      openModal("Verzekeraarsrapport", "Voorbeeld van wat het dossier bevat",
+      var kritiek = DATA.risks.filter(function (r) { return r.level === "critical"; }).length;
+      var open = DATA.actions.filter(function (a) { return !a.done; }).length;
+      var ds = docStats();
+      openModal("Verzekeraarsrapport", "Zo ziet de eerste pagina eruit",
         '<div class="concept-strip">Voorbeeld uit de demo — er wordt geen echt PDF-bestand gegenereerd.</div>' +
-        '<p style="margin:0 0 14px;">Het dossier wordt opgebouwd uit de gegevens die op dat moment in je ' +
-        'cockpit staan. Voor Acme Bloembollen B.V. zou dat er zo uitzien:</p>' +
-        REPORT_SECTIONS.map(function (sec) {
-          return '<h4>' + esc(sec.title) + '</h4><p>' + esc(sec.desc) + '</p>';
-        }).join("") +
+        '<div class="rapport-vel">' +
+          '<div class="rv-kop"><div><div class="rv-label">Beveiligingsdossier</div>' +
+            '<div class="rv-org">Acme Bloembollen B.V.</div></div>' +
+            '<div class="rv-datum">' + new Date().toLocaleDateString("nl-NL",
+              { day: "numeric", month: "long", year: "numeric" }) + '</div></div>' +
+          '<div class="rv-cijfers">' +
+            '<div><b>' + currentScore() + '</b><span>securityscore van 100</span></div>' +
+            '<div><b>' + kritiek + '</b><span>kritieke risico&#39;s</span></div>' +
+            '<div><b>' + open + '</b><span>openstaande acties</span></div>' +
+            '<div><b>' + ds.present + '/' + ds.total + '</b><span>documenten aanwezig</span></div>' +
+          '</div>' +
+          '<div class="rv-fw">' + DATA.frameworks.map(function (f) {
+            return '<div class="rv-fw-rij"><span>' + esc(f.name) + '</span>' +
+              '<span class="rv-bar"><i style="width:' + f.score + '%"></i></span>' +
+              '<span class="rv-pct">' + f.score + '%</span></div>';
+          }).join("") + '</div>' +
+          '<div class="rv-risico"><div class="rv-label">Zwaarst wegende risico</div>' +
+            '<b>' + esc(DATA.risks[0].title) + '</b>' +
+            '<span>' + DATA.risks[0].score + '/25 &nbsp;·&nbsp; ' + esc(DATA.risks[0].action) + '</span></div>' +
+        '</div>' +
+        '<p style="margin:16px 0 0;">Daarna volgen de hoofdstukken: ' +
+        REPORT_SECTIONS.map(function (sec) { return esc(sec.title.toLowerCase()); }).join(", ") + '.</p>' +
         '<h4>Op elke pagina</h4><p>' + esc(DISCLAIMERS.full) + '</p>');
+      return;
+    }
+    var vraagBtn = e.target.closest("[data-vraag]");
+    if (vraagBtn) {
+      var v = vraagBtn.getAttribute("data-vraag");
+      aiThread.push({ role: "user", text: v });
+      aiThread.push({ role: "ai", text: aiReplyFor(v) });
+      render();
+      var th = document.getElementById("chat-thread");
+      if (th) th.scrollTop = th.scrollHeight;
       return;
     }
     var toastBtn = e.target.closest("[data-toast]");

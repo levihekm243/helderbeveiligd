@@ -298,7 +298,7 @@
   /* ---------------- Contact ---------------- */
   .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: start; }
   @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
-  form#pilot-form { display: flex; flex-direction: column; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 26px; }
+  .mailto-blok { display: flex; flex-direction: column; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 26px; }
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   @media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } }
   .field { display: flex; flex-direction: column; gap: 6px; }
@@ -308,7 +308,7 @@
   }
   .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--seal); }
   .field textarea { resize: vertical; min-height: 88px; font-family: inherit; }
-  form#pilot-form .btn { margin-top: 4px; }
+  .mailto-blok .btn { margin-top: 4px; }
   .confirm-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 32px; text-align: center; }
   .confirm-panel svg { margin: 0 auto 14px; color: var(--good); }
   .confirm-panel h3 { font-family: 'Source Serif 4', serif; font-size: 20px; margin-bottom: 8px; }
@@ -341,6 +341,13 @@
     .foot-links a, .rm-card a { min-height: 44px; display: inline-flex; align-items: center; }
     .foot-links { row-gap: 0; }
   }
+  .over-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: clamp(32px, 5vw, 60px); align-items: center; }
+  @media (max-width: 860px) { .over-grid { grid-template-columns: 1fr; } }
+  .over-foto { margin: 0; }
+  .over-foto img { width: 100%; height: auto; border-radius: 14px; display: block;
+                   border: 1px solid var(--line); box-shadow: 0 20px 44px -26px rgba(20,24,31,0.3); }
+  .over-foto figcaption { margin-top: 10px; font-size: 12px; color: var(--slate-soft); }
+  @media (max-width: 860px) { .over-foto { max-width: 260px; } }
 </style>
 </head>
 <body>
@@ -357,6 +364,7 @@
       <a class="navlink" href="#frameworks">Frameworks</a>
       <a class="navlink" href="#voor-wie">Voor wie</a>
       <a class="navlink" href="#onderscheid">Onderscheid</a>
+      <a class="navlink" href="#over">Over mij</a>
       <a class="navlink" href="#faq">FAQ</a>
     </nav>
     <div class="nav-cta">
@@ -373,6 +381,7 @@
     <a class="navlink" href="#frameworks">Frameworks</a>
     <a class="navlink" href="#voor-wie">Voor wie</a>
     <a class="navlink" href="#onderscheid">Onderscheid</a>
+      <a class="navlink" href="#over">Over mij</a>
       <a class="navlink" href="#faq">FAQ</a>
     <a class="btn btn-ghost" href="dashboard.html" target="_blank" rel="noopener">Live demo bekijken ↗</a>
     <a class="btn btn-primary" href="#contact">Pilot aanvragen</a>
@@ -447,7 +456,7 @@
       <div class="section-head reveal">
         <div class="eyebrow">Het product in één lus</div>
         <h2>Upload. Analyseer. Begrijp. Handel. Continu.</h2>
-        <p class="lede">Geen vragenlijst, geen jaarlijkse audit-scramble. Eén cockpit die met elke upload, scan of wijziging opnieuw doorrekent waar je staat.</p>
+        <p class="lede">Geen vragenlijst, geen jaarlijks paniekvoetbal vlak voor de audit. Eén cockpit die met elke upload, scan of wijziging opnieuw doorrekent waar je staat.</p>
       </div>
       <div class="loop-row reveal">
         <div class="loop-step"><span class="loop-num">01</span><h3>Upload</h3><p>Beleid, procedures en bewijsstukken in één omgeving — geen losse mappenstructuur meer.</p><span class="loop-connector"></span></div>
@@ -522,7 +531,7 @@
         <div>
           <div class="eyebrow">Gebouwd voor de Bollenstreek</div>
           <h2>Voor MKB-bedrijven zonder eigen CISO.</h2>
-          <p class="lede" style="margin-top:16px;">Bedrijven van 10–150 fte waar IT vaak is uitbesteed aan een lokale MSP. Fase 1 draait op partnerships met accountantskantoren, MSP's, ondernemersverenigingen en cyberverzekeraars in de regio.</p>
+          <p class="lede" style="margin-top:16px;">Bedrijven van 10–150 fte waar IT vaak is uitbesteed aan een lokale MSP. Vaak kom ik binnen via je accountant, je IT-dienstverlener of je verzekeraar — partijen die al weten waar je staat. Ik werk in de eerste fase bewust alleen in de regio.</p>
           <div class="chip-row">
             <span class="chip">Hillegom</span><span class="chip">Lisse</span><span class="chip">Sassenheim</span>
             <span class="chip">Voorhout</span><span class="chip">Noordwijk</span><span class="chip">Noordwijkerhout</span>
@@ -542,15 +551,11 @@
   <section id="onderscheid" style="background:var(--surface-alt);">
     <div class="wrap">
       <div class="section-head reveal">
-        <div class="eyebrow">Wat ons anders maakt</div>
+        <div class="eyebrow">Wat dit anders maakt</div>
         <h2>Eén cockpit voor techniek én aantoonbare compliance.</h2>
       </div>
       <div class="diff-grid reveal">
-        <div class="diff-card">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
-          <h3>Bewijs, geen black box</h3>
-          <p>Elke score is terug te voeren op het document dat hem onderbouwt.</p>
-        </div>
+        
         <div class="diff-card">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>
           <h3>Normenkader-mapping</h3>
@@ -559,7 +564,7 @@
         <div class="diff-card">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
           <h3>Van gat naar conceptdocument</h3>
-          <p>Ontbreekt een plan? Wij genereren een eerste conceptversie in plaats van een lege checklist-regel.</p>
+          <p>Ontbreekt een plan? Ik laat de AI een eerste conceptversie opstellen in plaats van een lege checklist-regel.</p>
         </div>
         <div class="diff-card">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.5 8.5-.16.05-.34.05-.5 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
@@ -573,9 +578,9 @@
   <section id="roadmap">
     <div class="wrap">
       <div class="section-head reveal">
-        <div class="eyebrow">Waar we naartoe werken</div>
-        <h2>Drie uitbreidingen die we voorbereiden.</h2>
-        <p class="lede">Nog geen onderdeel van de pilot, maar wel waar het product naartoe groeit — mocht dit relevant voor je zijn, laat het ons weten bij het pilotgesprek.</p>
+        <div class="eyebrow">Waar ik naartoe werk</div>
+        <h2>Drie uitbreidingen die ik voorbereid.</h2>
+        <p class="lede">Nog geen onderdeel van de pilot, maar wel waar het product naartoe groeit — mocht dit relevant voor je zijn, zeg het me tijdens het pilotgesprek.</p>
       </div>
       <div class="rm-grid reveal">
         <div class="rm-card">
@@ -584,7 +589,7 @@
             <span class="pill pill-medium">Bekijk in de demo</span>
           </div>
           <h3>Compliance-bewijs voor je cyberverzekering</h3>
-          <p>Een cyberverzekering afsluiten of verlengen wordt steeds complexer — verzekeraars willen bewijs zien. Ons verzekeraarsrapport zet je score en onderbouwing om in een pasklaar PDF-dossier, in de taal die verzekeraars spreken.</p>
+          <p>Een cyberverzekering afsluiten of verlengen wordt steeds complexer — verzekeraars willen bewijs zien. Het verzekeraarsrapport zet je score en onderbouwing om in een pasklaar PDF-dossier, in de taal die verzekeraars spreken.</p>
           <ul>
             <li><strong>Pasklaar format</strong> — opgebouwd zoals verzekeraars het willen zien</li>
             <li><strong>Sterker gesprek met je verzekeraar</strong> — met onderbouwing op tafel sta je steviger in het gesprek over acceptatie en voorwaarden</li>
@@ -598,10 +603,10 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
             <span class="pill pill-medium">Op de roadmap</span>
           </div>
-          <h3>White-label voor accountants &amp; IT-dienstverleners</h3>
-          <p>Jouw klanten in de Bollenstreek vertrouwen op jouw advies. Bied ons dashboard aan in je eigen huisstijl, zodat je meerwaarde toevoegt zonder zelf iets te hoeven bouwen.</p>
+          <h3>Onder je eigen naam, voor accountants en IT-dienstverleners</h3>
+          <p>Jouw klanten in de Bollenstreek vertrouwen op jouw advies. Bied het dashboard aan in je eigen huisstijl, zodat je meerwaarde toevoegt zonder zelf iets te hoeven bouwen.</p>
           <ul>
-            <li><strong>Jouw merk, onze motor</strong> — platform volledig in jouw huisstijl</li>
+            <li><strong>Jouw merk, mijn motor</strong> — platform volledig in jouw huisstijl</li>
             <li><strong>Nieuw verdienmodel</strong> — licentie of omzetdeling</li>
             <li><strong>Klantbinding</strong> — volledig overzicht over de status van je cliënten</li>
           </ul>
@@ -627,7 +632,7 @@
       <div class="band">
         <div>
           <h2>Fase 1: eerst bewijzen, dan opschalen.</h2>
-          <p>We draaien de eerste pilots samen met accountantskantoren, MSP's en cyberverzekeraars in de Bollenstreek — geen landelijke rollout, maar een paar bedrijven écht goed geholpen.</p>
+          <p>Ik draai de eerste pilots samen met accountantskantoren, MSP's en cyberverzekeraars in de Bollenstreek — geen landelijke rollout, maar een paar bedrijven écht goed geholpen.</p>
         </div>
         <div class="band-stats">
           <div><b class="mono">3</b><span>normenkaders bij de start</span></div>
@@ -638,7 +643,37 @@
     </div>
   </section>
 
-  <section id="faq" style="background:var(--surface-alt);">
+  <section id="over">
+      <div class="wrap">
+        <div class="over-grid reveal">
+          <div>
+            <div class="eyebrow">Wie zit erachter</div>
+            <h2>Ik ben Levi Hekman.</h2>
+            <p class="lede" style="margin-top:16px;">Ik bouw HelderBeveiligd in mijn eentje, naast de
+              Ethical Hacker bootcamp op HBO-niveau die ik bij NOVI volg — en waar ik nog niet mee klaar
+              ben. Dat zeg ik liever zelf dan dat je het later ontdekt.</p>
+            <p style="margin-top:14px;color:var(--slate);line-height:1.7;">Daarnaast bouw en beheer ik
+              het platform van een fotostudio: een echt systeem met echte klanten. Die combinatie is
+              waarom dit product bestaat. Wie alleen test, levert een lijst bevindingen op. Wie het ook
+              moet bouwen en draaiend houden, weet welke bevinding er maandagochtend toe doet.</p>
+            <p style="margin-top:14px;color:var(--slate);line-height:1.7;">Waarom dit: een professionele
+              beoordeling is voor de meeste MKB-bedrijven onbetaalbaar, terwijl ze wel moeten kunnen
+              aantonen dat ze het op orde hebben. Scanners vertellen je of je poorten dicht staan. Dat is
+              iets anders dan bewijs.</p>
+            <p style="margin-top:18px;font-size:13.5px;">
+              <a href="https://levihekman.nl" target="_blank" rel="noopener"
+                 style="color:var(--seal-ink);font-weight:600;">Meer over mij op levihekman.nl ↗</a>
+            </p>
+          </div>
+          <figure class="over-foto">
+            <img src="img/levi.jpg" alt="Levi Hekman" width="440" height="550" loading="lazy" decoding="async">
+            <figcaption>Levi Hekman — bouwt HelderBeveiligd</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" style="background:var(--surface-alt);">
     <div class="wrap">
       <div class="section-head reveal">
         <div class="eyebrow">Veelgestelde vragen</div>
@@ -655,7 +690,7 @@
           <summary>Wat kost HelderBeveiligd na de pilot?
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
           </summary>
-          <p class="faq-a">Dat bepalen we tijdens de pilotfase samen met de eerste deelnemers — een reëel, transparant tarief passend bij je bedrijfsgrootte en het aantal normenkaders dat je gebruikt. Als pilotdeelnemer denk je vooraf mee en zit je nergens aan vast.</p>
+          <p class="faq-a">Dat bepaal ik tijdens de pilotfase samen met de eerste deelnemers — een reëel, transparant tarief passend bij je bedrijfsgrootte en het aantal normenkaders dat je gebruikt. Als pilotdeelnemer denk je vooraf mee en zit je nergens aan vast.</p>
         </details>
         <details class="faq-item">
           <summary>Moet ik dit zelf beheren, of doet mijn IT-partner/MSP dat?
@@ -684,33 +719,27 @@
       <div class="contact-grid reveal">
         <div>
           <div class="eyebrow">Fase 1 · Bollenstreek pilot</div>
-          <h2>Praat met ons over een pilot.</h2>
-          <p class="lede" style="margin-top:16px;">Ben je accountant, MSP, verzekeraar of ondernemer in de Bollenstreek en wil je HelderBeveiligd als eerste testen? Laat het ons weten.</p>
+          <h2>Praat met mij over een pilot.</h2>
+          <p class="lede" style="margin-top:16px;">Ben je accountant, MSP, verzekeraar of ondernemer in de Bollenstreek en wil je HelderBeveiligd als eerste testen? Laat het me weten.</p>
         </div>
         <div id="contact-panel">
-          <form id="pilot-form" novalidate>
-            <div class="form-row">
-              <div class="field"><label for="f-naam">Naam</label><input id="f-naam" type="text" required autocomplete="name"></div>
-              <div class="field"><label for="f-bedrijf">Bedrijf</label><input id="f-bedrijf" type="text" required autocomplete="organization"></div>
-            </div>
-            <div class="form-row">
-              <div class="field"><label for="f-email">E-mail</label><input id="f-email" type="email" required autocomplete="email"></div>
-              <div class="field">
-                <label for="f-rol">Rol</label>
-                <select id="f-rol">
-                  <option>Directeur / eigenaar</option>
-                  <option>IT-manager</option>
-                  <option>Accountant / adviseur</option>
-                  <option>MSP</option>
-                  <option>Cyberverzekeraar</option>
-                </select>
-              </div>
-            </div>
-            <div class="field"><label for="f-bericht">Bericht (optioneel)</label><textarea id="f-bericht"></textarea></div>
-            <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
-            <button type="submit" class="btn btn-primary btn-lg" id="pilot-submit">Vraag een pilotgesprek aan</button>
-            <p style="font-size:11.5px;color:var(--slate-soft);margin:0;">Lees hoe we met je gegevens omgaan in ons <a href="privacy.html" style="color:inherit;text-decoration:underline;">privacybeleid</a>. Liever geen formulier? Mail dan rechtstreeks.</p>
-          </form>
+          <div class="mailto-blok">
+            <p style="margin:0 0 16px;font-size:14px;color:var(--slate);line-height:1.6;">
+              Er staat hier bewust <strong>geen formulier</strong>. Een formulier loopt via een externe
+              partij, en zolang ik daar geen verwerkersovereenkomst mee heb, wil ik je gegevens er niet
+              doorheen sturen — dat zou raar zijn voor een product dat over compliance gaat. Mail me
+              rechtstreeks; je mail komt alleen bij mij aan.
+            </p>
+            <a class="btn btn-primary btn-lg" style="width:100%;justify-content:center;"
+               href="mailto:levihekman21@gmail.com?subject=Pilot%20HelderBeveiligd&amp;body=Hoi%20Levi%2C%0A%0AIk%20wil%20graag%20meedoen%20aan%20de%20pilot.%0A%0ABedrijf%3A%20%0ARol%3A%20%0AWaar%20ik%20tegenaan%20loop%3A%20%0A%0AGroet%2C%0A">
+              Mail me over de pilot
+            </a>
+            <p style="margin:14px 0 0;font-size:12.5px;color:var(--slate-soft);line-height:1.6;">
+              Liever zelf opstellen? Mijn adres is
+              <a href="mailto:levihekman21@gmail.com" style="color:var(--seal-ink);">levihekman21@gmail.com</a>.
+              Vermeld je bedrijf, je rol en waar je tegenaan loopt, dan kan ik gericht antwoorden.
+            </p>
+          </div>
         </div>
       </div>
     </div>
@@ -765,65 +794,13 @@
         if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
       });
     }, { threshold: 0.12 });
-    reveals.forEach(function (el) { io.observe(el); });
+    reveals.forEach/* Het pilotformulier is vervangen door een mailto-link: geen externe
+     verwerker, dus ook geen verwerkersovereenkomst nodig. */
   }
 
-  var form = document.getElementById("pilot-form");
-  var submitBtn = document.getElementById("pilot-submit");
-  var FORM_ENDPOINT = "https://formsubmit.co/ajax/levihekman21@gmail.com";
+// Het pilotformulier is vervangen door een rechtstreekse mailto-link:
+  // geen externe verwerker, dus ook geen verwerkersovereenkomst nodig.
 
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var naam = document.getElementById("f-naam").value.trim();
-    var bedrijf = document.getElementById("f-bedrijf").value.trim();
-    var email = document.getElementById("f-email").value.trim();
-    var rol = document.getElementById("f-rol").value;
-    var bericht = document.getElementById("f-bericht").value.trim();
-    // Honeypot: onzichtbaar voor mensen, ingevuld door bots. FormSubmit gooit
-    // alles weg waarin _honey een waarde heeft.
-    var honeyEl = form.querySelector('input[name="_honey"]');
-    var honey = honeyEl ? honeyEl.value : "";
-    var panelEl = document.getElementById("contact-panel");
-    var toast = document.getElementById("toast");
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Versturen…";
-
-    fetch(FORM_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({
-        Naam: naam,
-        Bedrijf: bedrijf,
-        "E-mail": email,
-        Rol: rol,
-        Bericht: bericht || "(geen bericht)",
-        _subject: "Nieuwe pilotaanvraag — HelderBeveiligd",
-        _template: "table",
-        _captcha: "false",
-        _honey: honey
-      })
-    })
-      .then(function (res) {
-        if (!res.ok) { throw new Error("Verzenden mislukt"); }
-        panelEl.innerHTML =
-          '<div class="confirm-panel">' +
-            '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>' +
-            '<h3>Bedankt, ' + (naam.replace(/</g, "&lt;") || "daar") + '.</h3>' +
-            '<p>We nemen binnen 1 werkdag contact op om een pilotgesprek in te plannen.</p>' +
-          '</div>';
-        toast.textContent = "Pilotaanvraag verzonden.";
-        toast.classList.add("show");
-        setTimeout(function () { toast.classList.remove("show"); }, 2600);
-      })
-      .catch(function () {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Vraag een pilotgesprek aan";
-        toast.textContent = "Verzenden mislukt — mail ons rechtstreeks via levihekman21@gmail.com.";
-        toast.classList.add("show");
-        setTimeout(function () { toast.classList.remove("show"); }, 4000);
-      });
-  });
 })();
 </script>
 </body>
