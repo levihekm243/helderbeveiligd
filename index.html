@@ -114,7 +114,12 @@
   .brand-mark { width: 27px; height: 27px; border-radius: 7px; background: var(--seal); display: flex; align-items: center; justify-content: center; }
   .brand-mark span { font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 13px; color: var(--navy); }
   .brand-name { font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
-  nav.primary { display: flex; align-items: center; gap: 28px; }
+  nav.primary { display: flex; align-items: center; gap: 22px; }
+  nav.primary a.navlink { white-space: nowrap; }   /* anders breekt 'Hoe het werkt' over twee regels */
+  @media (max-width: 1150px) { nav.primary { gap: 16px; } nav.primary a.navlink { font-size: 13px; } }
+  /* Met 'Over mij' erbij past de rij onder ~1060px niet meer; dan het
+     mobiele menu tonen in plaats van de pagina te laten overlopen. */
+  @media (max-width: 1060px) { nav.primary { display: none; } }
   nav.primary a.navlink { font-size: 13.5px; font-weight: 500; color: var(--slate); text-decoration: none; }
   nav.primary a.navlink:hover { color: var(--ink); }
   .nav-cta { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
@@ -127,7 +132,7 @@
   .btn-ghost:hover { border-color: var(--seal); background: var(--seal-soft); }
   .btn-lg { padding: 13px 22px; font-size: 14.5px; }
 
-  @media (max-width: 860px) {
+  @media (max-width: 1060px) {
     nav.primary { display: none; }
     .menu-btn { display: inline-flex; }
     .nav-cta .btn-ghost { display: none; }
@@ -191,7 +196,7 @@
 
   /* ---------------- Probleem / quote ---------------- */
   .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
-  @media (max-width: 860px) { .problem-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 1060px) { .problem-grid { grid-template-columns: 1fr; } }
   blockquote.seal-quote {
     margin: 0; padding: 26px 26px 26px 28px; background: var(--seal-soft); border: 1px solid var(--seal-soft-border);
     border-radius: 12px; font-family: 'Source Serif 4', Georgia, serif; font-size: 18px; line-height: 1.55; color: var(--ink);
@@ -201,14 +206,14 @@
 
   /* ---------------- Loop ---------------- */
   .loop-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
-  @media (max-width: 860px) { .loop-row { grid-template-columns: 1fr; gap: 22px; } }
+  @media (max-width: 1060px) { .loop-row { grid-template-columns: 1fr; gap: 22px; } }
   .loop-step { position: relative; padding: 0 20px 0 0; }
   .loop-step:first-child { padding-left: 0; }
   .loop-num { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: var(--seal-ink); margin-bottom: 12px; display: block; }
   .loop-step h3 { font-family: 'Inter', sans-serif; font-size: 15.5px; font-weight: 600; margin-bottom: 8px; }
   .loop-step p { font-size: 13.5px; line-height: 1.55; color: var(--slate); }
   .loop-connector { position: absolute; top: 6px; right: -1px; width: 20px; height: 1px; background: var(--line-strong); }
-  @media (max-width: 860px) { .loop-connector { display: none; } .loop-step { padding-right: 0; } }
+  @media (max-width: 1060px) { .loop-connector { display: none; } .loop-step { padding-right: 0; } }
   .loop-note { margin-top: 30px; font-size: 13px; color: var(--slate); display: flex; align-items: center; gap: 8px; }
 
   /* ---------------- Evidence chain ---------------- */
@@ -238,7 +243,7 @@
 
   /* ---------------- Voor wie ---------------- */
   .forwho-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
-  @media (max-width: 860px) { .forwho-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 1060px) { .forwho-grid { grid-template-columns: 1fr; } }
   .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
   .chip { font-size: 12.5px; font-weight: 500; padding: 6px 12px; border-radius: 99px; background: var(--surface-alt); border: 1px solid var(--line); color: var(--slate); }
   .trigger-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
@@ -246,7 +251,7 @@
   .trigger-list svg { flex-shrink: 0; margin-top: 3px; color: var(--seal); }
 
   /* ---------------- Onderscheid ---------------- */
-  .diff-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .diff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
   @media (max-width: 980px) { .diff-grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 560px) { .diff-grid { grid-template-columns: 1fr; } }
   .diff-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
@@ -259,7 +264,7 @@
     background: var(--navy); color: var(--navy-ink); border-radius: 20px; padding: clamp(36px, 5vw, 56px);
     display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center;
   }
-  @media (max-width: 860px) { .band { grid-template-columns: 1fr; } }
+  @media (max-width: 1060px) { .band { grid-template-columns: 1fr; } }
   .band h2 { color: #fff; font-size: clamp(1.5rem, 2.6vw, 2.1rem); margin-bottom: 12px; }
   .band p { color: var(--navy-dim); font-size: 14.5px; line-height: 1.6; max-width: 46ch; }
   .band-stats { display: grid; grid-template-columns: repeat(3, auto); gap: 28px; justify-content: start; }
@@ -273,7 +278,7 @@
 
   /* ---------------- Roadmap ---------------- */
   .rm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  @media (max-width: 860px) { .rm-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 1060px) { .rm-grid { grid-template-columns: 1fr; } }
   .rm-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
   .rm-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
   .rm-card svg { color: var(--seal); flex-shrink: 0; }
@@ -297,7 +302,7 @@
 
   /* ---------------- Contact ---------------- */
   .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: start; }
-  @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 1060px) { .contact-grid { grid-template-columns: 1fr; } }
   .mailto-blok { display: flex; flex-direction: column; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 26px; }
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   @media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } }
@@ -342,12 +347,12 @@
     .foot-links { row-gap: 0; }
   }
   .over-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: clamp(32px, 5vw, 60px); align-items: center; }
-  @media (max-width: 860px) { .over-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 1060px) { .over-grid { grid-template-columns: 1fr; } }
   .over-foto { margin: 0; }
   .over-foto img { width: 100%; height: auto; border-radius: 14px; display: block;
                    border: 1px solid var(--line); box-shadow: 0 20px 44px -26px rgba(20,24,31,0.3); }
   .over-foto figcaption { margin-top: 10px; font-size: 12px; color: var(--slate-soft); }
-  @media (max-width: 860px) { .over-foto { max-width: 260px; } }
+  @media (max-width: 1060px) { .over-foto { max-width: 260px; } }
 </style>
 </head>
 <body>
@@ -554,13 +559,8 @@
         <div class="eyebrow">Wat dit anders maakt</div>
         <h2>Eén cockpit voor techniek én aantoonbare compliance.</h2>
       </div>
-      <div class="diff-grid reveal">
-        
-        <div class="diff-card">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>
-          <h3>Normenkader-mapping</h3>
-          <p>AVG, NIS2 en ISO 27001 in dezelfde taal als je auditor, per requirement.</p>
-        </div>
+      
+        <div class="diff-grid reveal">
         <div class="diff-card">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
           <h3>Van gat naar conceptdocument</h3>
@@ -794,13 +794,11 @@
         if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
       });
     }, { threshold: 0.12 });
-    reveals.forEach/* Het pilotformulier is vervangen door een mailto-link: geen externe
-     verwerker, dus ook geen verwerkersovereenkomst nodig. */
-  }
+    reveals.forEach(function (el) { io.observe(el); });
+    }
 
-// Het pilotformulier is vervangen door een rechtstreekse mailto-link:
+  // Het pilotformulier is vervangen door een rechtstreekse mailto-link:
   // geen externe verwerker, dus ook geen verwerkersovereenkomst nodig.
-
 })();
 </script>
 </body>
