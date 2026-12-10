@@ -59,7 +59,7 @@
   :root {
     --paper: #F6F7F5;
     --surface: #FFFFFF;
-    --surface-alt: #FBFAF8;
+    --surface-alt: #EDEFEA;
     --line: #E4E7E9;
     --line-strong: #D7DBDE;
     --ink: #14181F;
@@ -139,7 +139,7 @@
   }
   .eyebrow::before { content: ""; width: 16px; height: 1px; background: var(--seal); display: inline-block; }
   .lede { font-size: 17px; line-height: 1.65; color: var(--slate); max-width: 62ch; }
-  section { padding: clamp(64px, 9vw, 112px) 0; }
+  section { padding: clamp(42px, 5.8vw, 72px) 0; }
 
   /* ---------------- Header ---------------- */
   header.site {
@@ -186,8 +186,8 @@
   #mobile-panel .btn { margin-top: 14px; width: 100%; justify-content: center; }
 
   /* ---------------- Hero ---------------- */
-  .hero { padding: clamp(56px, 9vw, 100px) 0 clamp(40px, 6vw, 72px); }
-  .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
+  .hero { padding: clamp(40px, 6vw, 72px) 0 clamp(32px, 4.5vw, 56px); }
+  .hero-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
   @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
   h1.hero-title { font-size: clamp(2.1rem, 4.4vw, 3.4rem); line-height: 1.08; margin-bottom: 20px; }
   h1.hero-title em { font-style: normal; color: var(--seal-ink); }
@@ -196,40 +196,25 @@
   .hero-actions .btn-ghost:hover svg { transform: translate(2px, -2px); }
 
   .hero-visual { position: relative; }
-  .doc-card {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px;
-    box-shadow: 0 1px 2px rgba(20,24,31,0.05), 0 20px 44px -24px rgba(20,24,31,0.28);
-    position: relative;
+  /* Een schermafdruk van het product in een eenvoudig vensterkader. Geen nagebouwd
+     kaartje meer: wat je hier ziet, is het scherm zelf. */
+  .scherm-kader {
+    margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    overflow: hidden; box-shadow: 0 1px 2px rgba(20,24,31,0.05), 0 22px 46px -26px rgba(20,24,31,0.32);
   }
-  .doc-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
-  .doc-card-head .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--slate); }
-  .doc-score-row { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
-  .doc-ring { position: relative; width: 74px; height: 74px; flex-shrink: 0; }
-  .doc-ring .val { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .doc-ring .val b { font-size: 19px; font-weight: 600; line-height: 1; }
-  .doc-ring .val small { font-size: 8px; color: var(--slate); }
-  .doc-fw-name { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
-  .doc-fw-sub { font-size: 12px; color: var(--slate); }
-  .doc-bars { display: flex; flex-direction: column; gap: 10px; }
-  .doc-bar-row { display: flex; align-items: center; gap: 10px; }
-  .doc-bar-row .lbl { font-size: 12px; width: 46px; flex-shrink: 0; color: var(--slate); }
-  .doc-bar-track { flex: 1; height: 5px; background: var(--track); border-radius: 99px; overflow: hidden; }
-  .doc-bar-fill { height: 100%; border-radius: 99px; }
-  .doc-bar-row .pct { font-size: 11.5px; width: 30px; text-align: right; flex-shrink: 0; }
-  .seal-stamp {
-    position: absolute; top: -22px; right: -18px; width: 84px; height: 84px;
-    filter: drop-shadow(0 10px 18px rgba(180,128,46,0.35));
-  }
+  .scherm-balk { display: flex; align-items: center; gap: 6px; padding: 10px 14px;
+                 background: var(--surface-alt); border-bottom: 1px solid var(--line); }
+  .scherm-balk span { width: 9px; height: 9px; border-radius: 99px; background: var(--line-strong); }
+  .scherm-kader img { display: block; width: 100%; height: auto; }
+  .scherm-kader figcaption { font-size: 12px; color: var(--slate-soft); padding: 10px 14px;
+                             border-top: 1px solid var(--line); background: var(--surface); }
   @media (prefers-reduced-motion: no-preference) {
-    .seal-stamp { animation: stamp-drop .7s cubic-bezier(.2,1.4,.4,1) .25s backwards; }
-    .doc-card { animation: card-in .6s ease-out backwards; }
+    .scherm-kader { animation: card-in .6s ease-out backwards; }
   }
-  @keyframes stamp-drop { 0% { opacity: 0; transform: translateY(-40px) rotate(-18deg) scale(0.7); } 70% { transform: translateY(3px) rotate(4deg) scale(1.03); } 100% { opacity: 1; transform: translateY(0) rotate(-8deg) scale(1); } }
   @keyframes card-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-  @media (max-width: 900px) { .seal-stamp { width: 64px; height: 64px; top: -16px; right: -10px; } }
 
   /* ---------------- Section scaffolding ---------------- */
-  .section-head { max-width: 640px; margin-bottom: 44px; }
+  .section-head { max-width: 640px; margin-bottom: 30px; }
   .section-head h2 { font-size: clamp(1.5rem, 2.6vw, 2.15rem); line-height: 1.15; margin-bottom: 14px; }
   .reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
   .reveal.in { opacity: 1; transform: translateY(0); }
@@ -256,6 +241,15 @@
   .loop-connector { position: absolute; top: 6px; right: -1px; width: 20px; height: 1px; background: var(--line-strong); }
   @media (max-width: 1060px) { .loop-connector { display: none; } .loop-step { padding-right: 0; } }
   .loop-note { margin-top: 30px; font-size: 13px; color: var(--slate); display: flex; align-items: center; gap: 8px; }
+
+  /* Tekst naast een groot beeld: één sectie met een ander ritme dan de rest, en het
+     scherm waar de tekst over gaat staat er meteen naast. */
+  .bewijs-blok { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 48px);
+                 align-items: center; margin: 40px 0 24px; }
+  @media (max-width: 900px) { .bewijs-blok { grid-template-columns: 1fr; gap: 24px; } }
+  .bewijs-tekst h3 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 500;
+                     font-size: clamp(1.3rem, 2.1vw, 1.7rem); line-height: 1.2; margin: 0 0 12px; }
+  .bewijs-tekst p { font-size: 15px; line-height: 1.65; color: var(--slate); margin: 0; }
 
   /* ---------------- Evidence chain ---------------- */
   .chain-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: clamp(20px, 3vw, 30px); }
@@ -335,19 +329,47 @@
           border: 1px solid var(--line-strong); color: var(--slate); background: var(--surface-alt); }
   .pill-medium { color: var(--seal-ink); border-color: var(--seal-soft-border); background: var(--seal-soft); }
   .pill-good { color: var(--good); border-color: color-mix(in srgb, var(--good) 35%, #fff); background: color-mix(in srgb, var(--good) 8%, #fff); }
-  .band-stats div b { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 26px; color: #fff; }
+  .band-stats div b { display: block; font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; color: #fff; }
   .band-stats div span { font-size: 12px; color: var(--navy-dim); }
 
   /* ---------------- Roadmap ---------------- */
-  .rm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  @media (max-width: 1060px) { .rm-grid { grid-template-columns: 1fr; } }
-  .rm-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
-  .rm-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-  .rm-card svg { color: var(--seal); flex-shrink: 0; }
-  .rm-card h3 { font-family: 'Inter', sans-serif; font-size: 15.5px; font-weight: 600; margin: 0; }
+  .rm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+  @media (max-width: 1060px) { .rm-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 720px) { .rm-grid { grid-template-columns: 1fr; } }
+  /* Gelijke hoogte, en de link steeds onderaan: de kaarten stonden met ongelijke
+     onderkanten naast elkaar en dat gaf elke rij een rafelrand. */
+  .rm-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+             padding: 0 0 20px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+  .rm-card > :not(.rm-beeld) { margin-left: 20px; margin-right: 20px; }
+  .rm-beeld { display: block; border-bottom: 1px solid var(--line); background: var(--surface-alt);
+              margin-bottom: 4px; }
+  .rm-beeld img { display: block; width: 100%; height: auto; }
+  /* Op één kolom wordt elke duimnagel bijna zo breed als het scherm; dan is 3:2 te hoog en
+     wordt de pagina onnodig lang. Een liggender uitsnede van dezelfde bovenkant. */
+  @media (max-width: 720px) {
+    .rm-beeld img { aspect-ratio: 16 / 9; object-fit: cover; object-position: top center; }
+  }
+  .rm-beeld:hover img { opacity: 0.92; }
+  .rm-card h3 { font-family: 'Inter', sans-serif; font-size: 15.5px; font-weight: 600; margin: 8px 20px 0; }
   .rm-card p { font-size: 13.5px; line-height: 1.6; color: var(--slate); margin: 0; }
   .rm-card ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.65; color: var(--slate); }
   .rm-card ul strong { color: var(--ink); font-weight: 600; }
+  .rm-card .rm-link { margin-top: auto; padding-top: 4px; font-size: 12.5px; font-weight: 600;
+                      color: var(--seal-ink); text-decoration: none; }
+  .rm-card .rm-link:hover { text-decoration: underline; }
+  /* Eén brede kaart onder de rij: tekst zonder beeld, zodat het raster niet half gevuld
+     eindigt en de sectie een ander ritme krijgt. */
+  .breed-kaart { display: flex; gap: 16px; align-items: flex-start; margin-top: 20px;
+                 background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .breed-kaart svg { color: var(--seal); flex-shrink: 0; margin-top: 2px; }
+  .breed-kaart h3 { font-family: 'Inter', sans-serif; font-size: 15.5px; font-weight: 600; margin: 0 0 6px; }
+  .breed-kaart p { font-size: 13.5px; line-height: 1.6; color: var(--slate); margin: 0; max-width: 90ch; }
+
+  /* De roadmapkaarten delen de klasse maar hebben geen beeld; zonder dit begint hun tekst
+     tegen de rand omdat de binnenmarge bij .rm-card nu bij de onderdelen zit. */
+  #roadmap .rm-card { padding: 24px; }
+  #roadmap .rm-card > * { margin-left: 0; margin-right: 0; }
+  #roadmap .rm-card h3 { margin: 0; }
 
   /* ---------------- FAQ ---------------- */
   .faq-list { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
@@ -413,6 +435,13 @@
     .more-link, .back-link, .brand { min-height: 44px; display: inline-flex; align-items: center; }
     .foot-kolom a, .rm-card a { min-height: 40px; display: inline-flex; align-items: center; }
   }
+  /* Het gezicht bij de uitnodiging, niet alleen onderaan de pagina: je praat met een
+     persoon, niet met een formulier (dat er bewust niet is). */
+  .contact-kop { display: flex; align-items: center; gap: 16px; }
+  .portret-klein { border-radius: 50%; object-fit: cover; object-position: center 20%;
+                   border: 2px solid var(--surface); box-shadow: 0 6px 16px -8px rgba(20,24,31,0.4); flex-shrink: 0; }
+  @media (max-width: 480px) { .portret-klein { width: 56px; height: 56px; } }
+
   .over-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: clamp(32px, 5vw, 60px); align-items: center; }
   @media (max-width: 1060px) { .over-grid { grid-template-columns: 1fr; } }
   .over-foto { margin: 0; }
@@ -473,34 +502,14 @@
         </div>
       </div>
       <div class="hero-visual">
-        <div class="doc-card">
-          <svg class="seal-stamp" viewBox="0 0 100 100" fill="none">
-            <circle cx="50" cy="50" r="46" fill="var(--seal)"/>
-            <circle cx="50" cy="50" r="38" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="2 3" opacity="0.7"/>
-            <text x="50" y="57" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="30" font-weight="600" fill="#fff">H</text>
-          </svg>
-          <div class="doc-card-head">
-            <span class="tag">Beveiligingsscore &middot; demo-organisatie</span>
-          </div>
-          <div class="doc-score-row">
-            <div class="doc-ring">
-              <svg viewBox="0 0 100 100" width="74" height="74">
-                <circle cx="50" cy="50" r="44" fill="none" stroke="var(--track)" stroke-width="8"/>
-                <circle cx="50" cy="50" r="44" fill="none" stroke="var(--seal)" stroke-width="8" stroke-dasharray="97 277" stroke-linecap="round" transform="rotate(-90 50 50)"/>
-              </svg>
-              <div class="val"><b class="mono">35</b><small>/ 100</small></div>
-            </div>
-            <div>
-              <div class="doc-fw-name">Bollenstreek Techniek BV</div>
-              <div class="doc-fw-sub">60% maatregelen &middot; 25% scan &middot; 15% hygi&euml;ne</div>
-            </div>
-          </div>
-          <div class="doc-bars">
-            <div class="doc-bar-row"><span class="lbl">AVG</span><div class="doc-bar-track"><div class="doc-bar-fill" style="width:31%;background:var(--good);"></div></div><span class="pct mono">31,3%</span></div>
-            <div class="doc-bar-row"><span class="lbl">NIS2</span><div class="doc-bar-track"><div class="doc-bar-fill" style="width:27%;background:var(--seal);"></div></div><span class="pct mono">27,3%</span></div>
-            <div class="doc-bar-row"><span class="lbl">ISO</span><div class="doc-bar-track"><div class="doc-bar-fill" style="width:21%;background:var(--high);"></div></div><span class="pct mono">3 / 14</span></div>
-          </div>
-        </div>
+        <figure class="scherm-kader">
+          <div class="scherm-balk" aria-hidden="true"><span></span><span></span><span></span></div>
+          <img src="img/product/hero-overzicht.webp"
+               srcset="img/product/hero-overzicht.webp 1x, img/product/hero-overzicht@2x.webp 2x"
+               width="700" height="350" fetchpriority="high" decoding="async"
+               alt="Het overzichtsscherm van HelderBeveiligd: beveiligingsscore 35 van 100 met de opbouw eronder, en de eerstvolgende actie.">
+          <figcaption>Demo-organisatie, cijfers berekend door het product</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -512,9 +521,10 @@
           <div class="eyebrow">Waarom HelderBeveiligd</div>
           <h2>Technisch veilig zijn en het kunnen aantonen zijn twee verschillende dingen.</h2>
           <p class="lede" style="margin-top:16px;">Scanningplatforms vertellen je of je poorten, SSL en endpoints in orde zijn. Waardevol — maar het is een infrastructuurstatus, geen bewijsvoering. De meeste scanners lezen je beleid niet, koppelen het niet aan een normenkader en laten niet zien wélk document welke control dekt en wat er nog ontbreekt.</p>
+          <p class="lede" style="margin-top:14px;">HelderBeveiligd laat zien wat je <em style="font-style:normal;color:var(--seal-ink);font-weight:600;">aantoonbaar</em> op orde hebt en wat niet, met het citaat uit je eigen beleid eronder en de acties om het gat te dichten.</p>
         </div>
         <blockquote class="seal-quote">
-          "Technische scanners vertellen je of je poorten dicht staan. HelderBeveiligd laat zien wat je <em style="font-style:normal;color:var(--seal-ink);">aantoonbaar</em> op orde hebt en wat niet — met het citaat uit je eigen beleid eronder, en de acties om het gat te dichten. Het zegt nooit dat je ergens aan voldoet; dat is aan je auditor en je toezichthouder."
+          Het zegt nooit dat je ergens aan voldoet. Dat is aan je auditor en je toezichthouder &mdash; niet aan software.
         </blockquote>
       </div>
     </div>
@@ -537,17 +547,23 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 1 3 6.7"/><path d="M3 21v-6h6"/></svg>
         Geen momentopname — na "Handel" begint de lus opnieuw bij de volgende upload of scan.
       </div>
-    </div>
-  </section>
 
-  <section id="bewijs">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div class="eyebrow">Geen AI-score zonder bewijs</div>
-        <h2>Elke score is te herleiden naar een document.</h2>
-        <p class="lede">Het taalmodel zoekt passages en doet voorstellen. De status komt niet uit dat model maar uit vaste regels in de software: een citaat telt alleen als het lettérlijk in je document staat, het document vastgesteld en niet verlopen is, en er — waar dat hoort — bewijs is dat de maatregel ook echt draait. Verzint het model iets, dan komt het nergens terecht.</p>
+      <div class="bewijs-blok reveal" id="bewijs">
+        <div class="bewijs-tekst">
+          <div class="eyebrow">Geen AI-score zonder bewijs</div>
+          <h3>Elke score is te herleiden naar een document.</h3>
+          <p>Het taalmodel zoekt passages en doet voorstellen. De status komt niet uit dat model maar uit vaste regels in de software: een citaat telt alleen als het lettérlijk in je document staat, het document vastgesteld en niet verlopen is, en er — waar dat hoort — bewijs is dat de maatregel ook echt draait. Verzint het model iets, dan komt het nergens terecht.</p>
+        </div>
+        <figure class="scherm-kader">
+          <div class="scherm-balk" aria-hidden="true"><span></span><span></span><span></span></div>
+          <img src="img/product/citaat.webp"
+               srcset="img/product/citaat.webp 1x, img/product/citaat@2x.webp 2x"
+               width="700" height="501" loading="lazy" decoding="async"
+               alt="Toetsvragen bij een maatregel, met onder elke vraag het letterlijke citaat uit het vastgestelde document.">
+          <figcaption>Dezelfde maatregel in het product</figcaption>
+        </figure>
       </div>
-      <div class="chain-card reveal">
+      <div class="chain-card">
         <div class="eyebrow" style="margin-bottom:10px;">Voorbeeld uit de demo-organisatie</div>
         <div class="chain-row">
           <div class="chain-node mono"><span class="k">Document</span><span class="v">Informatiebeveiligingsbeleid.docx</span></div>
@@ -570,104 +586,116 @@
     </div>
   </section>
 
-  <section id="nu-werkt" style="background:var(--surface-alt);">
+  <section id="nu-werkt">
     <div class="wrap">
       <div class="section-head reveal">
         <div class="eyebrow">Gebouwd en getest</div>
         <h2>Wat er vandaag werkt.</h2>
-        <p class="lede">Geen voornemens: dit draait, met 697 geautomatiseerde tests eronder. Bekijk de schermafdrukken in <a href="dashboard.html" style="color:var(--seal-ink);">het product in beeld</a>.</p>
+        <p class="lede">Geen voornemens: dit draait, met 697 geautomatiseerde tests eronder. Klik een beeld om het hele scherm te zien.</p>
       </div>
       <div class="rm-grid reveal">
-
-        <div class="rm-card">
-          <div class="rm-card-head">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
-            <span class="pill pill-good">Werkt</span>
-          </div>
+        <article class="rm-card">
+          <a class="rm-beeld" href="dashboard.html#bewijs">
+            <img src="img/product/maatregel-bewijs-mini.webp"
+                 srcset="img/product/maatregel-bewijs-mini.webp 1x, img/product/maatregel-bewijs-mini@2x.webp 2x"
+                 width="720" height="480" loading="lazy" decoding="async" alt="Het scherm van één maatregel, met per toetsvraag het citaat uit het document eronder.">
+          </a>
           <h3>Beoordeling met het citaat erbij</h3>
           <p>Twaalf maatregelen met toetsvragen, gekoppeld aan ISO 27001, NIS2, de AVG en de Cyberbeveiligingswet. Per vraag het letterlijke citaat uit je eigen document, met de kop waar het onder staat.</p>
           <ul>
             <li><strong>Het model stelt voor, de code beslist</strong> — een citaat telt alleen als het er letterlijk staat</li>
             <li><strong>Opzet is geen bestaan</strong> — beleid zonder uitvoeringsbewijs komt niet verder dan gedeeltelijk</li>
           </ul>
-          <a href="dashboard.html#bewijs" style="font-size:12.5px;font-weight:600;color:var(--seal-ink);text-decoration:none;">Bekijk het bewijs onder één maatregel →</a>
-        </div>
+          <a class="rm-link" href="dashboard.html#bewijs">Bekijk het bewijs onder één maatregel →</a>
+        </article>
 
-        <div class="rm-card">
-          <div class="rm-card-head">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
-            <span class="pill pill-good">Werkt</span>
-          </div>
+        <article class="rm-card">
+          <a class="rm-beeld" href="dashboard.html#risicos">
+            <img src="img/product/risicos-mini.webp"
+                 srcset="img/product/risicos-mini.webp 1x, img/product/risicos-mini@2x.webp 2x"
+                 width="720" height="480" loading="lazy" decoding="async" alt="Het risicoregister met vijfentwintig risico's, elk met kans, impact en restrisico.">
+          </a>
           <h3>Risicoregister voor het mkb</h3>
           <p>Vijfentwintig risico's om mee te beginnen: accountovername na phishing, ransomware, factuurfraude via nep-mail van de directeur, back-up die niet terug te zetten blijkt. Elk gekoppeld aan maatregelen.</p>
           <ul>
             <li><strong>5×5-matrix op het restrisico</strong> — wat er overblijft ná je maatregelen</li>
             <li><strong>Accepteren vraagt een bestuursakkoord</strong> en een einddatum; anders is het vergeten</li>
           </ul>
-          <a href="dashboard.html#risicos" style="font-size:12.5px;font-weight:600;color:var(--seal-ink);text-decoration:none;">Bekijk het register →</a>
-        </div>
+          <a class="rm-link" href="dashboard.html#risicos">Bekijk het register →</a>
+        </article>
 
-        <div class="rm-card">
-          <div class="rm-card-head">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 12H3"/><path d="M16 6H3"/><path d="M16 18H3"/><path d="m17 12 3 3 4-5"/></svg>
-            <span class="pill pill-good">Werkt</span>
-          </div>
+        <article class="rm-card">
+          <a class="rm-beeld" href="dashboard.html#taken">
+            <img src="img/product/taken-mini.webp"
+                 srcset="img/product/taken-mini.webp 1x, img/product/taken-mini@2x.webp 2x"
+                 width="720" height="480" loading="lazy" decoding="async" alt="De takenlijst met openstaande acties, elk met een deadline en een eigenaar.">
+          </a>
           <h3>Een werklijst, geen rapport om in te lijsten</h3>
-          <p>De gaten uit de beoordeling worden taken, met een deadline naar het belang van de maatregel en een eigenaar. Elke maandagochtend een mail met wat er open staat — en niets als er niets open staat.</p>
+          <p>De gaten uit de beoordeling worden taken, met een deadline naar het belang van de maatregel en een eigenaar. Elke maandagochtend een mail met wat er open staat.</p>
           <ul>
             <li><strong>Zichtbaar het label AI-voorstel</strong> — jij beslist wat ervan gebeurt</li>
-            <li><strong>Een gat dat je dicht, sluit zijn eigen taak</strong></li>
+            <li><strong>Een gat dat je dicht</strong>, sluit zijn eigen taak</li>
           </ul>
-          <a href="dashboard.html#taken" style="font-size:12.5px;font-weight:600;color:var(--seal-ink);text-decoration:none;">Bekijk de takenlijst →</a>
-        </div>
+          <a class="rm-link" href="dashboard.html#taken">Bekijk de takenlijst →</a>
+        </article>
 
-        <div class="rm-card">
-          <div class="rm-card-head">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M15 2v5h5"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
-            <span class="pill pill-good">Werkt</span>
-          </div>
+        <article class="rm-card">
+          <a class="rm-beeld" href="dashboard.html#documenten">
+            <img src="img/product/documenten-mini.webp"
+                 srcset="img/product/documenten-mini.webp 1x, img/product/documenten-mini@2x.webp 2x"
+                 width="720" height="480" loading="lazy" decoding="async" alt="Het documentenscherm met geüploade en zelf opgestelde documenten, met hun status.">
+          </a>
           <h3>Van gat naar conceptdocument</h3>
           <p>Vijf sjablonen: informatiebeveiligingsbeleid, wachtwoord- en MFA-beleid, incidentresponsplan, een back-up- en continuïteitsplan en een awarenessplan. Je beantwoordt de vragen, je krijgt een Word-bestand.</p>
           <ul>
             <li><strong>Wat je niet weet, blijft een zichtbare vraag</strong> in het document — er wordt niets verzonnen</li>
             <li><strong>De meldtermijnen staan vast</strong> (AVG 72 uur, Cbw 24 uur) en zijn geen invulveld</li>
           </ul>
-          <a href="dashboard.html#documenten" style="font-size:12.5px;font-weight:600;color:var(--seal-ink);text-decoration:none;">Bekijk de documenten →</a>
-        </div>
+          <a class="rm-link" href="dashboard.html#documenten">Bekijk de documenten →</a>
+        </article>
 
-        <div class="rm-card">
-          <div class="rm-card-head">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-            <span class="pill pill-good">Werkt</span>
-          </div>
+        <article class="rm-card">
+          <a class="rm-beeld" href="dashboard.html#rapporten">
+            <img src="img/product/rapporten-mini.webp"
+                 srcset="img/product/rapporten-mini.webp 1x, img/product/rapporten-mini@2x.webp 2x"
+                 width="720" height="480" loading="lazy" decoding="async" alt="Het rapportenscherm met vastgelegde rapporten en hun hashwaarde.">
+          </a>
           <h3>Maandrapport voor de directie</h3>
           <p>Eén pagina: de score met zijn opbouw, het verschil met vorige maand, de stand per norm, de drie acties die het meeste opleveren en wat er verlopen is.</p>
           <ul>
             <li><strong>Het verandert niet meer</strong> — een nieuwe stand is een nieuw rapport</li>
             <li><strong>Met een SHA-256</strong>, zodat later is na te gaan dat een pdf hetzelfde zegt als toen</li>
           </ul>
-          <a href="dashboard.html#rapporten" style="font-size:12.5px;font-weight:600;color:var(--seal-ink);text-decoration:none;">Bekijk de rapporten →</a>
-        </div>
+          <a class="rm-link" href="dashboard.html#rapporten">Bekijk de rapporten →</a>
+        </article>
 
-        <div class="rm-card">
-          <div class="rm-card-head">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.5 8.5-.16.05-.34.05-.5 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-            <span class="pill pill-good">Werkt</span>
-          </div>
+        <article class="rm-card">
+          <a class="rm-beeld" href="dashboard.html#rapporten">
+            <img src="img/product/verzekeraarsdossier-mini.webp"
+                 srcset="img/product/verzekeraarsdossier-mini.webp 1x, img/product/verzekeraarsdossier-mini@2x.webp 2x"
+                 width="720" height="480" loading="lazy" decoding="async" alt="De kaart Verzekeraarsdossier in het rapportenscherm, met de datum waarop je de stand vastlegt.">
+          </a>
           <h3>Verzekeraarsdossier</h3>
-          <p>Een dossier dat je aan je verzekeraar of je tussenpersoon kunt geven. Twaalf vragen die ik zelf heb opgesteld rond de onderwerpen die in zo'n aanvraag terugkomen: MFA, back-ups, updates, awareness, incidentplan en versleuteling. Per antwoord de status, de maatregel en het bewijs — het citaat met documenttitel erbij. HelderBeveiligd geeft geen advies over verzekeringen, dekking of premie.</p>
+          <p>Een dossier dat je aan je verzekeraar of je tussenpersoon kunt geven. Twaalf vragen over MFA, back-ups, updates, awareness, incidentplan en versleuteling, met per antwoord de status en het bewijs.</p>
           <ul>
             <li><strong>Acht vragen onderbouwd</strong> met vastgelegd bewijs uit je eigen documenten</li>
-            <li><strong>Vier eerlijk op "niet beoordeeld"</strong> — over EDR, netwerksegmentatie, 24/7-monitoring en het vierogenprincipe doet HelderBeveiligd geen uitspraak, mét de reden erbij</li>
+            <li><strong>Vier eerlijk op "niet beoordeeld"</strong> — over EDR, segmentatie, 24/7-monitoring en het vierogenprincipe, mét de reden</li>
           </ul>
-          <a href="dashboard.html#rapporten" style="font-size:12.5px;font-weight:600;color:var(--seal-ink);text-decoration:none;">Bekijk het dossier →</a>
-        </div>
+          <a class="rm-link" href="dashboard.html#rapporten">Bekijk het dossier →</a>
+        </article>
+      </div>
 
+      <div class="breed-kaart reveal">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.5 8.5-.16.05-.34.05-.5 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+        <div>
+          <h3>Scan én beleid, in één cockpit</h3>
+          <p>Het TLS-certificaat, de doorverwijzing naar https, SPF en DMARC en de securityheaders — naast je documentatie, niet in een tweede tool die je er zelf bij moet houden. De scan is bewust passief: geen poortscan, en alleen op een domein waarvan je het eigendom met een DNS-record hebt aangetoond.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="frameworks">
+  <section id="frameworks" style="background:var(--surface-alt);">
     <div class="wrap">
       <div class="section-head reveal">
         <div class="eyebrow">Eén cockpit, vier normenkaders</div>
@@ -709,7 +737,7 @@
     </div>
   </section>
 
-  <section id="wetgeving" style="background:var(--surface-alt);">
+  <section id="wetgeving">
     <div class="wrap">
       <div class="section-head reveal">
         <div class="eyebrow">Wat de wet zegt &mdash; met de bron erbij</div>
@@ -757,7 +785,7 @@
     </div>
   </section>
 
-  <section id="voor-wie">
+  <section id="voor-wie" style="background:var(--surface-alt);">
     <div class="wrap">
       <div class="forwho-grid reveal">
         <div>
@@ -775,28 +803,6 @@
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.5 8.5-.16.05-.34.05-.5 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg><span>De cyberverzekeraar vraagt om aantoonbare maatregelen voordat hij je accepteert.</span></li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.5 8.5-.16.05-.34.05-.5 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg><span>De accountant stelt bij de jaarrekeningcontrole vragen over IT-beheersing en cyberrisico's.</span></li>
         </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="onderscheid" style="background:var(--surface-alt);">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div class="eyebrow">Wat dit anders maakt</div>
-        <h2>Eén cockpit voor de techniek én het bewijs eronder.</h2>
-      </div>
-      
-        <div class="diff-grid reveal">
-        <div class="diff-card">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
-          <h3>Van gat naar conceptdocument</h3>
-          <p>Ontbreekt een plan? Dan stelt de software er een concept van op uit jouw antwoorden — in plaats van een lege regel in een checklist. Daar komt geen taalmodel aan te pas: de tekst staat in het sjabloon, en wat jij niet weet, blijft als zichtbare vraag in het document staan.</p>
-        </div>
-        <div class="diff-card">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.5 8.5-.16.05-.34.05-.5 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
-          <h3>Scan én beleid, in één cockpit</h3>
-          <p>Het TLS-certificaat, de doorverwijzing naar https, SPF en DMARC en de securityheaders — naast je documentatie, niet in een tweede tool die je er zelf bij moet houden. De scan is bewust passief: geen poortscan, en alleen op een domein waarvan je het eigendom met een DNS-record hebt aangetoond.</p>
-        </div>
       </div>
     </div>
   </section>
@@ -858,15 +864,15 @@
           <p>Er loopt nog geen pilot: ik zoek de eerste deelnemers, en het liefst via accountantskantoren en IT-dienstverleners in de Bollenstreek. Geen landelijke uitrol, maar een paar bedrijven écht goed geholpen.</p>
         </div>
         <div class="band-stats">
-          <div><b class="mono">4</b><span>normenkaders</span></div>
-          <div><b class="mono">5</b><span>gemeenten in scope</span></div>
-          <div><b class="mono">10–150</b><span>fte doelgroep</span></div>
+          <div><b>4</b><span>normenkaders</span></div>
+          <div><b>5</b><span>gemeenten in scope</span></div>
+          <div><b>10–150</b><span>fte doelgroep</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="over">
+  <section id="over" style="background:var(--surface-alt);">
       <div class="wrap">
         <div class="over-grid reveal">
           <div>
@@ -896,7 +902,7 @@
       </div>
     </section>
 
-    <section id="faq" style="background:var(--surface-alt);">
+    <section id="faq">
     <div class="wrap">
       <div class="section-head reveal">
         <div class="eyebrow">Veelgestelde vragen</div>
@@ -937,12 +943,15 @@
     </div>
   </section>
 
-  <section id="contact">
+  <section id="contact" style="background:var(--surface-alt);">
     <div class="wrap">
       <div class="contact-grid reveal">
         <div>
           <div class="eyebrow">Fase 1 · Bollenstreek pilot</div>
-          <h2>Praat met mij over een pilot.</h2>
+          <div class="contact-kop">
+            <img class="portret-klein" src="img/levi.jpg" width="72" height="72" loading="lazy" decoding="async" alt="Levi Hekman">
+            <h2>Praat met mij over een pilot.</h2>
+          </div>
           <p class="lede" style="margin-top:16px;">Ben je accountant, MSP, verzekeraar of ondernemer in de Bollenstreek en wil je HelderBeveiligd als eerste testen? Laat het me weten.</p>
         </div>
         <div id="contact-panel">
