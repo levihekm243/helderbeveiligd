@@ -350,6 +350,9 @@
     .rm-beeld img { aspect-ratio: 16 / 9; object-fit: cover; object-position: top center; }
   }
   .rm-beeld:hover img { opacity: 0.92; }
+  /* De kaart knipt af (overflow: hidden), dus een rand búiten de link verdwijnt. Daarom
+     naar binnen: zo blijft met het toetsenbord zichtbaar waar je bent. */
+  .rm-beeld:focus-visible { outline: 3px solid var(--seal); outline-offset: -3px; }
   .rm-card h3 { font-family: 'Inter', sans-serif; font-size: 15.5px; font-weight: 600; margin: 8px 20px 0; }
   .rm-card p { font-size: 13.5px; line-height: 1.6; color: var(--slate); margin: 0; }
   .rm-card ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.65; color: var(--slate); }
