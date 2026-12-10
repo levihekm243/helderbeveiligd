@@ -273,6 +273,7 @@
           letter-spacing: 0.04em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px;
           border: 1px solid var(--line-strong); color: var(--slate); background: var(--surface-alt); }
   .pill-medium { color: var(--seal-ink); border-color: var(--seal-soft-border); background: var(--seal-soft); }
+  .pill-good { color: var(--good); border-color: color-mix(in srgb, var(--good) 35%, #fff); background: color-mix(in srgb, var(--good) 8%, #fff); }
   .band-stats div b { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 26px; color: #fff; }
   .band-stats div span { font-size: 12px; color: var(--navy-dim); }
 
@@ -366,6 +367,7 @@
     <nav class="primary">
       <a class="navlink" href="#hoe-het-werkt">Hoe het werkt</a>
       <a class="navlink" href="#bewijs">Bewijs</a>
+      <a class="navlink" href="#nu-werkt">Wat er werkt</a>
       <a class="navlink" href="#frameworks">Frameworks</a>
       <a class="navlink" href="#voor-wie">Voor wie</a>
       <a class="navlink" href="#onderscheid">Onderscheid</a>
@@ -383,6 +385,7 @@
   <div id="mobile-panel">
     <a class="navlink" href="#hoe-het-werkt">Hoe het werkt</a>
     <a class="navlink" href="#bewijs">Bewijs</a>
+      <a class="navlink" href="#nu-werkt">Wat er werkt</a>
     <a class="navlink" href="#frameworks">Frameworks</a>
     <a class="navlink" href="#voor-wie">Voor wie</a>
     <a class="navlink" href="#onderscheid">Onderscheid</a>
@@ -399,7 +402,7 @@
       <div>
         <div class="eyebrow">AI Security &amp; Compliance Cockpit — Bollenstreek MKB</div>
         <h1 class="hero-title">Weet niet alleen <em>dát</em> je veilig bent.<br>Weet waarom — en toon het aan.</h1>
-        <p class="lede">HelderBeveiligd leest je beleid, koppelt elke regel aan ISO 27001, NIS2 en de AVG, en genereert het bewijs dat je auditor, verzekeraar en toezichthouder daadwerkelijk willen zien. Automatisch. Elke dag actueel.</p>
+        <p class="lede">HelderBeveiligd leest je beleid, koppelt elke uitspraak aan ISO 27001, NIS2, de AVG en de Cyberbeveiligingswet, en maakt daar de documenten en rapporten van die je auditor, verzekeraar en toezichthouder willen zien — met het citaat erbij, zodat je het kunt nakijken.</p>
         <div class="hero-actions">
           <a class="btn btn-primary btn-lg" href="#contact">Pilot aanvragen</a>
           <a class="btn btn-ghost btn-lg" href="dashboard.html" target="_blank" rel="noopener">
@@ -506,7 +509,104 @@
     </div>
   </section>
 
-  <section id="frameworks" style="background:var(--surface-alt);">
+  <section id="nu-werkt" style="background:var(--surface-alt);">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Gebouwd en getest</div>
+        <h2>Wat er vandaag werkt.</h2>
+        <p class="lede">Geen voornemens: dit draait, met 646 geautomatiseerde tests eronder. Bekijk de schermafdrukken in <a href="dashboard.html" style="color:var(--seal-ink);">het product in beeld</a>.</p>
+      </div>
+      <div class="rm-grid reveal">
+
+        <div class="rm-card">
+          <div class="rm-card-head">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
+            <span class="pill pill-good">Werkt</span>
+          </div>
+          <h3>Beoordeling met het citaat erbij</h3>
+          <p>Twaalf maatregelen met toetsvragen, gekoppeld aan ISO 27001, NIS2, de AVG en de Cyberbeveiligingswet. Per vraag het letterlijke citaat uit je eigen document, met de kop waar het onder staat.</p>
+          <ul>
+            <li><strong>Het model stelt voor, de code beslist</strong> — een citaat telt alleen als het er letterlijk staat</li>
+            <li><strong>Opzet is geen bestaan</strong> — beleid zonder uitvoeringsbewijs komt niet verder dan gedeeltelijk</li>
+          </ul>
+          <a href="dashboard.html#bewijs" style="font-size:12.5px;font-weight:600;color:var(--seal-ink);text-decoration:none;">Bekijk het bewijs onder één maatregel →</a>
+        </div>
+
+        <div class="rm-card">
+          <div class="rm-card-head">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            <span class="pill pill-good">Werkt</span>
+          </div>
+          <h3>Risicoregister voor het mkb</h3>
+          <p>Vijfentwintig risico's om mee te beginnen: accountovername na phishing, ransomware, factuurfraude via nep-mail van de directeur, back-up die niet terug te zetten blijkt. Elk gekoppeld aan maatregelen.</p>
+          <ul>
+            <li><strong>5×5-matrix op het restrisico</strong> — wat er overblijft ná je maatregelen</li>
+            <li><strong>Accepteren vraagt een bestuursakkoord</strong> en een einddatum; anders is het vergeten</li>
+          </ul>
+          <a href="dashboard.html#risicos" style="font-size:12.5px;font-weight:600;color:var(--seal-ink);text-decoration:none;">Bekijk het register →</a>
+        </div>
+
+        <div class="rm-card">
+          <div class="rm-card-head">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 12H3"/><path d="M16 6H3"/><path d="M16 18H3"/><path d="m17 12 3 3 4-5"/></svg>
+            <span class="pill pill-good">Werkt</span>
+          </div>
+          <h3>Een werklijst, geen rapport om in te lijsten</h3>
+          <p>De gaten uit de beoordeling worden taken, met een deadline naar het belang van de maatregel en een eigenaar. Elke maandagochtend een mail met wat er open staat — en niets als er niets open staat.</p>
+          <ul>
+            <li><strong>Zichtbaar het label AI-voorstel</strong> — jij beslist wat ervan gebeurt</li>
+            <li><strong>Een gat dat je dicht, sluit zijn eigen taak</strong></li>
+          </ul>
+          <a href="dashboard.html#taken" style="font-size:12.5px;font-weight:600;color:var(--seal-ink);text-decoration:none;">Bekijk de takenlijst →</a>
+        </div>
+
+        <div class="rm-card">
+          <div class="rm-card-head">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M15 2v5h5"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+            <span class="pill pill-good">Werkt</span>
+          </div>
+          <h3>Van gat naar conceptdocument</h3>
+          <p>Vier sjablonen: informatiebeveiligingsbeleid, wachtwoord- en MFA-beleid, incidentresponsplan en een back-up- en continuïteitsplan. Je beantwoordt de vragen, je krijgt een Word-bestand.</p>
+          <ul>
+            <li><strong>Wat je niet weet, blijft een zichtbare vraag</strong> in het document — er wordt niets verzonnen</li>
+            <li><strong>De meldtermijnen staan vast</strong> (AVG 72 uur, Cbw 24 uur) en zijn geen invulveld</li>
+          </ul>
+          <a href="dashboard.html#documenten" style="font-size:12.5px;font-weight:600;color:var(--seal-ink);text-decoration:none;">Bekijk de documenten →</a>
+        </div>
+
+        <div class="rm-card">
+          <div class="rm-card-head">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            <span class="pill pill-good">Werkt</span>
+          </div>
+          <h3>Maandrapport voor de directie</h3>
+          <p>Eén pagina: de score met zijn opbouw, het verschil met vorige maand, de stand per norm, de drie acties die het meeste opleveren en wat er verlopen is.</p>
+          <ul>
+            <li><strong>Het verandert niet meer</strong> — een nieuwe stand is een nieuw rapport</li>
+            <li><strong>Met een SHA-256</strong>, zodat later is na te gaan dat een pdf hetzelfde zegt als toen</li>
+          </ul>
+          <a href="dashboard.html#rapporten" style="font-size:12.5px;font-weight:600;color:var(--seal-ink);text-decoration:none;">Bekijk de rapporten →</a>
+        </div>
+
+        <div class="rm-card">
+          <div class="rm-card-head">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.5 8.5-.16.05-.34.05-.5 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span class="pill pill-good">Werkt</span>
+          </div>
+          <h3>Verzekeraarsdossier</h3>
+          <p>De twaalf vragen die cyberverzekeraars stellen over MFA, back-ups, updates, awareness, incidentplan en versleuteling. Per antwoord de status, de maatregel en het bewijs — het citaat met documenttitel erbij.</p>
+          <ul>
+            <li><strong>Acht vragen onderbouwd</strong> met vastgelegd bewijs uit je eigen documenten</li>
+            <li><strong>Vier eerlijk op "niet beoordeeld"</strong> — over EDR, netwerksegmentatie, 24/7-monitoring en het vierogenprincipe doet HelderBeveiligd geen uitspraak, mét de reden erbij</li>
+          </ul>
+          <a href="dashboard.html#rapporten" style="font-size:12.5px;font-weight:600;color:var(--seal-ink);text-decoration:none;">Bekijk het dossier →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="frameworks">
     <div class="wrap">
       <div class="section-head reveal">
         <div class="eyebrow">Eén cockpit, vier normenkaders</div>
@@ -599,25 +699,10 @@
     <div class="wrap">
       <div class="section-head reveal">
         <div class="eyebrow">Waar ik naartoe werk</div>
-        <h2>Drie uitbreidingen die ik voorbereid.</h2>
-        <p class="lede">Nog geen onderdeel van de pilot, maar wel waar het product naartoe groeit — mocht dit relevant voor je zijn, zeg het me tijdens het pilotgesprek.</p>
+        <h2>Drie uitbreidingen die nog niet bestaan.</h2>
+        <p class="lede">Deze staan er bewust als plan en niet als product: ze zijn niet gebouwd. Is er eentje belangrijk voor je, zeg het me tijdens het pilotgesprek — dan weet ik waar ik als eerste aan werk.</p>
       </div>
       <div class="rm-grid reveal">
-        <div class="rm-card">
-          <div class="rm-card-head">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.5 8.5-.16.05-.34.05-.5 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
-            <span class="pill pill-medium">Bekijk in de demo</span>
-          </div>
-          <h3>Compliance-bewijs voor je cyberverzekering</h3>
-          <p>Een cyberverzekering afsluiten of verlengen wordt steeds complexer — verzekeraars willen bewijs zien. Het verzekeraarsrapport zet je score en onderbouwing om in een pasklaar PDF-dossier, in de taal die verzekeraars spreken.</p>
-          <ul>
-            <li><strong>Pasklaar format</strong> — opgebouwd zoals verzekeraars het willen zien</li>
-            <li><strong>Sterker gesprek met je verzekeraar</strong> — met onderbouwing op tafel sta je steviger in het gesprek over acceptatie en voorwaarden</li>
-          </ul>
-          <a href="dashboard.html?view=reports" target="_blank" rel="noopener" style="font-size:12.5px;font-weight:600;color:var(--seal-ink);text-decoration:none;display:inline-flex;align-items:center;gap:4px;margin-top:-4px;">Open voorbeeldrapport in de demo
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-          </a>
-        </div>
         <div class="rm-card">
           <div class="rm-card-head">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
@@ -636,11 +721,23 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
             <span class="pill pill-medium">Op de roadmap</span>
           </div>
-          <h3>Losse documentgenerator, on-demand</h3>
-          <p>Weet je al waar de gaten zitten, maar kost het schrijven te veel tijd? Neem per stuk een conceptdocument af — van een AVG-verwerkingsregister tot ISO-beleidsstukken — klaar om door je adviseur te laten toetsen.</p>
+          <h3>Losse documenten afnemen, zonder abonnement</h3>
+          <p>De documentgenerator zelf werkt al (zie hierboven). Wat er nog niet is: hem per stuk kunnen afnemen zonder pilot of abonnement, en meer sjablonen dan de vier die er nu zijn — een AVG-verwerkingsregister bijvoorbeeld.</p>
           <ul>
             <li><strong>Geen vast contract</strong> — eenmalig betalen per document</li>
-            <li><strong>Van gat naar concept</strong> — jouw input direct omgezet in een professioneel conceptdocument</li>
+            <li><strong>Meer sjablonen</strong> — nu zijn het er vier</li>
+          </ul>
+        </div>
+        <div class="rm-card">
+          <div class="rm-card-head">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M8 11h8"/><path d="M12 7v8"/></svg>
+            <span class="pill pill-medium">Op de roadmap</span>
+          </div>
+          <h3>Bewijs automatisch ophalen uit Microsoft 365</h3>
+          <p>Nu voeg je zelf een export of schermafdruk toe als uitvoeringsbewijs. Met een koppeling haalt HelderBeveiligd de MFA-status, de versleuteling en het back-upschema rechtstreeks op — met een auditpad erbij.</p>
+          <ul>
+            <li><strong>Minder handwerk</strong> — het bewijs dat het vaakst verloopt, vernieuwt zichzelf</li>
+            <li><strong>Alleen lezen</strong> — met toestemming, en zichtbaar wat er is opgehaald</li>
           </ul>
         </div>
       </div>
@@ -655,7 +752,7 @@
           <p>Ik draai de eerste pilots samen met accountantskantoren, MSP's en cyberverzekeraars in de Bollenstreek — geen landelijke rollout, maar een paar bedrijven écht goed geholpen.</p>
         </div>
         <div class="band-stats">
-          <div><b class="mono">3</b><span>normenkaders bij de start</span></div>
+          <div><b class="mono">4</b><span>normenkaders</span></div>
           <div><b class="mono">8</b><span>gemeentes in scope</span></div>
           <div><b class="mono">10–150</b><span>fte doelgroep</span></div>
         </div>
@@ -776,6 +873,7 @@
       <div class="foot-links">
         <a href="#hoe-het-werkt">Hoe het werkt</a>
         <a href="#bewijs">Bewijs</a>
+        <a href="#nu-werkt">Wat er werkt</a>
         <a href="#frameworks">Frameworks</a>
         <a href="#onderscheid">Onderscheid</a>
         <a href="#faq">FAQ</a>

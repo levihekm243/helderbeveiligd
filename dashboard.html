@@ -134,7 +134,7 @@ footer.site { border-top: 1px solid var(--line); background: var(--surface-alt);
 
   <div class="wrap tour">
 
-    <figure>
+    <figure id="overzicht">
       <h2>1. Het overzicht</h2>
       <p class="uitleg">
         Eén score, en eronder staat hoe die is opgebouwd: 60% maatregelen, 25% externe scan,
@@ -143,7 +143,7 @@ footer.site { border-top: 1px solid var(--line); background: var(--surface-alt);
       </p>
       <div class="scherm">
         <div class="balk"><span class="stip"></span><span class="stip"></span><span class="stip"></span><span class="pad">/dashboard</span></div>
-        <div class="venster"><img src="img/product/overzicht.png" alt="Overzichtsscherm met de beveiligingsscore 35 van 100, de opbouw ervan, de drie volgende acties en de stand per norm." loading="lazy"></div>
+        <div class="venster"><img src="img/product/overzicht.webp" alt="Overzichtsscherm met de beveiligingsscore 35 van 100, de opbouw ervan, de drie volgende acties en de stand per norm." loading="lazy"></div>
       </div>
       <figcaption>
         <b>Kijk bij "Per norm" naar ISO 27001:</b> daar staat "3 van 14 controls" en geen
@@ -152,7 +152,7 @@ footer.site { border-top: 1px solid var(--line); background: var(--surface-alt);
       </figcaption>
     </figure>
 
-    <figure>
+    <figure id="maatregelen">
       <h2>2. De maatregelen</h2>
       <p class="uitleg">
         Twaalf maatregelen, elk met een status, een eigenaar en wat er nog mist. Kort gehouden:
@@ -160,7 +160,7 @@ footer.site { border-top: 1px solid var(--line); background: var(--surface-alt);
       </p>
       <div class="scherm">
         <div class="balk"><span class="stip"></span><span class="stip"></span><span class="stip"></span><span class="pad">/maatregelen</span></div>
-        <div class="venster"><img src="img/product/maatregelen.png" alt="Lijst met twaalf maatregelen, elk met status, eigenaar en wat er nog ontbreekt." loading="lazy"></div>
+        <div class="venster"><img src="img/product/maatregelen.webp" alt="Lijst met twaalf maatregelen, elk met status, eigenaar en wat er nog ontbreekt." loading="lazy"></div>
       </div>
       <figcaption>
         <b>Aangetoond, gedeeltelijk, onvoldoende, n.v.t.</b> — niet "compliant". Dat woord is aan
@@ -168,7 +168,7 @@ footer.site { border-top: 1px solid var(--line); background: var(--surface-alt);
       </figcaption>
     </figure>
 
-    <figure>
+    <figure id="bewijs">
       <h2>3. Tot op het bewijs</h2>
       <p class="uitleg">
         Dit is waar het om draait. Meerfactorauthenticatie staat op groen, en je ziet precies
@@ -177,7 +177,7 @@ footer.site { border-top: 1px solid var(--line); background: var(--surface-alt);
       </p>
       <div class="scherm">
         <div class="balk"><span class="stip"></span><span class="stip"></span><span class="stip"></span><span class="pad">/maatregelen/HB-TOE-01</span></div>
-        <div class="venster"><img src="img/product/maatregel-bewijs.png" alt="Detailpagina van de MFA-maatregel met het citaat uit het beleid, het uitvoeringsbewijs en het AI-label." loading="lazy"></div>
+        <div class="venster"><img src="img/product/maatregel-bewijs.webp" alt="Detailpagina van de MFA-maatregel met het citaat uit het beleid, het uitvoeringsbewijs en het AI-label." loading="lazy"></div>
       </div>
       <figcaption>
         <b>Het taalmodel zoekt die zin, maar bepaalt de status niet.</b> De software controleert
@@ -187,7 +187,7 @@ footer.site { border-top: 1px solid var(--line); background: var(--surface-alt);
       </figcaption>
     </figure>
 
-    <figure>
+    <figure id="risicos">
       <h2>4. Het risicoregister</h2>
       <p class="uitleg">
         Vijfentwintig risico's uit een startbibliotheek voor het mkb: accountovername na
@@ -196,7 +196,7 @@ footer.site { border-top: 1px solid var(--line); background: var(--surface-alt);
       </p>
       <div class="scherm">
         <div class="balk"><span class="stip"></span><span class="stip"></span><span class="stip"></span><span class="pad">/risicos</span></div>
-        <div class="venster"><img src="img/product/risicos.png" alt="Risicoregister met de 5 bij 5 matrix op het restrisico en 25 risico's, zwaarste eerst." loading="lazy"></div>
+        <div class="venster"><img src="img/product/risicos.webp" alt="Risicoregister met de 5 bij 5 matrix op het restrisico en 25 risico's, zwaarste eerst." loading="lazy"></div>
       </div>
       <figcaption>
         <b>Waarom het restrisico en niet het inherente risico?</b> Anders ziet elk register er
@@ -204,7 +204,7 @@ footer.site { border-top: 1px solid var(--line); background: var(--surface-alt);
       </figcaption>
     </figure>
 
-    <figure>
+    <figure id="taken">
       <h2>5. Wat er te doen staat</h2>
       <p class="uitleg">
         De gaten uit de beoordeling worden taken, met een deadline naar belang en een eigenaar.
@@ -212,7 +212,7 @@ footer.site { border-top: 1px solid var(--line); background: var(--surface-alt);
       </p>
       <div class="scherm">
         <div class="balk"><span class="stip"></span><span class="stip"></span><span class="stip"></span><span class="pad">/taken</span></div>
-        <div class="venster"><img src="img/product/taken.png" alt="Takenlijst met tellingen, het label AI-voorstel en per regel eigenaar, deadline en status." loading="lazy"></div>
+        <div class="venster"><img src="img/product/taken.webp" alt="Takenlijst met tellingen, het label AI-voorstel en per regel eigenaar, deadline en status." loading="lazy"></div>
       </div>
       <figcaption>
         <b>Elke taak die uit de beoordeling komt, draagt het label AI-voorstel.</b> Jij beslist
@@ -220,7 +220,7 @@ footer.site { border-top: 1px solid var(--line); background: var(--surface-alt);
       </figcaption>
     </figure>
 
-    <figure>
+    <figure id="documenten">
       <h2>6. Documenten en concepten</h2>
       <p class="uitleg">
         Je uploadt wat je hebt. Heb je iets niet — een incidentresponsplan bijvoorbeeld — dan
@@ -229,7 +229,7 @@ footer.site { border-top: 1px solid var(--line); background: var(--surface-alt);
       </p>
       <div class="scherm">
         <div class="balk"><span class="stip"></span><span class="stip"></span><span class="stip"></span><span class="pad">/documenten</span></div>
-        <div class="venster"><img src="img/product/documenten.png" alt="Documentenlijst met een vastgesteld beleid en een gegenereerd concept, elk met sha256." loading="lazy"></div>
+        <div class="venster"><img src="img/product/documenten.webp" alt="Documentenlijst met een vastgesteld beleid en een gegenereerd concept, elk met sha256." loading="lazy"></div>
       </div>
       <figcaption>
         <b>Een gegenereerd document is een concept</b> en telt nooit als bewijs tot de directie
@@ -237,7 +237,7 @@ footer.site { border-top: 1px solid var(--line); background: var(--surface-alt);
       </figcaption>
     </figure>
 
-    <figure>
+    <figure id="rapporten">
       <h2>7. Rapporten die niet meer veranderen</h2>
       <p class="uitleg">
         Een maandrapport van één pagina voor de directie, en een verzekeraarsdossier met de
@@ -245,7 +245,7 @@ footer.site { border-top: 1px solid var(--line); background: var(--surface-alt);
       </p>
       <div class="scherm">
         <div class="balk"><span class="stip"></span><span class="stip"></span><span class="stip"></span><span class="pad">/rapporten</span></div>
-        <div class="venster"><img src="img/product/rapporten.png" alt="Rapportenscherm met twee soorten rapporten en de vastgelegde rapporten met hun sha256." loading="lazy"></div>
+        <div class="venster"><img src="img/product/rapporten.webp" alt="Rapportenscherm met twee soorten rapporten en de vastgelegde rapporten met hun sha256." loading="lazy"></div>
       </div>
       <figcaption>
         <b>Bij elk rapport staat een SHA-256.</b> Een rapport legt een moment vast en verandert
