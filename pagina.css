@@ -1,0 +1,63 @@
+/* HelderBeveiligd — opmaak van de losse pagina's (privacybeleid, voorwaarden,
+   disclaimer, 404). Eén bestand, zodat die vier niet langzaam uit elkaar gaan lopen.
+   De startpagina en "het product in beeld" houden hun eigen opmaak. */
+/* lettertypen, zelf gehost — geen verzoek naar Google */
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/ibm-plex-mono-500.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/ibm-plex-mono-600.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url('fonts/inter.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:500 600;font-display:swap;src:url('fonts/source-serif-4.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+
+  :root {
+    --paper: #F6F7F5; --surface: #FFFFFF; --line: #E4E7E9; --line-strong: #D7DBDE;
+    --ink: #14181F; --slate: #5B6472; --slate-soft: #656C78;
+    --navy: #131C2E; --seal: #B4802E; --seal-ink: #8A611F; --seal-soft: #F4E9D8; --seal-soft-border: #E8D4AC;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #10131A; --surface: #171B24; --line: #262B36; --line-strong: #333947;
+      --ink: #ECEEF2; --slate: #9CA3B0; --slate-soft: #8E96A5;
+      --navy: #0A0D14; --seal: #D3A054; --seal-ink: #E8C079; --seal-soft: #241F12; --seal-soft-border: #443722;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #10131A; --surface: #171B24; --line: #262B36; --line-strong: #333947;
+    --ink: #ECEEF2; --slate: #9CA3B0; --slate-soft: #8E96A5;
+    --navy: #0A0D14; --seal: #D3A054; --seal-ink: #E8C079; --seal-soft: #241F12; --seal-soft-border: #443722;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: 'Inter', -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 500; margin: 0; text-wrap: balance; }
+  a { color: inherit; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
+  header.site { border-bottom: 1px solid var(--line); }
+  .nav-row { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+  .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; }
+  .brand-mark { width: 27px; height: 27px; border-radius: 7px; background: var(--seal); display: flex; align-items: center; justify-content: center; }
+  .brand-mark span { font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 13px; color: var(--navy); }
+  .brand-name { font-weight: 600; font-size: 15px; color: var(--ink); }
+  .back-link { font-size: 13.5px; font-weight: 500; color: var(--slate); text-decoration: none; }
+  .back-link:hover { color: var(--ink); }
+  main { padding: clamp(48px, 8vw, 88px) 0; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--seal-ink); margin-bottom: 12px; }
+  h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: 12px; }
+  .updated { font-size: 13px; color: var(--slate-soft); margin-bottom: 40px; }
+  article h2 { font-size: 1.25rem; margin: 40px 0 12px; }
+  article p, article li { font-size: 14.5px; line-height: 1.7; color: var(--slate); }
+  article ul { padding-left: 20px; margin: 10px 0; }
+  article li { margin-bottom: 6px; }
+  article strong { color: var(--ink); font-weight: 600; }
+  .callout { background: var(--seal-soft); border: 1px solid var(--seal-soft-border); border-radius: 12px; padding: 18px 20px; margin: 32px 0; }
+  .callout p { color: var(--ink); margin: 0; }
+  footer.site { border-top: 1px solid var(--line); padding: 32px 0; margin-top: 40px; }
+  footer.site p { font-size: 12px; color: var(--slate-soft); margin: 0; }
+
+  /* Tikdoelen: alleen op aanraakschermen vergroten, zodat het ontwerp op
+     desktop ongewijzigd blijft. Inline tekstlinks vallen hier bewust buiten:
+     die zijn uitgezonderd in WCAG 2.5.8 en opblazen breekt de alinea. */
+  @media (pointer: coarse) {
+    .btn, .btn-primary, .btn-ghost { min-height: 44px; align-items: center; }
+    .menu-btn { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+    .nav-item { min-height: 44px; display: flex; align-items: center; }
+    .more-link, .back-link, .brand { min-height: 44px; display: inline-flex; align-items: center; }
+  }

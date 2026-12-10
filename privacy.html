@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Content Security Policy via meta: GitHub Pages kan geen HTTP-headers zetten.
+     script-src 'self' kan omdat er geen inline script meer op de pagina staat (zie site.js).
+     style-src heeft 'unsafe-inline' nodig voor de style-attributen in de opmaak; dat staat als
+     bekende beperking in het rapport. frame-ancestors en X-Frame-Options werken alleen als
+     header en kunnen hier dus niet; ook dat staat in het rapport.
+     connect-src is 'self' en niet 'none': de pagina haalt zelf niets op, maar met 'none'
+     kan ook een controletool als Lighthouse robots.txt niet meer vanuit de pagina lezen.
+     Wegsluizen van gegevens blijft onmogelijk, want een vreemde host is nog steeds dicht. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <title>Privacybeleid — HelderBeveiligd</title>
 <meta name="description" content="Welke gegevens HelderBeveiligd verwerkt, met welke verwerkers, en wat je rechten zijn.">
 <link rel="canonical" href="https://helderbeveiligd.nl/privacy.html">
@@ -22,68 +31,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-/* lettertypen, zelf gehost — geen verzoek naar Google */
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/ibm-plex-mono-500.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/ibm-plex-mono-600.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url('fonts/inter.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:500 600;font-display:swap;src:url('fonts/source-serif-4.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-
-  :root {
-    --paper: #F6F7F5; --surface: #FFFFFF; --line: #E4E7E9; --line-strong: #D7DBDE;
-    --ink: #14181F; --slate: #5B6472; --slate-soft: #8891A0;
-    --navy: #131C2E; --seal: #B4802E; --seal-ink: #8A611F; --seal-soft: #F4E9D8; --seal-soft-border: #E8D4AC;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --paper: #10131A; --surface: #171B24; --line: #262B36; --line-strong: #333947;
-      --ink: #ECEEF2; --slate: #9CA3B0; --slate-soft: #7A8291;
-      --navy: #0A0D14; --seal: #D3A054; --seal-ink: #E8C079; --seal-soft: #241F12; --seal-soft-border: #443722;
-    }
-  }
-  :root[data-theme="dark"] {
-    --paper: #10131A; --surface: #171B24; --line: #262B36; --line-strong: #333947;
-    --ink: #ECEEF2; --slate: #9CA3B0; --slate-soft: #7A8291;
-    --navy: #0A0D14; --seal: #D3A054; --seal-ink: #E8C079; --seal-soft: #241F12; --seal-soft-border: #443722;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body { background: var(--paper); color: var(--ink); font-family: 'Inter', -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
-  h1, h2 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 500; margin: 0; text-wrap: balance; }
-  a { color: inherit; }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
-  header.site { border-bottom: 1px solid var(--line); }
-  .nav-row { display: flex; align-items: center; justify-content: space-between; height: 66px; }
-  .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; }
-  .brand-mark { width: 27px; height: 27px; border-radius: 7px; background: var(--seal); display: flex; align-items: center; justify-content: center; }
-  .brand-mark span { font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 13px; color: var(--navy); }
-  .brand-name { font-weight: 600; font-size: 15px; color: var(--ink); }
-  .back-link { font-size: 13.5px; font-weight: 500; color: var(--slate); text-decoration: none; }
-  .back-link:hover { color: var(--ink); }
-  main { padding: clamp(48px, 8vw, 88px) 0; }
-  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--seal-ink); margin-bottom: 12px; }
-  h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: 12px; }
-  .updated { font-size: 13px; color: var(--slate-soft); margin-bottom: 40px; }
-  article h2 { font-size: 1.25rem; margin: 40px 0 12px; }
-  article p, article li { font-size: 14.5px; line-height: 1.7; color: var(--slate); }
-  article ul { padding-left: 20px; margin: 10px 0; }
-  article li { margin-bottom: 6px; }
-  article strong { color: var(--ink); font-weight: 600; }
-  .callout { background: var(--seal-soft); border: 1px solid var(--seal-soft-border); border-radius: 12px; padding: 18px 20px; margin: 32px 0; }
-  .callout p { color: var(--ink); margin: 0; }
-  footer.site { border-top: 1px solid var(--line); padding: 32px 0; margin-top: 40px; }
-  footer.site p { font-size: 12px; color: var(--slate-soft); margin: 0; }
-
-  /* Tikdoelen: alleen op aanraakschermen vergroten, zodat het ontwerp op
-     desktop ongewijzigd blijft. Inline tekstlinks vallen hier bewust buiten:
-     die zijn uitgezonderd in WCAG 2.5.8 en opblazen breekt de alinea. */
-  @media (pointer: coarse) {
-    .btn, .btn-primary, .btn-ghost { min-height: 44px; align-items: center; }
-    .menu-btn { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
-    .nav-item { min-height: 44px; display: flex; align-items: center; }
-    .more-link, .back-link, .brand { min-height: 44px; display: inline-flex; align-items: center; }
-  }
-</style>
+<link rel="stylesheet" href="pagina.css">
 </head>
 <body>
 
@@ -101,18 +49,18 @@
   <div class="wrap">
     <div class="eyebrow">Privacy &amp; gegevensbescherming</div>
     <h1>Privacybeleid</h1>
-    <p class="updated">Laatst bijgewerkt: 18 november 2026</p>
+    <p class="updated">Laatst bijgewerkt: 10 december 2026</p>
 
     <article>
-      <p>HelderBeveiligd is op dit moment een conceptprototype in de pilotfase, geen commerciële productieomgeving. Toch nemen we de omgang met jouw gegevens serieus — hieronder staat precies wat we verzamelen en waarom.</p>
+      <p>HelderBeveiligd is op dit moment een conceptprototype in de pilotfase, geen commerciële productieomgeving. Toch neem ik de omgang met jouw gegevens serieus — hieronder staat precies wat ik verzamel en waarom.</p>
 
       <h2>Wie is verantwoordelijk?</h2>
-      <p>HelderBeveiligd is een project van <strong>Levi Hekman</strong>, gevestigd in Nederland. Voor alles wat met je gegevens te maken heeft, ben ik je aanspreekpunt — er zit geen afdeling tussen. Je bereikt me via het e-mailadres onderaan deze pagina.</p>
+      <p>HelderBeveiligd is een project van <strong>Levi Hekman</strong>, Nederland. Het nummer bij de Kamer van Koophandel en een zakelijk e-mailadres komen hier te staan zodra ze er zijn. Voor alles wat met je gegevens te maken heeft, ben ik je aanspreekpunt — er zit geen afdeling tussen. Je bereikt me via het e-mailadres onderaan deze pagina.</p>
 
       <h2>Op welke grondslag?</h2>
       <p>Mail je me over een pilot, dan verwerk ik je gegevens om op jouw verzoek stappen te zetten richting een mogelijke deelname (artikel 6 lid 1 sub b AVG). Je hoeft daar geen toestemming voor te geven en je kunt het op elk moment stopzetten door een mail te sturen.</p>
 
-      <h2>Welke gegevens verzamelen we?</h2>
+      <h2>Welke gegevens verzamel ik?</h2>
       <p>Alleen wanneer je me zelf mailt over een pilot verwerk ik wat je in die mail zet. Meestal is dat:</p>
       <ul>
         <li>Naam</li>
@@ -121,16 +69,28 @@
         <li>Rol (bijv. directeur, IT-manager, accountant)</li>
         <li>Eventueel bericht dat je toevoegt</li>
       </ul>
-      <p>We plaatsen geen trackingcookies en gebruiken geen analytics op deze site.</p>
+      <p>Ik plaats geen trackingcookies en gebruik geen analytics op deze site.</p>
 
-      <h2>Waarvoor gebruiken we deze gegevens?</h2>
-      <p>Uitsluitend om contact met je op te nemen over een mogelijke deelname aan de HelderBeveiligd-pilot. We gebruiken je gegevens niet voor marketing, verkopen ze niet door en delen ze niet met andere partijen dan hieronder genoemd.</p>
+      <h2>Waarvoor gebruik ik deze gegevens?</h2>
+      <p>Uitsluitend om contact met je op te nemen over een mogelijke deelname aan de HelderBeveiligd-pilot. Ik gebruik je gegevens niet voor marketing, verkoop ze niet door en deel ze niet met andere partijen dan hieronder genoemd.</p>
 
       <h2>Wie verwerkt je gegevens?</h2>
       <p><strong>Niemand, behalve ik.</strong> Er staat bewust geen contactformulier op deze site: dat zou je gegevens via een externe partij laten lopen, en zolang ik daarmee geen verwerkersovereenkomst heb, wil ik dat niet. Je mail komt rechtstreeks in mijn mailbox aan. De site wordt gehost door GitHub Pages; die server legt, zoals elke webserver, technische gegevens vast waaronder je IP-adres. Daar heb ik geen toegang toe.<br><br>Verder deelt deze site niets met derden: <strong>de lettertypen staan op onze eigen server</strong>, er zijn geen trackers, geen analytics en geen cookies. Je bezoek aan deze site is bij Google of een ander platform dus niet bekend.</p>
 
-      <h2>Hoe lang bewaren we je gegevens?</h2>
-      <p>Tot uiterlijk twaalf maanden na ons laatste contact. Leidt je aanvraag niet tot een pilot, dan verwijderen we je gegevens zodra dat duidelijk is. Vraag je er eerder om, dan doen we het direct.</p>
+      <h2>Hoe lang bewaar ik je gegevens?</h2>
+      <p>Tot uiterlijk twaalf maanden na ons laatste contact. Leidt je aanvraag niet tot een pilot, dan verwijder ik je gegevens zodra dat duidelijk is. Vraag je er eerder om, dan doe ik het direct.</p>
+
+      <h2>Gebruik ik AI, en waarvoor?</h2>
+      <p><strong>Deze website gebruikt geen AI.</strong> Er staat geen chatbot op, er wordt niets over je
+        geanalyseerd en er gaat niets naar een taalmodel.</p>
+      <p>In het product zelf wél, op één plek: bij het beoordelen van documenten zoekt een taalmodel passages die
+        bij een toetsvraag horen en doet het een voorstel. Dat voorstel krijgt zichtbaar het label
+        <em>AI-voorstel</em>; de status komt uit vaste regels in de software. Bij het opstellen van
+        conceptdocumenten komt er géén taalmodel aan te pas. Jouw documenten worden niet gebruikt om
+        AI-modellen te trainen. Hoe dat precies werkt, staat in de <a href="disclaimer.html" style="color:var(--seal-ink);">disclaimer</a>.</p>
+      <p>Zodra er een productieomgeving is, staat hier met naam welke modelaanbieder dat is, waar hij draait en
+        wat er in de verwerkersovereenkomst staat. Nu is dat nog niet gekozen, en dan noem ik liever niets dan
+        iets dat later anders blijkt.</p>
 
       <h2>Jouw rechten</h2>
       <p>Je hebt onder de AVG recht op inzage, correctie en verwijdering van je gegevens. Daarnaast kun je de verwerking laten beperken, bezwaar maken tegen de verwerking, en je gegevens in een gangbaar bestandsformaat opvragen om ze mee te nemen naar een andere partij (dataportabiliteit). Neem hiervoor contact op via onderstaand e-mailadres. Je kunt ook een klacht indienen bij de <a href="https://www.autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener" style="color:var(--seal-ink);">Autoriteit Persoonsgegevens</a>.</p>
@@ -144,7 +104,10 @@
 
 <footer class="site">
   <div class="wrap">
-    <p>HelderBeveiligd — conceptprototype, fase 1 Bollenstreek pilot.</p>
+    <p>HelderBeveiligd &mdash; conceptprototype, fase 1 Bollenstreek pilot.
+      <a href="privacy.html">Privacybeleid</a> &middot;
+      <a href="voorwaarden.html">Voorwaarden</a> &middot;
+      <a href="disclaimer.html">Disclaimer</a></p>
   </div>
 </footer>
 

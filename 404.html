@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Content Security Policy via meta: GitHub Pages kan geen HTTP-headers zetten.
+     script-src 'self' kan omdat er geen inline script meer op de pagina staat (zie site.js).
+     style-src heeft 'unsafe-inline' nodig voor de style-attributen in de opmaak; dat staat als
+     bekende beperking in het rapport. frame-ancestors en X-Frame-Options werken alleen als
+     header en kunnen hier dus niet; ook dat staat in het rapport.
+     connect-src is 'self' en niet 'none': de pagina haalt zelf niets op, maar met 'none'
+     kan ook een controletool als Lighthouse robots.txt niet meer vanuit de pagina lezen.
+     Wegsluizen van gegevens blijft onmogelijk, want een vreemde host is nog steeds dicht. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<title>Pagina niet gevonden — HelderBeveiligd</title>
+<meta name="description" content="Deze pagina bestaat niet (meer). Ga terug naar de startpagina van HelderBeveiligd.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#F6F7F5">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:url" content="https://helderbeveiligd.nl/404.html">
+<meta property="og:title" content="Pagina niet gevonden — HelderBeveiligd">
+<meta property="og:description" content="Deze pagina bestaat niet (meer). Ga terug naar de startpagina van HelderBeveiligd.">
+<meta property="og:image" content="https://helderbeveiligd.nl/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="pagina.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav-row">
+    <a class="brand" href="index.html">
+      <div class="brand-mark"><span>H</span></div>
+      <span class="brand-name">HelderBeveiligd</span>
+    </a>
+    <a class="back-link" href="index.html">&larr; Terug naar de site</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="eyebrow">404</div>
+    <h1>Deze pagina bestaat niet.</h1>
+    <p class="updated">Of hij heette vroeger anders.</p>
+
+    <article>
+      <p>Waar je wel iets vindt:</p>
+      <ul>
+        <li><a href="index.html">De startpagina</a> &mdash; wat HelderBeveiligd is en wat er vandaag werkt</li>
+        <li><a href="dashboard.html">Het product in beeld</a> &mdash; schermafdrukken van de werkende software</li>
+        <li><a href="index.html#wetgeving">Over de wet</a> &mdash; wat de Cyberbeveiligingswet en de AVG vragen, met de bron erbij</li>
+        <li><a href="privacy.html">Privacybeleid</a>, <a href="voorwaarden.html">voorwaarden</a> en <a href="disclaimer.html">disclaimer</a></li>
+      </ul>
+      <p>Kwam je hier via een link van mij, dan heb ik iets verkeerd gezet. Laat het me weten via het adres
+        onderaan het <a href="privacy.html">privacybeleid</a>, dan repareer ik het.</p>
+    </article>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>HelderBeveiligd &mdash; conceptprototype, fase 1 Bollenstreek pilot.
+      <a href="privacy.html">Privacybeleid</a> &middot;
+      <a href="voorwaarden.html">Voorwaarden</a> &middot;
+      <a href="disclaimer.html">Disclaimer</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

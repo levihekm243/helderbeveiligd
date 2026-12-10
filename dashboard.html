@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Content Security Policy via meta: GitHub Pages kan geen HTTP-headers zetten.
+     script-src 'self' kan omdat er geen inline script meer op de pagina staat (zie site.js).
+     style-src heeft 'unsafe-inline' nodig voor de style-attributen in de opmaak; dat staat als
+     bekende beperking in het rapport. frame-ancestors en X-Frame-Options werken alleen als
+     header en kunnen hier dus niet; ook dat staat in het rapport.
+     connect-src is 'self' en niet 'none': de pagina haalt zelf niets op, maar met 'none'
+     kan ook een controletool als Lighthouse robots.txt niet meer vanuit de pagina lezen.
+     Wegsluizen van gegevens blijft onmogelijk, want een vreemde host is nog steeds dicht. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <title>Het product in beeld — HelderBeveiligd</title>
 <meta name="description" content="Schermafdrukken uit de werkende versie van HelderBeveiligd: de beveiligingsscore met rekenregel, het bewijs onder elke maatregel, het risicoregister, de taken en de rapporten.">
 <meta name="robots" content="index,follow">
@@ -20,7 +29,7 @@
 :root {
   --paper: #F6F7F5; --surface: #FFFFFF; --surface-alt: #FBFAF8;
   --line: #E4E7E9; --line-strong: #D7DBDE;
-  --ink: #14181F; --slate: #5B6472; --slate-soft: #8891A0;
+  --ink: #14181F; --slate: #5B6472; --slate-soft: #656C78;
   --navy: #131C2E; --seal: #B4802E; --seal-ink: #8A611F;
   --seal-soft: #F4E9D8; --seal-soft-border: #E8D4AC;
   --good: #2E7D5B; --high: #DE8A2E;
@@ -41,7 +50,12 @@ header.site {
   background: color-mix(in srgb, var(--paper) 86%, transparent);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
-.head-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; }
+.head-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; flex-wrap: wrap; }
+/* Twee knoppen naast de merknaam passen niet op een telefoon; de pagina stak 125 px uit.
+   "Terug naar de site" valt weg: de merknaam linkt al naar de startpagina. */
+@media (max-width: 560px) {
+  .kop-acties .btn-ghost { display: none; }
+}
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
 .brand-mark {
   width: 30px; height: 30px; border-radius: 8px; background: var(--seal); color: #fff;
@@ -84,6 +98,7 @@ figure .uitleg { color: var(--slate); margin: 8px 0 14px; max-width: 70ch; font-
 .stip { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); }
 .pad { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--slate); margin-left: 6px; }
 .venster { max-height: 560px; overflow: auto; background: var(--paper); }
+.venster:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
 .venster img { display: block; width: 100%; height: auto; }
 figcaption { font-size: 14px; color: var(--slate); margin-top: 10px; max-width: 70ch; }
 figcaption b { color: var(--ink); }
@@ -107,7 +122,7 @@ footer.site { border-top: 1px solid var(--line); background: var(--surface-alt);
       <span class="brand-mark"><span>H</span></span>
       <span class="brand-name">HelderBeveiligd</span>
     </a>
-    <div style="display:flex;gap:10px;align-items:center;">
+    <div class="kop-acties" style="display:flex;gap:10px;align-items:center;">
       <a class="btn btn-ghost" href="index.html">Terug naar de site</a>
       <a class="btn btn-primary" href="index.html#contact">Pilot aanvragen</a>
     </div>
@@ -143,7 +158,7 @@ footer.site { border-top: 1px solid var(--line); background: var(--surface-alt);
       </p>
       <div class="scherm">
         <div class="balk"><span class="stip"></span><span class="stip"></span><span class="stip"></span><span class="pad">/dashboard</span></div>
-        <div class="venster"><img src="img/product/overzicht.webp" alt="Overzichtsscherm met de beveiligingsscore 35 van 100, de opbouw ervan, de drie volgende acties en de stand per norm." loading="lazy"></div>
+        <div class="venster" tabindex="0"><img src="img/product/overzicht.webp" alt="Overzichtsscherm met de beveiligingsscore 35 van 100, de opbouw ervan, de drie volgende acties en de stand per norm." loading="lazy"></div>
       </div>
       <figcaption>
         <b>Kijk bij "Per norm" naar ISO 27001:</b> daar staat "3 van 14 controls" en geen
@@ -160,7 +175,7 @@ footer.site { border-top: 1px solid var(--line); background: var(--surface-alt);
       </p>
       <div class="scherm">
         <div class="balk"><span class="stip"></span><span class="stip"></span><span class="stip"></span><span class="pad">/maatregelen</span></div>
-        <div class="venster"><img src="img/product/maatregelen.webp" alt="Lijst met twaalf maatregelen, elk met status, eigenaar en wat er nog ontbreekt." loading="lazy"></div>
+        <div class="venster" tabindex="0"><img src="img/product/maatregelen.webp" alt="Lijst met twaalf maatregelen, elk met status, eigenaar en wat er nog ontbreekt." loading="lazy"></div>
       </div>
       <figcaption>
         <b>Aangetoond, gedeeltelijk, onvoldoende, n.v.t.</b> — niet "compliant". Dat woord is aan
@@ -177,7 +192,7 @@ footer.site { border-top: 1px solid var(--line); background: var(--surface-alt);
       </p>
       <div class="scherm">
         <div class="balk"><span class="stip"></span><span class="stip"></span><span class="stip"></span><span class="pad">/maatregelen/HB-TOE-01</span></div>
-        <div class="venster"><img src="img/product/maatregel-bewijs.webp" alt="Detailpagina van de MFA-maatregel met het citaat uit het beleid, het uitvoeringsbewijs en het AI-label." loading="lazy"></div>
+        <div class="venster" tabindex="0"><img src="img/product/maatregel-bewijs.webp" alt="Detailpagina van de MFA-maatregel met het citaat uit het beleid, het uitvoeringsbewijs en het AI-label." loading="lazy"></div>
       </div>
       <figcaption>
         <b>Het taalmodel zoekt die zin, maar bepaalt de status niet.</b> De software controleert
@@ -196,7 +211,7 @@ footer.site { border-top: 1px solid var(--line); background: var(--surface-alt);
       </p>
       <div class="scherm">
         <div class="balk"><span class="stip"></span><span class="stip"></span><span class="stip"></span><span class="pad">/risicos</span></div>
-        <div class="venster"><img src="img/product/risicos.webp" alt="Risicoregister met de 5 bij 5 matrix op het restrisico en 25 risico's, zwaarste eerst." loading="lazy"></div>
+        <div class="venster" tabindex="0"><img src="img/product/risicos.webp" alt="Risicoregister met de 5 bij 5 matrix op het restrisico en 25 risico's, zwaarste eerst." loading="lazy"></div>
       </div>
       <figcaption>
         <b>Waarom het restrisico en niet het inherente risico?</b> Anders ziet elk register er
@@ -212,7 +227,7 @@ footer.site { border-top: 1px solid var(--line); background: var(--surface-alt);
       </p>
       <div class="scherm">
         <div class="balk"><span class="stip"></span><span class="stip"></span><span class="stip"></span><span class="pad">/taken</span></div>
-        <div class="venster"><img src="img/product/taken.webp" alt="Takenlijst met tellingen, het label AI-voorstel en per regel eigenaar, deadline en status." loading="lazy"></div>
+        <div class="venster" tabindex="0"><img src="img/product/taken.webp" alt="Takenlijst met tellingen, het label AI-voorstel en per regel eigenaar, deadline en status." loading="lazy"></div>
       </div>
       <figcaption>
         <b>Elke taak die uit de beoordeling komt, draagt het label AI-voorstel.</b> Jij beslist
@@ -229,7 +244,7 @@ footer.site { border-top: 1px solid var(--line); background: var(--surface-alt);
       </p>
       <div class="scherm">
         <div class="balk"><span class="stip"></span><span class="stip"></span><span class="stip"></span><span class="pad">/documenten</span></div>
-        <div class="venster"><img src="img/product/documenten.webp" alt="Documentenlijst met een vastgesteld beleid en een gegenereerd concept, elk met sha256." loading="lazy"></div>
+        <div class="venster" tabindex="0"><img src="img/product/documenten.webp" alt="Documentenlijst met een vastgesteld beleid en een gegenereerd concept, elk met sha256." loading="lazy"></div>
       </div>
       <figcaption>
         <b>Een gegenereerd document is een concept</b> en telt nooit als bewijs tot de directie
@@ -245,7 +260,7 @@ footer.site { border-top: 1px solid var(--line); background: var(--surface-alt);
       </p>
       <div class="scherm">
         <div class="balk"><span class="stip"></span><span class="stip"></span><span class="stip"></span><span class="pad">/rapporten</span></div>
-        <div class="venster"><img src="img/product/rapporten.webp" alt="Rapportenscherm met twee soorten rapporten en de vastgelegde rapporten met hun sha256." loading="lazy"></div>
+        <div class="venster" tabindex="0"><img src="img/product/rapporten.webp" alt="Rapportenscherm met twee soorten rapporten en de vastgelegde rapporten met hun sha256." loading="lazy"></div>
       </div>
       <figcaption>
         <b>Bij elk rapport staat een SHA-256.</b> Een rapport legt een moment vast en verandert
@@ -276,7 +291,7 @@ footer.site { border-top: 1px solid var(--line); background: var(--surface-alt);
 <footer class="site">
   <div class="wrap foot">
     <span>HelderBeveiligd — conceptprototype, fase 1 Bollenstreek pilot. Geen live productieomgeving.</span>
-    <span><a href="index.html">Home</a> · <a href="privacy.html">Privacybeleid</a></span>
+    <span><a href="index.html">Home</a> &middot; <a href="privacy.html">Privacybeleid</a> &middot; <a href="voorwaarden.html">Voorwaarden</a> &middot; <a href="disclaimer.html">Disclaimer</a></span>
   </div>
 </footer>
 
