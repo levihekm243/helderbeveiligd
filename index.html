@@ -153,10 +153,10 @@
   .brand-name { font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
   nav.primary { display: flex; align-items: center; gap: 22px; }
   nav.primary a.navlink { white-space: nowrap; }   /* anders breekt 'Hoe het werkt' over twee regels */
-  @media (max-width: 1150px) { nav.primary { gap: 16px; } nav.primary a.navlink { font-size: 13px; } }
-  /* Met 'Over mij' erbij past de rij onder ~1060px niet meer; dan het
-     mobiele menu tonen in plaats van de pagina te laten overlopen. */
-  @media (max-width: 1060px) { nav.primary { display: none; } }
+  /* Vijf links en één knop passen samen met de merknaam vanaf ongeveer 930 px. Onder 1000 px
+     dus het menu, met marge — de rij hoort niet tot op de pixel te passen. De volledige
+     lijst staat in dat menu; in de balk staat alleen wat een bezoeker het eerst zoekt. */
+  @media (max-width: 1000px) { nav.primary { display: none; } }
   nav.primary a.navlink { font-size: 13.5px; font-weight: 500; color: var(--slate); text-decoration: none; }
   nav.primary a.navlink:hover { color: var(--ink); }
   .nav-cta { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
@@ -169,10 +169,8 @@
   .btn-ghost:hover { border-color: var(--seal); background: var(--seal-soft); }
   .btn-lg { padding: 13px 22px; font-size: 14.5px; }
 
-  @media (max-width: 1060px) {
-    nav.primary { display: none; }
+  @media (max-width: 1000px) {
     .menu-btn { display: inline-flex; }
-    .nav-cta .btn-ghost { display: none; }
   }
   /* Onder 420 px passen merknaam en knop samen niet meer op één regel; de pagina stak dan
      6 px uit en kreeg een horizontale schuifbalk. De knop staat ook in het menu eronder. */
@@ -267,6 +265,14 @@
   .chain-node .v { font-size: 13px; font-weight: 600; }
   .chain-node.mono .v { font-family: 'IBM Plex Mono', monospace; }
   .chain-arrow { color: var(--slate-soft); flex-shrink: 0; }
+  /* Op een telefoon paste de rij niet: de pijltjes belandden los op een eigen regel en de
+     laatste hing achter "Norm" zonder dat er iets achter stond. Onder elkaar met de pijl
+     omlaag leest het als wat het is: een keten. */
+  @media (max-width: 680px) {
+    .chain-row { flex-direction: column; align-items: stretch; gap: 8px; }
+    .chain-arrow { transform: rotate(90deg); align-self: center; }
+    .chain-result { align-self: flex-start; }
+  }
   .chain-result { display: flex; align-items: center; gap: 10px; padding: 4px 10px 4px 4px; border-radius: 8px; background: var(--seal-soft); border: 1px solid var(--seal-soft-border); }
   .chain-result .dot { width: 8px; height: 8px; border-radius: 99px; background: var(--high); flex-shrink: 0; margin-left: 6px; }
   .chain-result .v { font-size: 13px; font-weight: 600; }
@@ -274,15 +280,27 @@
   .chain-reasoning b { color: var(--ink); font-weight: 600; }
 
   /* ---------------- Frameworks ---------------- */
-  .fw-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  @media (max-width: 780px) { .fw-grid { grid-template-columns: 1fr; } }
-  .fw-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
-  .fw-card .fw-code { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: var(--slate-soft); text-transform: uppercase; margin-bottom: 10px; }
-  .fw-card .fw-title { font-weight: 600; font-size: 16px; margin-bottom: 16px; }
-  .fw-card .fw-pct { font-size: 32px; font-weight: 600; font-family: 'IBM Plex Mono', monospace; margin-bottom: 10px; }
+  /* Vier kaders, vier kaarten: op één rij, en op een smaller scherm netjes 2×2. Eén kaart
+     alleen op een nieuwe regel zag eruit alsof er iets miste. */
+  .fw-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  @media (max-width: 1060px) { .fw-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .fw-grid { grid-template-columns: 1fr; } }
+  .fw-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px;
+             display: flex; flex-direction: column; }
+  .fw-card .fw-code { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: var(--slate-soft); text-transform: uppercase; margin-bottom: 10px; }
+  .fw-card .fw-title { font-weight: 600; font-size: 15px; margin-bottom: 14px; }
+  /* Cijfers in de gewone letter, maar met vaste cijferbreedte: zo staan ze onder elkaar
+     uitgelijnd zonder dat er een tweede lettertype aan te pas komt. */
+  .fw-card .fw-pct { font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums;
+                     letter-spacing: -0.02em; margin-bottom: 10px; line-height: 1; }
+  /* Een kader zonder percentage ("3 van 14") krijgt geen balk: een balk op 0% ziet eruit
+     alsof het onderdeel kapot is, terwijl het getal juist iets anders zegt. */
+  .fw-card .fw-pct.telling { font-size: 24px; }
+  .fw-card .fw-pct.telling small { font-size: 15px; font-weight: 500; color: var(--slate); }
   .fw-card .bar-track { height: 6px; background: var(--track); border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
   .fw-card .bar-fill { height: 100%; border-radius: 99px; }
-  .fw-card .fw-desc { font-size: 13px; color: var(--slate); line-height: 1.55; }
+  .fw-card .fw-desc { font-size: 12.5px; color: var(--slate); line-height: 1.55; margin-top: auto; }
+  .fw-card .fw-desc .regel { font-variant-numeric: tabular-nums; font-size: 11.5px; color: var(--slate-soft); }
 
   /* ---------------- Voor wie ---------------- */
   .forwho-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
@@ -365,11 +383,17 @@
 
   /* ---------------- Footer ---------------- */
   footer.site { border-top: 1px solid var(--line); padding: 44px 0; }
-  .foot-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-  .foot-links { display: flex; gap: 22px; flex-wrap: wrap; }
-  .foot-links a { font-size: 13px; color: var(--slate); text-decoration: none; }
-  .foot-links a:hover { color: var(--ink); }
-  .foot-note { font-size: 12px; color: var(--slate-soft); margin-top: 18px; }
+  /* Drie kolommen in plaats van één lange rij die over twee regels liep en "Disclaimer"
+     alleen achterliet. */
+  .foot-row { display: grid; grid-template-columns: 1.2fr repeat(3, 1fr); gap: 32px 24px; align-items: start; }
+  @media (max-width: 860px) { .foot-row { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 460px) { .foot-row { grid-template-columns: 1fr; gap: 24px; } }
+  .foot-kolom { display: flex; flex-direction: column; gap: 9px; }
+  .foot-kolom h2 { font-family: 'Inter', sans-serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.07em;
+                   text-transform: uppercase; color: var(--slate-soft); margin: 0 0 3px; }
+  .foot-kolom a { font-size: 13px; color: var(--slate); text-decoration: none; }
+  .foot-kolom a:hover { color: var(--ink); }
+  .foot-note { font-size: 12px; color: var(--slate-soft); margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); }
 
   #toast {
     position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(12px);
@@ -387,8 +411,7 @@
     .menu-btn { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
     .nav-item { min-height: 44px; display: flex; align-items: center; }
     .more-link, .back-link, .brand { min-height: 44px; display: inline-flex; align-items: center; }
-    .foot-links a, .rm-card a { min-height: 44px; display: inline-flex; align-items: center; }
-    .foot-links { row-gap: 0; }
+    .foot-kolom a, .rm-card a { min-height: 40px; display: inline-flex; align-items: center; }
   }
   .over-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: clamp(32px, 5vw, 60px); align-items: center; }
   @media (max-width: 1060px) { .over-grid { grid-template-columns: 1fr; } }
@@ -409,17 +432,12 @@
     </div>
     <nav class="primary">
       <a class="navlink" href="#hoe-het-werkt">Hoe het werkt</a>
-      <a class="navlink" href="#bewijs">Bewijs</a>
       <a class="navlink" href="#nu-werkt">Wat er werkt</a>
-      <a class="navlink" href="#frameworks">Frameworks</a>
-    <a class="navlink" href="#wetgeving">De wet</a>
-      <a class="navlink" href="#voor-wie">Voor wie</a>
-      <a class="navlink" href="#onderscheid">Onderscheid</a>
-      <a class="navlink" href="#over">Over mij</a>
+      <a class="navlink" href="#wetgeving">De wet</a>
+      <a class="navlink" href="dashboard.html">Het product in beeld</a>
       <a class="navlink" href="#faq">FAQ</a>
     </nav>
     <div class="nav-cta">
-      <a class="btn btn-ghost" href="dashboard.html" target="_blank" rel="noopener">Het product in beeld</a>
       <a class="btn btn-primary" href="#contact">Pilot aanvragen</a>
       <button class="menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="mobile-panel" aria-label="Menu openen">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
@@ -428,15 +446,13 @@
   </div>
   <div id="mobile-panel">
     <a class="navlink" href="#hoe-het-werkt">Hoe het werkt</a>
-    <a class="navlink" href="#bewijs">Bewijs</a>
-      <a class="navlink" href="#nu-werkt">Wat er werkt</a>
-    <a class="navlink" href="#frameworks">Frameworks</a>
+    <a class="navlink" href="#nu-werkt">Wat er werkt</a>
+    <a class="navlink" href="#frameworks">Normenkaders</a>
     <a class="navlink" href="#wetgeving">De wet</a>
     <a class="navlink" href="#voor-wie">Voor wie</a>
-    <a class="navlink" href="#onderscheid">Onderscheid</a>
-      <a class="navlink" href="#over">Over mij</a>
-      <a class="navlink" href="#faq">FAQ</a>
-    <a class="btn btn-ghost" href="dashboard.html" target="_blank" rel="noopener">Bekijk het product ↗</a>
+    <a class="navlink" href="#over">Over mij</a>
+    <a class="navlink" href="#faq">FAQ</a>
+    <a class="navlink" href="dashboard.html">Het product in beeld</a>
     <a class="btn btn-primary" href="#contact">Pilot aanvragen</a>
   </div>
 </header>
@@ -663,28 +679,26 @@
           <div class="fw-title">Privacy &amp; gegevensbescherming</div>
           <div class="fw-pct">31,3%</div>
           <div class="bar-track"><div class="bar-fill" style="width:31%;background:var(--good);"></div></div>
-          <p class="fw-desc">2 aangetoond · 1 gedeeltelijk · 5 onvoldoende<br><span class="mono" style="font-size:12px;">(2 + 0,5 × 1) ÷ 8 eisen</span></p>
+          <p class="fw-desc">2 aangetoond · 1 gedeeltelijk · 5 onvoldoende<br><span class="regel">(2 + 0,5 × 1) ÷ 8 eisen</span></p>
         </div>
         <div class="fw-card">
           <div class="fw-code">NIS2</div>
           <div class="fw-title">Netwerk- &amp; informatiebeveiliging</div>
           <div class="fw-pct">27,3%</div>
           <div class="bar-track"><div class="bar-fill" style="width:27%;background:var(--seal);"></div></div>
-          <p class="fw-desc">2 aangetoond · 2 gedeeltelijk · 7 onvoldoende<br><span class="mono" style="font-size:12px;">(2 + 0,5 × 2) ÷ 11 eisen</span></p>
+          <p class="fw-desc">2 aangetoond · 2 gedeeltelijk · 7 onvoldoende<br><span class="regel">(2 + 0,5 × 2) ÷ 11 eisen</span></p>
         </div>
         <div class="fw-card">
           <div class="fw-code">ISO 27001</div>
           <div class="fw-title">Informatiebeveiliging</div>
-          <div class="fw-pct">3 / 14</div>
-          <div class="bar-track"><div class="bar-fill" style="width:21%;background:var(--high);"></div></div>
+          <div class="fw-pct telling">3 <small>van 14</small></div>
           <p class="fw-desc">Bewust géén percentage: dit is basisdekking. Een percentage zou suggereren dat de hele norm is nagelopen.</p>
         </div>
         <div class="fw-card">
           <div class="fw-code">Cyberbeveiligingswet</div>
           <div class="fw-title">NIS2 in Nederlandse wet</div>
-          <div class="fw-pct">0%</div>
-          <div class="bar-track"><div class="bar-fill" style="width:2%;background:var(--track);"></div></div>
-          <p class="fw-desc">0 aangetoond · 3 onvoldoende<br><span class="mono" style="font-size:12px;">artikelnummers nog juridisch te controleren</span></p>
+          <div class="fw-pct telling">0 <small>van 3</small></div>
+          <p class="fw-desc">0 aangetoond · 3 onvoldoende<br><span class="regel">artikelnummers nog juridisch te controleren</span></p>
         </div>
       </div>
       <p class="reveal" style="margin:26px auto 0;max-width:68ch;text-align:center;font-size:14.5px;color:var(--slate);line-height:1.7;">
@@ -958,24 +972,34 @@
 <footer class="site">
   <div class="wrap">
     <div class="foot-row">
-      <div class="brand">
-        <div class="brand-mark"><span>H</span></div>
-        <span class="brand-name">HelderBeveiligd</span>
+      <div class="foot-merk">
+        <div class="brand">
+          <div class="brand-mark"><span>H</span></div>
+          <span class="brand-name">HelderBeveiligd</span>
+        </div>
       </div>
-      <div class="foot-links">
+      <nav class="foot-kolom" aria-label="Product">
+        <h2>Product</h2>
         <a href="#hoe-het-werkt">Hoe het werkt</a>
-        <a href="#bewijs">Bewijs</a>
         <a href="#nu-werkt">Wat er werkt</a>
-        <a href="#frameworks">Frameworks</a>
+        <a href="#frameworks">Normenkaders</a>
         <a href="#wetgeving">De wet</a>
-        <a href="#onderscheid">Onderscheid</a>
-        <a href="#faq">FAQ</a>
         <a href="#roadmap">Roadmap</a>
-        <a href="dashboard.html" target="_blank" rel="noopener">Het product in beeld ↗</a>
+        <a href="dashboard.html">Het product in beeld</a>
+      </nav>
+      <nav class="foot-kolom" aria-label="Juridisch">
+        <h2>Juridisch</h2>
         <a href="privacy.html">Privacybeleid</a>
         <a href="voorwaarden.html">Voorwaarden</a>
         <a href="disclaimer.html">Disclaimer</a>
-      </div>
+        <a href="/.well-known/security.txt">Beveiligingsmelding</a>
+      </nav>
+      <nav class="foot-kolom" aria-label="Contact">
+        <h2>Contact</h2>
+        <a href="#contact">Praat over een pilot</a>
+        <a href="#over">Over mij</a>
+        <a href="#faq">Veelgestelde vragen</a>
+      </nav>
     </div>
     <div class="foot-note">HelderBeveiligd — conceptprototype, fase 1 Bollenstreek pilot. Geen live productieomgeving.</div>
   </div>
