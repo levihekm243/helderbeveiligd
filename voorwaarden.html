@@ -44,7 +44,30 @@
       <div class="brand-mark"><span>H</span></div>
       <span class="brand-name">HelderBeveiligd</span>
     </a>
-    <a class="back-link" href="index.html">&larr; Terug naar de site</a>
+    <nav class="primary">
+      <a class="navlink" href="index.html#hoe-het-werkt">Hoe het werkt</a>
+      <a class="navlink" href="index.html#nu-werkt">Wat er werkt</a>
+      <a class="navlink" href="index.html#wetgeving">De wet</a>
+      <a class="navlink" href="dashboard.html">Het product in beeld</a>
+      <a class="navlink" href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="index.html#contact">Pilot aanvragen</a>
+      <button class="menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="mobile-panel" aria-label="Menu openen">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-panel">
+    <a class="navlink" href="index.html#hoe-het-werkt">Hoe het werkt</a>
+    <a class="navlink" href="index.html#nu-werkt">Wat er werkt</a>
+    <a class="navlink" href="index.html#frameworks">Normenkaders</a>
+    <a class="navlink" href="index.html#wetgeving">De wet</a>
+    <a class="navlink" href="index.html#voor-wie">Voor wie</a>
+    <a class="navlink" href="index.html#over">Over mij</a>
+    <a class="navlink" href="index.html#faq">FAQ</a>
+    <a class="navlink" href="dashboard.html">Het product in beeld</a>
+    <a class="btn btn-primary" href="index.html#contact">Pilot aanvragen</a>
   </div>
 </header>
 
@@ -122,10 +145,37 @@
 
 <footer class="site">
   <div class="wrap">
-    <p>HelderBeveiligd &mdash; conceptprototype, fase 1 Bollenstreek pilot.
-      <a href="privacy.html">Privacybeleid</a> &middot;
-      <a href="voorwaarden.html">Voorwaarden</a> &middot;
-      <a href="disclaimer.html">Disclaimer</a></p>
+    <div class="foot-row">
+      <div>
+        <span class="brand">
+          <span class="brand-mark"><span>H</span></span>
+          <span class="brand-name">HelderBeveiligd</span>
+        </span>
+      </div>
+      <nav class="foot-kolom" aria-label="Product">
+        <h2>Product</h2>
+        <a href="index.html#hoe-het-werkt">Hoe het werkt</a>
+        <a href="index.html#nu-werkt">Wat er werkt</a>
+        <a href="index.html#frameworks">Normenkaders</a>
+        <a href="index.html#wetgeving">De wet</a>
+        <a href="index.html#roadmap">Roadmap</a>
+        <a href="dashboard.html">Het product in beeld</a>
+      </nav>
+      <nav class="foot-kolom" aria-label="Juridisch">
+        <h2>Juridisch</h2>
+        <a href="privacy.html">Privacybeleid</a>
+        <a href="voorwaarden.html" aria-current="page">Voorwaarden</a>
+        <a href="disclaimer.html">Disclaimer</a>
+        <a href="/.well-known/security.txt">Beveiligingsmelding</a>
+      </nav>
+      <nav class="foot-kolom" aria-label="Contact">
+        <h2>Contact</h2>
+        <a href="index.html#contact">Praat over een pilot</a>
+        <a href="index.html#over">Over mij</a>
+        <a href="index.html#faq">Veelgestelde vragen</a>
+      </nav>
+    </div>
+    <p class="foot-note">HelderBeveiligd &mdash; conceptprototype, fase 1 Bollenstreek pilot. Geen live productieomgeving.</p>
   </div>
 </footer>
 

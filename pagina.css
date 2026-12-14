@@ -30,8 +30,43 @@
   h1, h2 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 500; margin: 0; text-wrap: balance; }
   a { color: inherit; }
   .wrap { max-width: 720px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
-  header.site { border-bottom: 1px solid var(--line); }
-  .nav-row { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+  /* Leesbreedte voor de tekst, maar de balk en de voet lopen door tot waar ze op de andere
+     pagina's ook ophouden. */
+  header.site .wrap, footer.site .wrap, #mobile-panel { max-width: 1120px; }
+  /* Dezelfde balk als op de startpagina. Deze pagina's hadden alleen een merknaam en een
+     "terug"-link; je kwam hier binnen en de site zag er ineens anders uit. */
+  header.site {
+    position: sticky; top: 0; z-index: 40; border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--paper) 86%, transparent);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .nav-row { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 20px; }
+  nav.primary { display: flex; align-items: center; gap: 22px; }
+  nav.primary a.navlink { white-space: nowrap; font-size: 13.5px; font-weight: 500; color: var(--slate); text-decoration: none; }
+  nav.primary a.navlink:hover { color: var(--ink); }
+  .nav-cta { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .menu-btn { display: none; background: none; border: none; padding: 6px; color: var(--ink); cursor: pointer; }
+  @media (max-width: 1000px) {
+    nav.primary { display: none; }
+    .menu-btn { display: inline-flex; }
+  }
+  @media (max-width: 420px) {
+    .nav-row { gap: 10px; }
+    .nav-cta .btn-primary { display: none; }
+  }
+  #mobile-panel { display: none; border-bottom: 1px solid var(--line); background: var(--surface); padding: 14px clamp(20px,5vw,48px) 20px; }
+  #mobile-panel.open { display: block; }
+  #mobile-panel a.navlink { display: block; padding: 10px 0; font-size: 14.5px; font-weight: 500; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--line); }
+  #mobile-panel .btn { margin-top: 14px; width: 100%; justify-content: center; }
+
+  .btn { display: inline-flex; align-items: center; gap: 6px; border-radius: 8px; font-size: 13.5px;
+         font-weight: 600; padding: 10px 16px; text-decoration: none; border: 1px solid transparent; white-space: nowrap; }
+  .btn-primary { background: var(--navy); color: #fff; }
+  /* Zie index.html: in de donkere stand is navy op de pagina 1,05:1 — onzichtbaar. */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .btn-primary { background: var(--seal); color: #10131A; }
+  }
+  :root[data-theme="dark"] .btn-primary { background: var(--seal); color: #10131A; }
   .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; }
   .brand-mark { width: 27px; height: 27px; border-radius: 7px; background: var(--seal); display: flex; align-items: center; justify-content: center; }
   .brand-mark span { font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 13px; color: var(--navy); }
@@ -49,8 +84,17 @@
   article strong { color: var(--ink); font-weight: 600; }
   .callout { background: var(--seal-soft); border: 1px solid var(--seal-soft-border); border-radius: 12px; padding: 18px 20px; margin: 32px 0; }
   .callout p { color: var(--ink); margin: 0; }
-  footer.site { border-top: 1px solid var(--line); padding: 32px 0; margin-top: 40px; }
-  footer.site p { font-size: 12px; color: var(--slate-soft); margin: 0; }
+  footer.site { border-top: 1px solid var(--line); background: var(--surface-alt); padding: 36px 0 28px; margin-top: 56px; }
+  .foot-row { display: grid; grid-template-columns: 1.2fr repeat(3, 1fr); gap: 32px 24px; align-items: start; }
+  @media (max-width: 860px) { .foot-row { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 460px) { .foot-row { grid-template-columns: 1fr; gap: 24px; } }
+  .foot-kolom { display: flex; flex-direction: column; gap: 9px; }
+  .foot-kolom h2 { font-family: 'Inter', sans-serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.07em;
+                   text-transform: uppercase; color: var(--slate-soft); margin: 0 0 3px; }
+  .foot-kolom a { font-size: 13px; color: var(--slate); text-decoration: none; }
+  .foot-kolom a:hover { color: var(--ink); }
+  .foot-kolom a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+  .foot-note { font-size: 12px; color: var(--slate-soft); margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--line); }
 
   /* Tikdoelen: alleen op aanraakschermen vergroten, zodat het ontwerp op
      desktop ongewijzigd blijft. Inline tekstlinks vallen hier bewust buiten:
@@ -60,4 +104,5 @@
     .menu-btn { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
     .nav-item { min-height: 44px; display: flex; align-items: center; }
     .more-link, .back-link, .brand { min-height: 44px; display: inline-flex; align-items: center; }
+    .foot-kolom a { min-height: 40px; display: inline-flex; align-items: center; }
   }
