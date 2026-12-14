@@ -12,8 +12,8 @@
      kan ook een controletool als Lighthouse robots.txt niet meer vanuit de pagina lezen.
      Wegsluizen van gegevens blijft onmogelijk, want een vreemde host is nog steeds dicht. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
-<title>HelderBeveiligd</title>
-<meta name="description" content="Weet niet alleen dát je veilig bent, maar waarom — en toon het aan. HelderBeveiligd koppelt je beleid aan ISO 27001, NIS2, de AVG en de Cyberbeveiligingswet, met het citaat erbij.">
+<title>HelderBeveiligd — aantoonbare informatiebeveiliging voor het mkb in de Bollenstreek</title>
+<meta name="description" content="Zie per maatregel wat je aantoonbaar op orde hebt — met het citaat uit je eigen beleid erbij. HelderBeveiligd koppelt je documenten aan ISO 27001, NIS2, de AVG en de Cyberbeveiligingswet. Voor mkb-bedrijven van 10–150 fte zonder eigen CISO.">
 <link rel="canonical" href="https://helderbeveiligd.nl/">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -48,6 +48,56 @@
     "@type": "Place",
     "name": "Duin- en Bollenstreek, Nederland"
   }
+}
+</script>
+<!-- De vragen en antwoorden hieronder zijn letterlijk uit de FAQ op deze pagina
+     gehaald met een script, niet overgetypt: zo kunnen ze niet uit elkaar lopen. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Waar staat mijn data, en wie heeft er toegang toe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Op dit moment verwerkt HelderBeveiligd nog geen klantdocumenten. Wat je hier ziet is een conceptprototype met voorbeelddata; er is nog geen productieomgeving waar je iets naartoe uploadt. Dat is bewust: ik wil eerst met de eerste pilotdeelnemers vaststellen welke waarborgen nodig zijn, en die daarna vastleggen in plaats van ze te beloven. De uitgangspunten voor die productieomgeving: verwerking en opslag binnen de EU, versleuteld, toegang alleen voor jou en de mensen die je zelf toevoegt, en je documenten worden niet gebruikt om AI-modellen te trainen. Zodra de leverancierskeuze vastligt, staat precies hier wie wat verwerkt en waar — met naam. Hoe het contactformulier nu werkt, staat in het privacybeleid."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wat kost HelderBeveiligd na de pilot?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dat bepaal ik tijdens de pilotfase samen met de eerste deelnemers — een reëel, transparant tarief passend bij je bedrijfsgrootte en het aantal normenkaders dat je gebruikt. Als pilotdeelnemer denk je vooraf mee en zit je nergens aan vast."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Moet ik dit zelf beheren, of doet mijn IT-partner/MSP dat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Beide kan. Het dashboard is zelf te gebruiken zonder technische kennis, én je kunt je MSP, accountant of adviseur als extra gebruiker toevoegen zodat zij meekijken of het voor je beheren."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hoeveel tijd kost de eerste upload-ronde?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mijn verwachting is een halfuur tot een uur om je bestaande documenten (beleid, procedures) te uploaden. Dat is een schatting op basis van de demo-organisatie en niet met klanten gemeten — na de eerste pilot staat hier wat het echt was. Daarna doet het model het zoekwerk; de status komt uit vaste regels in de software, en jij beoordeelt de gevonden gaten."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Vervangt dit mijn accountant of IT-partner?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nee — het is juist bedoeld om hen beter te ondersteunen. Zij krijgen concreet bewijs en een actielijst in plaats van een losse vragenlijst, wat het compliance-gesprek juist makkelijker maakt."
+      }
+    }
+  ]
 }
 </script>
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -144,10 +194,18 @@
   ::selection { background: var(--seal-soft); color: var(--ink); }
   button, input, textarea, select { font-family: inherit; font-size: inherit; color: inherit; }
   button { cursor: pointer; }
-  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
-    outline: 2px solid var(--seal); outline-offset: 3px; border-radius: 2px;
+  /* Eén focusring voor alles wat bedienbaar is: 3 px goud met een lichte rand eromheen,
+     zodat hij ook op een donkere kaart en op een gouden vlak te zien blijft. */
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible,
+  select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid var(--seal); outline-offset: 2px; border-radius: 3px;
   }
-  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  summary:focus-visible { outline-offset: -3px; }
+  /* Alles wat beweegt staat uit als de bezoeker daarom vraagt — ook de animatie van het
+     herokader, die eerder buiten deze regel viel. */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
 
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
   section[id] { scroll-margin-top: 84px; }
@@ -158,6 +216,10 @@
   .eyebrow::before { content: ""; width: 16px; height: 1px; background: var(--seal); display: inline-block; }
   .lede { font-size: var(--tekst-lede); line-height: 1.6; color: var(--slate); max-width: 62ch; }
   section { padding: var(--ruimte-sectie) 0; }
+  /* Twee secties met dezelfde achtergrond liepen in elkaar over. Een haarlijn scheidt ze,
+     zonder dat het een streep door de pagina wordt. */
+  section + section { border-top: 1px solid transparent; }
+  section:not([style]) + section:not([style]) { border-top-color: var(--line); }
 
   /* ---------------- Header ---------------- */
   header.site {
@@ -319,7 +381,8 @@
   @media (max-width: 1060px) { .fw-grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 560px) { .fw-grid { grid-template-columns: 1fr; } }
   .fw-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px;
-             display: flex; flex-direction: column; }
+             display: flex; flex-direction: column; transition: border-color .14s; }
+  .fw-card:hover { border-color: var(--line-strong); }
   .fw-card .fw-code { font-size: var(--tekst-label); font-weight: 600; letter-spacing: 0.06em; color: var(--slate-soft); text-transform: uppercase; margin-bottom: 10px; }
   .fw-card .fw-title { font-weight: 600; font-size: var(--tekst-kaart); margin-bottom: 14px; }
   /* Cijfers in de gewone letter, maar met vaste cijferbreedte: zo staan ze onder elkaar
@@ -381,7 +444,12 @@
   /* Gelijke hoogte, en de link steeds onderaan: de kaarten stonden met ongelijke
      onderkanten naast elkaar en dat gaf elke rij een rafelrand. */
   .rm-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-             padding: 0 0 20px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+             padding: 0 0 20px; display: flex; flex-direction: column; gap: 12px; overflow: hidden;
+             transition: border-color .14s, box-shadow .14s, transform .14s; }
+  .rm-card:hover { border-color: var(--line-strong); box-shadow: 0 10px 28px -22px rgba(20,24,31,0.45); }
+  @media (prefers-reduced-motion: no-preference) {
+    .rm-card:hover { transform: translateY(-2px); }
+  }
   .rm-card > :not(.rm-beeld) { margin-left: 20px; margin-right: 20px; }
   .rm-beeld { display: block; border-bottom: 1px solid var(--line); background: var(--surface-alt);
               margin-bottom: 4px; }
@@ -430,7 +498,10 @@
 
   /* ---------------- FAQ ---------------- */
   .faq-list { display: flex; flex-direction: column; gap: 10px; }
-  .faq-item { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  .faq-item { background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+              transition: border-color .12s, background .12s; }
+  .faq-item:hover { border-color: var(--line-strong); }
+  .faq-item[open] { border-color: var(--seal-soft-border); background: color-mix(in srgb, var(--seal-soft) 35%, var(--surface)); }
   .faq-item summary {
     padding: 18px 22px; font-weight: 600; font-size: 16.5px; cursor: pointer; list-style: none;
     display: flex; align-items: center; justify-content: space-between; gap: 16px;

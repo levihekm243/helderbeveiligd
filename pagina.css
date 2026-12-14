@@ -25,6 +25,9 @@
     --navy: #0A0D14; --seal: #D3A054; --seal-ink: #E8C079; --seal-soft: #241F12; --seal-soft-border: #443722;
   }
   * { box-sizing: border-box; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
   html, body { margin: 0; padding: 0; }
   body { background: var(--paper); color: var(--ink); font-family: 'Inter', -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
   h1, h2 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 500; margin: 0; text-wrap: balance; }
