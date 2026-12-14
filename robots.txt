@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+# Auditbeelden en notities horen niet in een zoekresultaat.
+Disallow: /docs/
 
 Sitemap: https://helderbeveiligd.nl/sitemap.xml
