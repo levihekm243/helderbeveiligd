@@ -106,3 +106,34 @@
     .more-link, .back-link, .brand { min-height: 44px; display: inline-flex; align-items: center; }
     .foot-kolom a { min-height: 40px; display: inline-flex; align-items: center; }
   }
+
+/* ---------------------------------------------------------------- afdrukken
+   Deze vier pagina's worden wél geprint: een jurist of een accountant drukt de
+   voorwaarden of het privacybeleid af en pakt er een pen bij. Op papier heeft een
+   hamburgermenu geen functie, en een voet met achttien links ook niet. Wat blijft staan:
+   de tekst, wie het geschreven heeft, en waar de verwijzingen naartoe gaan. */
+@page { margin: 18mm 16mm 20mm; }
+@media print {
+  :root {
+    --paper: #fff; --surface: #fff; --surface-alt: #fff;
+    --ink: #000; --slate: #1a1a1a; --slate-soft: #444;
+    --line: #bbb; --line-strong: #999; --seal-ink: #000;
+  }
+  body { background: #fff; color: #000; font-size: 10.5pt; }
+  header.site { position: static; border-bottom: 1px solid #bbb; backdrop-filter: none; }
+  nav.primary, .nav-cta, .menu-btn, #mobile-panel, .foot-row { display: none; }
+  header.site .wrap { height: auto; padding: 10pt 0; }
+  main { padding: 18pt 0 0; }
+  .wrap { max-width: 100%; padding: 0; }
+  footer.site { background: #fff; border-top: 1px solid #bbb; margin-top: 18pt; padding: 10pt 0 0; }
+  .foot-note { margin: 0; padding: 0; border: 0; color: #444; }
+
+  /* Een verwijzing zonder adres is op papier een dood woord. */
+  article a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #444; word-break: break-all; }
+  article a { color: #000; text-decoration: underline; }
+
+  .callout { background: #fff; border: 1pt solid #666; }
+  h1, h2, article h2 { break-after: avoid-page; }
+  .callout, article li { break-inside: avoid-page; }
+  .updated { color: #444; }
+}
