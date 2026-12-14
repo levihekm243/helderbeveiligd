@@ -81,6 +81,21 @@
     --medium: #C9A227;
     --critical: #C4432E;
     --track: #EEF0F1;
+
+    /* Typografie: één schaal in plaats van twintig losse waarden. Broodtekst 16 px,
+       kaarttekst niet onder 15, en het kleinste label 12,5 — dat is een label, geen zin. */
+    --tekst-lede: 18px;
+    --tekst-body: 16px;
+    --tekst-kaart: 15px;
+    --tekst-klein: 14px;
+    --tekst-label: 12.5px;
+
+    /* Verticaal ritme: vier stappen, overal vandaan gebruikt. Losse marges per onderdeel
+       gaven ongelijke witruimte tussen secties. */
+    --ruimte-sectie: clamp(48px, 6vw, 80px);
+    --ruimte-groot: 40px;
+    --ruimte-midden: 24px;
+    --ruimte-klein: 14px;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
@@ -141,8 +156,8 @@
     color: var(--seal-ink); display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px;
   }
   .eyebrow::before { content: ""; width: 16px; height: 1px; background: var(--seal); display: inline-block; }
-  .lede { font-size: 17px; line-height: 1.65; color: var(--slate); max-width: 62ch; }
-  section { padding: clamp(42px, 5.8vw, 72px) 0; }
+  .lede { font-size: var(--tekst-lede); line-height: 1.6; color: var(--slate); max-width: 62ch; }
+  section { padding: var(--ruimte-sectie) 0; }
 
   /* ---------------- Header ---------------- */
   header.site {
@@ -198,7 +213,7 @@
   #mobile-panel .btn { margin-top: 14px; width: 100%; justify-content: center; }
 
   /* ---------------- Hero ---------------- */
-  .hero { padding: clamp(40px, 6vw, 72px) 0 clamp(32px, 4.5vw, 56px); }
+  .hero { padding: var(--ruimte-sectie) 0 calc(var(--ruimte-sectie) * 0.8); }
   .hero-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
   @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
   h1.hero-title { font-size: clamp(2.1rem, 4.4vw, 3.4rem); line-height: 1.08; margin-bottom: 20px; }
@@ -218,7 +233,7 @@
                  background: var(--surface-alt); border-bottom: 1px solid var(--line); }
   .scherm-balk span { width: 9px; height: 9px; border-radius: 99px; background: var(--line-strong); }
   .scherm-kader img { display: block; width: 100%; height: auto; }
-  .scherm-kader figcaption { font-size: 12px; color: var(--slate-soft); padding: 10px 14px;
+  .scherm-kader figcaption { font-size: var(--tekst-klein); color: var(--slate); padding: 10px 14px;
                              border-top: 1px solid var(--line); background: var(--surface); }
   @media (prefers-reduced-motion: no-preference) {
     .scherm-kader { animation: card-in .6s ease-out backwards; }
@@ -226,7 +241,7 @@
   @keyframes card-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 
   /* ---------------- Section scaffolding ---------------- */
-  .section-head { max-width: 640px; margin-bottom: 30px; }
+  .section-head { max-width: 660px; margin-bottom: var(--ruimte-groot); }
   .section-head h2 { font-size: clamp(1.5rem, 2.6vw, 2.15rem); line-height: 1.15; margin-bottom: 14px; }
   .reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
   .reveal.in { opacity: 1; transform: translateY(0); }
@@ -255,28 +270,28 @@
   @media (max-width: 560px) { .loop-row { grid-template-columns: 1fr; gap: 22px; } }
   .loop-step { position: relative; padding: 0 20px 0 0; }
   .loop-step:first-child { padding-left: 0; }
-  .loop-num { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: var(--seal-ink); margin-bottom: 12px; display: block; }
+  .loop-num { font-family: 'IBM Plex Mono', monospace; font-size: var(--tekst-label); font-weight: 600; color: var(--seal-ink); margin-bottom: 12px; display: block; }
   .loop-step h3 { font-family: 'Inter', sans-serif; font-size: 15.5px; font-weight: 600; margin-bottom: 8px; }
-  .loop-step p { font-size: 13.5px; line-height: 1.55; color: var(--slate); }
+  .loop-step p { font-size: var(--tekst-kaart); line-height: 1.6; color: var(--slate); }
   .loop-connector { position: absolute; top: 6px; right: -1px; width: 20px; height: 1px; background: var(--line-strong); }
   @media (max-width: 1060px) { .loop-connector { display: none; } .loop-step { padding-right: 0; } }
-  .loop-note { margin-top: 30px; font-size: 13px; color: var(--slate); display: flex; align-items: center; gap: 8px; }
+  .loop-note { margin-top: var(--ruimte-midden); font-size: var(--tekst-klein); color: var(--slate); display: flex; align-items: center; gap: 8px; }
 
   /* Tekst naast een groot beeld: één sectie met een ander ritme dan de rest, en het
      scherm waar de tekst over gaat staat er meteen naast. */
   .bewijs-blok { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 48px);
-                 align-items: center; margin: 40px 0 24px; }
+                 align-items: center; margin: var(--ruimte-groot) 0 var(--ruimte-midden); }
   @media (max-width: 900px) { .bewijs-blok { grid-template-columns: 1fr; gap: 24px; } }
   .bewijs-tekst h3 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 500;
                      font-size: clamp(1.3rem, 2.1vw, 1.7rem); line-height: 1.2; margin: 0 0 12px; }
-  .bewijs-tekst p { font-size: 15px; line-height: 1.65; color: var(--slate); margin: 0; }
+  .bewijs-tekst p { font-size: var(--tekst-body); line-height: 1.65; color: var(--slate); margin: 0; max-width: 62ch; }
 
   /* ---------------- Evidence chain ---------------- */
   .chain-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: clamp(20px, 3vw, 30px); }
   .chain-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
   .chain-node { background: var(--surface-alt); border: 1px solid var(--line); border-radius: 9px; padding: 10px 14px; }
-  .chain-node .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--slate-soft); display: block; margin-bottom: 3px; }
-  .chain-node .v { font-size: 13px; font-weight: 600; }
+  .chain-node .k { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--slate-soft); display: block; margin-bottom: 3px; }
+  .chain-node .v { font-size: var(--tekst-kaart); font-weight: 600; }
   .chain-node.mono .v { font-family: 'IBM Plex Mono', monospace; }
   .chain-arrow { color: var(--slate-soft); flex-shrink: 0; }
   /* Op een telefoon paste de rij niet: de pijltjes belandden los op een eigen regel en de
@@ -289,8 +304,8 @@
   }
   .chain-result { display: flex; align-items: center; gap: 10px; padding: 4px 10px 4px 4px; border-radius: 8px; background: var(--seal-soft); border: 1px solid var(--seal-soft-border); }
   .chain-result .dot { width: 8px; height: 8px; border-radius: 99px; background: var(--high); flex-shrink: 0; margin-left: 6px; }
-  .chain-result .v { font-size: 13px; font-weight: 600; }
-  .chain-reasoning { font-size: 13.5px; line-height: 1.65; color: var(--slate); border-top: 1px solid var(--line); padding-top: 18px; }
+  .chain-result .v { font-size: var(--tekst-kaart); font-weight: 600; }
+  .chain-reasoning { font-size: var(--tekst-body); line-height: 1.65; color: var(--slate); border-top: 1px solid var(--line); padding-top: 18px; }
   .chain-reasoning b { color: var(--ink); font-weight: 600; }
 
   /* ---------------- Frameworks ---------------- */
@@ -301,8 +316,8 @@
   @media (max-width: 560px) { .fw-grid { grid-template-columns: 1fr; } }
   .fw-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px;
              display: flex; flex-direction: column; }
-  .fw-card .fw-code { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: var(--slate-soft); text-transform: uppercase; margin-bottom: 10px; }
-  .fw-card .fw-title { font-weight: 600; font-size: 15px; margin-bottom: 14px; }
+  .fw-card .fw-code { font-size: var(--tekst-label); font-weight: 600; letter-spacing: 0.06em; color: var(--slate-soft); text-transform: uppercase; margin-bottom: 10px; }
+  .fw-card .fw-title { font-weight: 600; font-size: var(--tekst-kaart); margin-bottom: 14px; }
   /* Cijfers in de gewone letter, maar met vaste cijferbreedte: zo staan ze onder elkaar
      uitgelijnd zonder dat er een tweede lettertype aan te pas komt. */
   .fw-card .fw-pct { font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums;
@@ -313,16 +328,16 @@
   .fw-card .fw-pct.telling small { font-size: 15px; font-weight: 500; color: var(--slate); }
   .fw-card .bar-track { height: 6px; background: var(--track); border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
   .fw-card .bar-fill { height: 100%; border-radius: 99px; }
-  .fw-card .fw-desc { font-size: 12.5px; color: var(--slate); line-height: 1.55; margin-top: auto; }
-  .fw-card .fw-desc .regel { font-variant-numeric: tabular-nums; font-size: 11.5px; color: var(--slate-soft); }
+  .fw-card .fw-desc { font-size: var(--tekst-klein); color: var(--slate); line-height: 1.6; margin-top: auto; }
+  .fw-card .fw-desc .regel { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--slate); }
 
   /* ---------------- Voor wie ---------------- */
   .forwho-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
   @media (max-width: 1060px) { .forwho-grid { grid-template-columns: 1fr; } }
   .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-  .chip { font-size: 12.5px; font-weight: 500; padding: 6px 12px; border-radius: 99px; background: var(--surface-alt); border: 1px solid var(--line); color: var(--slate); }
+  .chip { font-size: var(--tekst-klein); font-weight: 500; padding: 6px 12px; border-radius: 99px; background: var(--surface-alt); border: 1px solid var(--line); color: var(--slate); }
   .trigger-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
-  .trigger-list li { display: flex; gap: 14px; font-size: 14.5px; line-height: 1.6; }
+  .trigger-list li { display: flex; gap: 14px; font-size: var(--tekst-body); line-height: 1.6; }
   /* Hetzelfde streepje als voor een eyebrow. Hier stonden vier keer dezelfde schildjes:
      vier identieke iconen naast vier verschillende aanleidingen zeggen niets. */
   .trigger-list li::before { content: ""; flex-shrink: 0; width: 14px; height: 2px;
@@ -334,8 +349,8 @@
   @media (max-width: 560px) { .diff-grid { grid-template-columns: 1fr; } }
   .diff-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
   .diff-card svg { color: var(--seal); margin-bottom: 14px; }
-  .diff-card h3 { font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; margin-bottom: 8px; }
-  .diff-card p { font-size: 13.5px; line-height: 1.55; color: var(--slate); }
+  .diff-card h3 { font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .diff-card p { font-size: var(--tekst-kaart); line-height: 1.6; color: var(--slate); }
 
   /* ---------------- Dark CTA band ---------------- */
   .band {
@@ -344,7 +359,7 @@
   }
   @media (max-width: 1060px) { .band { grid-template-columns: 1fr; } }
   .band h2 { color: #fff; font-size: clamp(1.5rem, 2.6vw, 2.1rem); margin-bottom: 12px; }
-  .band p { color: var(--navy-dim); font-size: 14.5px; line-height: 1.6; max-width: 46ch; }
+  .band p { color: var(--navy-ink); font-size: var(--tekst-body); line-height: 1.6; max-width: 46ch; }
   .band-stats { display: grid; grid-template-columns: repeat(3, auto); gap: 28px; justify-content: start; }
   @media (max-width: 640px) { .band-stats { grid-template-columns: 1fr 1fr; } }
   .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600;
@@ -353,7 +368,7 @@
   .pill-medium { color: var(--seal-ink); border-color: var(--seal-soft-border); background: var(--seal-soft); }
   .pill-good { color: var(--good); border-color: color-mix(in srgb, var(--good) 35%, #fff); background: color-mix(in srgb, var(--good) 8%, #fff); }
   .band-stats div b { display: block; font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; color: #fff; }
-  .band-stats div span { font-size: 12px; color: var(--navy-dim); }
+  .band-stats div span { font-size: var(--tekst-klein); color: var(--navy-ink); }
 
   /* ---------------- Roadmap ---------------- */
   .rm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
@@ -378,20 +393,20 @@
   /* De kaart knipt af (overflow: hidden), dus een rand búiten de link verdwijnt. Daarom
      naar binnen: zo blijft met het toetsenbord zichtbaar waar je bent. */
   .rm-beeld:focus-visible { outline: 3px solid var(--seal); outline-offset: -3px; }
-  .rm-card h3 { font-family: 'Inter', sans-serif; font-size: 15.5px; font-weight: 600; margin: 8px 20px 0; }
-  .rm-card p { font-size: 13.5px; line-height: 1.6; color: var(--slate); margin: 0; }
-  .rm-card ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.65; color: var(--slate); }
+  .rm-card h3 { font-family: 'Inter', sans-serif; font-size: 16.5px; font-weight: 600; margin: 8px 20px 0; }
+  .rm-card p { font-size: var(--tekst-kaart); line-height: 1.6; color: var(--slate); margin: 0; }
+  .rm-card ul { margin: 0; padding-left: 18px; font-size: var(--tekst-kaart); line-height: 1.6; color: var(--slate); }
   .rm-card ul strong { color: var(--ink); font-weight: 600; }
-  .rm-card .rm-link { margin-top: auto; padding-top: 4px; font-size: 12.5px; font-weight: 600;
+  .rm-card .rm-link { margin-top: auto; padding-top: 4px; font-size: var(--tekst-klein); font-weight: 600;
                       color: var(--seal-ink); text-decoration: none; }
   .rm-card .rm-link:hover { text-decoration: underline; }
   /* Eén brede kaart onder de rij: tekst zonder beeld, zodat het raster niet half gevuld
      eindigt en de sectie een ander ritme krijgt. */
-  .breed-kaart { display: flex; gap: 16px; align-items: flex-start; margin-top: 20px;
+  .breed-kaart { display: flex; gap: 16px; align-items: flex-start; margin-top: var(--ruimte-midden);
                  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
   .breed-kaart svg { color: var(--seal); flex-shrink: 0; margin-top: 2px; }
-  .breed-kaart h3 { font-family: 'Inter', sans-serif; font-size: 15.5px; font-weight: 600; margin: 0 0 6px; }
-  .breed-kaart p { font-size: 13.5px; line-height: 1.6; color: var(--slate); margin: 0; max-width: 90ch; }
+  .breed-kaart h3 { font-family: 'Inter', sans-serif; font-size: 16.5px; font-weight: 600; margin: 0 0 6px; }
+  .breed-kaart p { font-size: var(--tekst-kaart); line-height: 1.6; color: var(--slate); margin: 0; max-width: 78ch; }
 
   /* De roadmapkaarten delen de klasse maar hebben geen beeld; zonder dit begint hun tekst
      tegen de rand omdat de binnenmarge bij .rm-card nu bij de onderdelen zit. */
@@ -403,13 +418,13 @@
   .faq-list { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
   .faq-item { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
   .faq-item summary {
-    padding: 18px 20px; font-weight: 600; font-size: 14.5px; cursor: pointer; list-style: none;
+    padding: 18px 22px; font-weight: 600; font-size: 16.5px; cursor: pointer; list-style: none;
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
   }
   .faq-item summary::-webkit-details-marker { display: none; }
   .faq-item summary .chev { flex-shrink: 0; color: var(--slate-soft); transition: transform .15s; }
   .faq-item[open] summary .chev { transform: rotate(180deg); }
-  .faq-item .faq-a { padding: 0 20px 18px; font-size: 13.5px; line-height: 1.65; color: var(--slate); margin: 0; }
+  .faq-item .faq-a { padding: 0 22px 20px; font-size: var(--tekst-body); line-height: 1.65; color: var(--slate); margin: 0; max-width: 70ch; }
   .faq-item .faq-a strong { color: var(--ink); font-weight: 600; }
 
   /* ---------------- Contact ---------------- */
@@ -441,9 +456,9 @@
   .foot-kolom { display: flex; flex-direction: column; gap: 9px; }
   .foot-kolom h2 { font-family: 'Inter', sans-serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.07em;
                    text-transform: uppercase; color: var(--slate-soft); margin: 0 0 3px; }
-  .foot-kolom a { font-size: 13px; color: var(--slate); text-decoration: none; }
+  .foot-kolom a { font-size: var(--tekst-klein); color: var(--slate); text-decoration: none; }
   .foot-kolom a:hover { color: var(--ink); }
-  .foot-note { font-size: 12px; color: var(--slate-soft); margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .foot-note { font-size: 13px; color: var(--slate); margin-top: var(--ruimte-groot); padding-top: 20px; border-top: 1px solid var(--line); }
 
   #toast {
     position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(12px);
@@ -475,7 +490,7 @@
   .over-foto { margin: 0; }
   .over-foto img { width: 100%; height: auto; border-radius: 14px; display: block;
                    border: 1px solid var(--line); box-shadow: 0 20px 44px -26px rgba(20,24,31,0.3); }
-  .over-foto figcaption { margin-top: 10px; font-size: 12px; color: var(--slate-soft); }
+  .over-foto figcaption { margin-top: 10px; font-size: 13px; color: var(--slate); }
   @media (max-width: 1060px) { .over-foto { max-width: 260px; } }
 </style>
 <noscript>
