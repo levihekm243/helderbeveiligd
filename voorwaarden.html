@@ -19,7 +19,10 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#F6F7F5">
+<!-- De balk van de browser mee laten kleuren; met één waarde blijft hij op een donkere
+     telefoon lichtgrijs boven een donkere pagina. -->
+<meta name="theme-color" content="#F6F7F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10131A" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:url" content="https://helderbeveiligd.nl/voorwaarden.html">

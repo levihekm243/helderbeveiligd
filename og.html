@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Deelafbeelding — HelderBeveiligd</title>
+<!--
+  De bron van img/og.png: de afbeelding die je ziet als iemand helderbeveiligd.nl deelt in
+  WhatsApp, LinkedIn of Slack. Hij staat hier als pagina en niet als los ontwerpbestand,
+  zodat hij dezelfde letters en kleuren gebruikt als de site en met één commando opnieuw te
+  maken is: `npm run og` in de core-repo.
+
+  Het getal hieronder is het getal van de demo-organisatie, dezelfde 35 van 100 die op de
+  startpagina en in het product staat. De vorige versie toonde 72 — een verzonnen cijfer.
+-->
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:block;src:url('fonts/inter.woff2') format('woff2')}
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:500 600;font-display:block;src:url('fonts/source-serif-4.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:block;src:url('fonts/ibm-plex-mono-600.woff2') format('woff2')}
+
+* { box-sizing: border-box; margin: 0; }
+body {
+  width: 1200px; height: 630px; overflow: hidden;
+  background: #F6F7F5; color: #14181F;
+  font-family: 'Inter', system-ui, sans-serif;
+  display: grid; grid-template-rows: auto 1fr auto;
+  padding: 64px 72px;
+  border-top: 10px solid #B4802E;
+}
+.merk { display: flex; align-items: center; gap: 14px; }
+.merk-vlak {
+  width: 46px; height: 46px; border-radius: 12px; background: #B4802E; color: #fff;
+  display: grid; place-items: center; font-family: 'IBM Plex Mono', monospace;
+  font-weight: 600; font-size: 22px;
+}
+.merk-naam { font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 28px; }
+
+.midden { display: grid; grid-template-columns: 1fr auto; gap: 56px; align-items: center; }
+h1 {
+  font-family: 'Source Serif 4', Georgia, serif; font-weight: 500;
+  font-size: 60px; line-height: 1.08; letter-spacing: -0.015em; max-width: 15ch;
+}
+h1 em { font-style: normal; color: #8A611F; }
+
+.kaart {
+  background: #fff; border: 1px solid #E4E7E9; border-radius: 16px; padding: 28px 32px;
+  box-shadow: 0 20px 44px -26px rgba(20,24,31,0.3); text-align: center; min-width: 260px;
+}
+.kaart .label {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #656C78; margin-bottom: 14px;
+}
+.kaart .getal {
+  font-size: 76px; font-weight: 600; line-height: 1; letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.kaart .getal small { font-size: 26px; font-weight: 500; color: #5B6472; }
+.kaart .onder { margin-top: 12px; font-size: 14px; color: #5B6472; }
+
+.voet { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
+.voet .kaders { font-size: 20px; color: #5B6472; }
+.voet .adres { font-size: 20px; font-weight: 600; color: #8A611F; }
+</style>
+</head>
+<body>
+
+<div class="merk">
+  <div class="merk-vlak">H</div>
+  <div class="merk-naam">HelderBeveiligd</div>
+</div>
+
+<div class="midden">
+  <h1>Weet niet alleen <em>dát</em> je veilig bent. Toon het aan.</h1>
+  <div class="kaart">
+    <div class="label">Demo-organisatie</div>
+    <div class="getal">35<small> / 100</small></div>
+    <div class="onder">met de rekenregel erbij</div>
+  </div>
+</div>
+
+<div class="voet">
+  <div class="kaders">ISO 27001 &middot; NIS2 &middot; AVG &middot; Cyberbeveiligingswet</div>
+  <div class="adres">helderbeveiligd.nl</div>
+</div>
+
+</body>
+</html>

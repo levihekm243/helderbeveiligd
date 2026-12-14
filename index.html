@@ -19,7 +19,10 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#F6F7F5">
+<!-- De balk van de browser mee laten kleuren; met één waarde blijft hij op een donkere
+     telefoon lichtgrijs boven een donkere pagina. -->
+<meta name="theme-color" content="#F6F7F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10131A" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:url" content="https://helderbeveiligd.nl/">
@@ -314,8 +317,11 @@
   .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
   .chip { font-size: 12.5px; font-weight: 500; padding: 6px 12px; border-radius: 99px; background: var(--surface-alt); border: 1px solid var(--line); color: var(--slate); }
   .trigger-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
-  .trigger-list li { display: flex; gap: 12px; font-size: 14px; line-height: 1.55; }
-  .trigger-list svg { flex-shrink: 0; margin-top: 3px; color: var(--seal); }
+  .trigger-list li { display: flex; gap: 14px; font-size: 14.5px; line-height: 1.6; }
+  /* Hetzelfde streepje als voor een eyebrow. Hier stonden vier keer dezelfde schildjes:
+     vier identieke iconen naast vier verschillende aanleidingen zeggen niets. */
+  .trigger-list li::before { content: ""; flex-shrink: 0; width: 14px; height: 2px;
+                             margin-top: 11px; background: var(--seal); border-radius: 2px; }
 
   /* ---------------- Onderscheid ---------------- */
   .diff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
@@ -815,10 +821,10 @@
           </div>
         </div>
         <ul class="trigger-list">
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.5 8.5-.16.05-.34.05-.5 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg><span>NIS2-plicht via de Cyberbeveiligingswet — direct, of via een grotere klant in de keten.</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.5 8.5-.16.05-.34.05-.5 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg><span>AVG-boetes in het nieuws maken privacy weer een directiethema.</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.5 8.5-.16.05-.34.05-.5 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg><span>De cyberverzekeraar vraagt om aantoonbare maatregelen voordat hij je accepteert.</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.5 8.5-.16.05-.34.05-.5 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg><span>De accountant stelt bij de jaarrekeningcontrole vragen over IT-beheersing en cyberrisico's.</span></li>
+          <li><span>NIS2-plicht via de Cyberbeveiligingswet — direct, of via een grotere klant in de keten.</span></li>
+          <li><span>AVG-boetes in het nieuws maken privacy weer een directiethema.</span></li>
+          <li><span>De cyberverzekeraar vraagt om aantoonbare maatregelen voordat hij je accepteert.</span></li>
+          <li><span>De accountant stelt bij de jaarrekeningcontrole vragen over IT-beheersing en cyberrisico's.</span></li>
         </ul>
       </div>
     </div>
