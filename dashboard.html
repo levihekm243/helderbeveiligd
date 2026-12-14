@@ -27,12 +27,33 @@
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/ibm-plex-mono-500.woff2') format('woff2');}
 
 :root {
-  --paper: #F6F7F5; --surface: #FFFFFF; --surface-alt: #FBFAF8;
+  --paper: #F6F7F5; --surface: #FFFFFF; --surface-alt: #EDEFEA;
   --line: #E4E7E9; --line-strong: #D7DBDE;
   --ink: #14181F; --slate: #5B6472; --slate-soft: #656C78;
   --navy: #131C2E; --seal: #B4802E; --seal-ink: #8A611F;
   --seal-soft: #F4E9D8; --seal-soft-border: #E8D4AC;
   --good: #2E7D5B; --high: #DE8A2E;
+}
+/* Deze pagina had als enige geen donkere variant: wie zijn telefoon donker heeft staan,
+   kwam vanaf een donkere startpagina op een wit scherm terecht. Zelfde waarden als
+   index.html en pagina.css. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #10131A; --surface: #171B24; --surface-alt: #1B2029;
+    --line: #262B36; --line-strong: #333947;
+    --ink: #ECEEF2; --slate: #9CA3B0; --slate-soft: #8E96A5;
+    --navy: #0A0D14; --seal: #D3A054; --seal-ink: #E8C079;
+    --seal-soft: #241F12; --seal-soft-border: #443722;
+    --good: #45B084; --high: #F0A048;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #10131A; --surface: #171B24; --surface-alt: #1B2029;
+  --line: #262B36; --line-strong: #333947;
+  --ink: #ECEEF2; --slate: #9CA3B0; --slate-soft: #8E96A5;
+  --navy: #0A0D14; --seal: #D3A054; --seal-ink: #E8C079;
+  --seal-soft: #241F12; --seal-soft-border: #443722;
+  --good: #45B084; --high: #F0A048;
 }
 * { box-sizing: border-box; }
 body {
@@ -50,12 +71,29 @@ header.site {
   background: color-mix(in srgb, var(--paper) 86%, transparent);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
-.head-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; flex-wrap: wrap; }
-/* Twee knoppen naast de merknaam passen niet op een telefoon; de pagina stak 125 px uit.
-   "Terug naar de site" valt weg: de merknaam linkt al naar de startpagina. */
-@media (max-width: 560px) {
-  .kop-acties .btn-ghost { display: none; }
+.head-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 0; }
+/* Dezelfde balk als op de startpagina: vijf links en één knop, menu onder 1000 px. Een
+   bezoeker die hierheen klikt, hoort niet ineens een andere kop te zien. */
+nav.primary { display: flex; align-items: center; gap: 22px; }
+nav.primary a.navlink { white-space: nowrap; font-size: 13.5px; font-weight: 500; color: var(--slate); text-decoration: none; }
+nav.primary a.navlink:hover { color: var(--ink); }
+nav.primary a.navlink[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.kop-acties { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.menu-btn { display: none; background: none; border: none; padding: 6px; color: var(--ink); cursor: pointer; }
+@media (max-width: 1000px) {
+  nav.primary { display: none; }
+  .menu-btn { display: inline-flex; }
 }
+@media (max-width: 420px) {
+  .head-row { gap: 10px; }
+  .kop-acties .btn-primary { display: none; }
+}
+#mobile-panel { display: none; border-bottom: 1px solid var(--line); background: var(--surface); padding: 14px clamp(20px,5vw,48px) 20px; }
+#mobile-panel.open { display: block; }
+#mobile-panel a.navlink { display: block; padding: 10px 0; font-size: 14.5px; font-weight: 500; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--line); }
+#mobile-panel a.navlink[aria-current="page"] { color: var(--seal-ink); font-weight: 600; }
+#mobile-panel .btn { margin-top: 14px; width: 100%; justify-content: center; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--seal); outline-offset: 3px; border-radius: 2px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
 .brand-mark {
   width: 30px; height: 30px; border-radius: 8px; background: var(--seal); color: #fff;
@@ -68,6 +106,10 @@ header.site {
   white-space: nowrap;
 }
 .btn-primary { background: var(--navy); color: #fff; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn-primary { background: var(--seal); color: #10131A; }
+}
+:root[data-theme="dark"] .btn-primary { background: var(--seal); color: #10131A; }
 .btn-ghost { border-color: var(--line-strong); color: var(--ink); }
 .eyebrow {
   font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
@@ -82,6 +124,15 @@ header.site {
   background: var(--seal-soft); border: 1px solid var(--seal-soft-border);
   font-size: 14.5px; line-height: 1.6;
 }
+
+/* Zeven schermen onder elkaar is bijna zeven keer scrollen. Deze rij staat bovenaan zodat
+   je meteen bij het scherm komt dat je zoekt. */
+.sprongen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 6px; padding-bottom: 18px; font-size: 13px; }
+.sprongen span { color: var(--slate-soft); margin-right: 2px; }
+.sprongen a { padding: 5px 11px; border-radius: 99px; border: 1px solid var(--line);
+              background: var(--surface); color: var(--slate); text-decoration: none; }
+.sprongen a:hover { border-color: var(--seal); color: var(--ink); background: var(--seal-soft); }
+figure[id] { scroll-margin-top: 84px; }
 
 .tour { display: grid; gap: 40px; padding: 20px 0 10px; }
 figure { margin: 0; }
@@ -109,9 +160,17 @@ figcaption b { color: var(--ink); }
 .slot li { margin: 7px 0; }
 .acties { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 
-footer.site { border-top: 1px solid var(--line); background: var(--surface-alt); }
-.foot { padding: 22px 0; display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: space-between; font-size: 13.5px; color: var(--slate); }
-.foot a { color: var(--slate); }
+footer.site { border-top: 1px solid var(--line); background: var(--surface-alt); padding: 36px 0 28px; }
+.foot-row { display: grid; grid-template-columns: 1.2fr repeat(3, 1fr); gap: 32px 24px; align-items: start; }
+@media (max-width: 860px) { .foot-row { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 460px) { .foot-row { grid-template-columns: 1fr; gap: 24px; } }
+.foot-kolom { display: flex; flex-direction: column; gap: 9px; }
+.foot-kolom h2 { font-family: 'Inter', sans-serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.07em;
+                 text-transform: uppercase; color: var(--slate-soft); margin: 0 0 3px; }
+.foot-kolom a { font-size: 13px; color: var(--slate); text-decoration: none; }
+.foot-kolom a:hover { color: var(--ink); }
+.foot-kolom a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.foot-note { font-size: 12px; color: var(--slate-soft); margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--line); }
 </style>
 </head>
 <body>
@@ -122,10 +181,30 @@ footer.site { border-top: 1px solid var(--line); background: var(--surface-alt);
       <span class="brand-mark"><span>H</span></span>
       <span class="brand-name">HelderBeveiligd</span>
     </a>
-    <div class="kop-acties" style="display:flex;gap:10px;align-items:center;">
-      <a class="btn btn-ghost" href="index.html">Terug naar de site</a>
+    <nav class="primary">
+      <a class="navlink" href="index.html#hoe-het-werkt">Hoe het werkt</a>
+      <a class="navlink" href="index.html#nu-werkt">Wat er werkt</a>
+      <a class="navlink" href="index.html#wetgeving">De wet</a>
+      <a class="navlink" href="dashboard.html" aria-current="page">Het product in beeld</a>
+      <a class="navlink" href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="kop-acties">
       <a class="btn btn-primary" href="index.html#contact">Pilot aanvragen</a>
+      <button class="menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="mobile-panel" aria-label="Menu openen">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+      </button>
     </div>
+  </div>
+  <div id="mobile-panel">
+    <a class="navlink" href="index.html#hoe-het-werkt">Hoe het werkt</a>
+    <a class="navlink" href="index.html#nu-werkt">Wat er werkt</a>
+    <a class="navlink" href="index.html#frameworks">Normenkaders</a>
+    <a class="navlink" href="index.html#wetgeving">De wet</a>
+    <a class="navlink" href="index.html#voor-wie">Voor wie</a>
+    <a class="navlink" href="index.html#over">Over mij</a>
+    <a class="navlink" href="index.html#faq">FAQ</a>
+    <a class="navlink" href="dashboard.html" aria-current="page">Het product in beeld</a>
+    <a class="btn btn-primary" href="index.html#contact">Pilot aanvragen</a>
   </div>
 </header>
 
@@ -146,6 +225,17 @@ footer.site { border-top: 1px solid var(--line); background: var(--surface-alt);
       wat je van compliance-software niet wilt.
     </div>
   </section>
+
+  <nav class="wrap sprongen" aria-label="Naar een scherm">
+    <span>Spring naar:</span>
+    <a href="#overzicht">Overzicht</a>
+    <a href="#maatregelen">Maatregelen</a>
+    <a href="#bewijs">Bewijs</a>
+    <a href="#risicos">Risico's</a>
+    <a href="#taken">Taken</a>
+    <a href="#documenten">Documenten</a>
+    <a href="#rapporten">Rapporten</a>
+  </nav>
 
   <div class="wrap tour">
 
@@ -255,8 +345,9 @@ footer.site { border-top: 1px solid var(--line); background: var(--surface-alt);
     <figure id="rapporten">
       <h2>7. Rapporten die niet meer veranderen</h2>
       <p class="uitleg">
-        Een maandrapport van één pagina voor de directie, en een verzekeraarsdossier met de
-        vragen die cyberverzekeraars stellen. Bij elk antwoord staat de status en het bewijs.
+        Een maandrapport van één pagina voor de directie, en een verzekeraarsdossier: twaalf
+        vragen over beveiligingsmaatregelen, opgesteld rond de onderwerpen die in een aanvraag
+        voor een cyberverzekering terugkomen. Bij elk antwoord staat de status en het bewijs.
       </p>
       <div class="scherm">
         <div class="balk"><span class="stip"></span><span class="stip"></span><span class="stip"></span><span class="pad">/rapporten</span></div>
@@ -289,11 +380,41 @@ footer.site { border-top: 1px solid var(--line); background: var(--surface-alt);
 </main>
 
 <footer class="site">
-  <div class="wrap foot">
-    <span>HelderBeveiligd — conceptprototype, fase 1 Bollenstreek pilot. Geen live productieomgeving.</span>
-    <span><a href="index.html">Home</a> &middot; <a href="privacy.html">Privacybeleid</a> &middot; <a href="voorwaarden.html">Voorwaarden</a> &middot; <a href="disclaimer.html">Disclaimer</a></span>
+  <div class="wrap">
+    <div class="foot-row">
+      <div>
+        <span class="brand">
+          <span class="brand-mark"><span>H</span></span>
+          <span class="brand-name">HelderBeveiligd</span>
+        </span>
+      </div>
+      <nav class="foot-kolom" aria-label="Product">
+        <h2>Product</h2>
+        <a href="index.html#hoe-het-werkt">Hoe het werkt</a>
+        <a href="index.html#nu-werkt">Wat er werkt</a>
+        <a href="index.html#frameworks">Normenkaders</a>
+        <a href="index.html#wetgeving">De wet</a>
+        <a href="index.html#roadmap">Roadmap</a>
+        <a href="dashboard.html" aria-current="page">Het product in beeld</a>
+      </nav>
+      <nav class="foot-kolom" aria-label="Juridisch">
+        <h2>Juridisch</h2>
+        <a href="privacy.html">Privacybeleid</a>
+        <a href="voorwaarden.html">Voorwaarden</a>
+        <a href="disclaimer.html">Disclaimer</a>
+        <a href="/.well-known/security.txt">Beveiligingsmelding</a>
+      </nav>
+      <nav class="foot-kolom" aria-label="Contact">
+        <h2>Contact</h2>
+        <a href="index.html#contact">Praat over een pilot</a>
+        <a href="index.html#over">Over mij</a>
+        <a href="index.html#faq">Veelgestelde vragen</a>
+      </nav>
+    </div>
+    <p class="foot-note">HelderBeveiligd &mdash; conceptprototype, fase 1 Bollenstreek pilot. Geen live productieomgeving.</p>
   </div>
 </footer>
 
+<script src="site.js" defer></script>
 </body>
 </html>

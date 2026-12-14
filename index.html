@@ -165,6 +165,15 @@
   .btn { display: inline-flex; align-items: center; gap: 6px; border-radius: 8px; font-size: 13.5px; font-weight: 600; padding: 10px 16px; text-decoration: none; border: 1px solid transparent; white-space: nowrap; }
   .btn-primary { background: var(--navy); color: #fff; transition: background .12s; }
   .btn-primary:hover { background: color-mix(in srgb, var(--navy) 85%, var(--seal) 15%); }
+  /* In de donkere stand is --navy (#0A0D14) op de pagina (#10131A) een verhouding van
+     1,05:1 — de knop is dan alleen te zien aan zijn tekst, en WCAG 1.4.11 vraagt 3,0 voor
+     een bedieningselement. Goud op donker haalt 7,9:1, beide kanten op. */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .btn-primary { background: var(--seal); color: #10131A; }
+    :root:not([data-theme="light"]) .btn-primary:hover { background: color-mix(in srgb, var(--seal) 88%, #fff 12%); }
+  }
+  :root[data-theme="dark"] .btn-primary { background: var(--seal); color: #10131A; }
+  :root[data-theme="dark"] .btn-primary:hover { background: color-mix(in srgb, var(--seal) 88%, #fff 12%); }
   .btn-ghost { border-color: var(--line-strong); color: var(--ink); background: transparent; transition: border-color .12s, background .12s; }
   .btn-ghost:hover { border-color: var(--seal); background: var(--seal-soft); }
   .btn-lg { padding: 13px 22px; font-size: 14.5px; }
@@ -344,10 +353,12 @@
   .rm-beeld { display: block; border-bottom: 1px solid var(--line); background: var(--surface-alt);
               margin-bottom: 4px; }
   .rm-beeld img { display: block; width: 100%; height: auto; }
-  /* Op één kolom wordt elke duimnagel bijna zo breed als het scherm; dan is 3:2 te hoog en
-     wordt de pagina onnodig lang. Een liggender uitsnede van dezelfde bovenkant. */
+  /* Op één kolom wordt elke duimnagel bijna zo breed als het scherm. Hem helemaal weglaten
+     zou het sterkste argument van deze sectie weghalen juist op het apparaat waar mensen
+     "laat maar zien" denken; daarom blijft hij staan, maar met een vaste hoogte. Dat is een
+     bovenkant van het scherm in plaats van een hele pagina, en scheelt ~90 px per kaart. */
   @media (max-width: 720px) {
-    .rm-beeld img { aspect-ratio: 16 / 9; object-fit: cover; object-position: top center; }
+    .rm-beeld img { height: 132px; object-fit: cover; object-position: top center; }
   }
   .rm-beeld:hover img { opacity: 0.92; }
   /* De kaart knipt af (overflow: hidden), dus een rand búiten de link verdwijnt. Daarom
