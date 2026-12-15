@@ -16,7 +16,7 @@
 <meta name="description" content="Deze pagina bestaat niet (meer). Ga terug naar de startpagina van HelderBeveiligd.">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!-- De balk van de browser mee laten kleuren; met één waarde blijft hij op een donkere
@@ -41,8 +41,11 @@
 <header class="site">
   <div class="wrap nav-row">
     <a class="brand" href="index.html">
-      <div class="brand-mark"><span>H</span></div>
-      <span class="brand-name">HelderBeveiligd</span>
+      <picture>
+        <source srcset="img/logo-wit.webp 1x, img/logo-wit@2x.webp 2x" media="(prefers-color-scheme: dark)">
+        <img class="logo" src="img/logo.webp" srcset="img/logo.webp 1x, img/logo@2x.webp 2x"
+             width="125" height="26" alt="HelderBeveiligd">
+      </picture>
     </a>
     <nav class="primary">
       <a class="navlink" href="index.html#hoe-het-werkt">Hoe het werkt</a>
@@ -96,8 +99,11 @@
     <div class="foot-row">
       <div>
         <span class="brand">
-          <span class="brand-mark"><span>H</span></span>
-          <span class="brand-name">HelderBeveiligd</span>
+          <picture>
+        <source srcset="img/logo-wit.webp 1x, img/logo-wit@2x.webp 2x" media="(prefers-color-scheme: dark)">
+        <img class="logo" src="img/logo.webp" srcset="img/logo.webp 1x, img/logo@2x.webp 2x"
+             width="125" height="26" alt="HelderBeveiligd">
+      </picture>
         </span>
       </div>
       <nav class="foot-kolom" aria-label="Product">

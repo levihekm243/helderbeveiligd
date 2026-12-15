@@ -78,6 +78,11 @@
   .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; }
   .brand-mark { width: 27px; height: 27px; border-radius: 7px; background: var(--seal); display: flex; align-items: center; justify-content: center; }
   .brand-mark span { font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 13px; color: var(--navy); }
+  /* Het echte logo, zwart in lichte modus en wit in donkere (zie de <picture> in de
+     opmaak). Hoogte in CSS, breedte automatisch: zo blijft hij scherp op elk scherm. */
+  .brand .logo { display: block; height: 26px; width: auto; }
+  footer.site .brand .logo { height: 24px; }
+  @media (max-width: 420px) { .brand .logo { height: 23px; } }
   .brand-name { font-weight: 600; font-size: 15px; color: var(--ink); }
   .back-link { font-size: 13.5px; font-weight: 500; color: var(--slate); text-decoration: none; }
   .back-link:hover { color: var(--ink); }
