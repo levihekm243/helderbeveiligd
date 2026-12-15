@@ -119,6 +119,92 @@ herokader loopt nog wel.
 
 ---
 
+---
+
+## Resultaat
+
+### Scores (Lighthouse mobiel, mediaan van drie rondes)
+
+| | startpagina voor → na | voorwaarden voor → na |
+| --- | --- | --- |
+| Performance | 98 → **99** | 99 → **100** |
+| Toegankelijkheid | 100 → **100** | 100 → **100** |
+| Best practices | 100 → **100** | 100 → **100** |
+| SEO | 100 → **100** | 100 → **100** |
+
+axe (WCAG 2.2 AA), vijf pagina's × 360/1280 px × licht/donker: **0 fouten**, voor en na.
+Horizontale overloop vanaf 320 px: **geen**. Alles bedienbaar met alleen het toetsenbord.
+
+### Te kleine tekst — de grootste winst
+
+| pagina | voor | na |
+| --- | --- | --- |
+| start | **60** | **3** |
+| privacy | 15 | 1 |
+| voorwaarden | 15 | 2 |
+| disclaimer | 13 | 2 |
+| 404 | 6 | 1 |
+
+Wat overblijft is bewust: het label boven een sectie (eyebrow, 12 px hoofdletters) en de
+rekenregel onder een getal. Die horen klein — ze zijn geen lopende tekst.
+
+### Paginahoogte (px)
+
+| pagina | 1024 voor → na | 1280 voor → na |
+| --- | --- | --- |
+| start | 10.838 → 10.859 | 9.346 → 9.901 |
+| voorwaarden | 2.469 → 2.737 | 2.482 → 2.749 |
+
+De pagina's zijn iets **langer** geworden, en dat is de bedoeling: grotere letters en meer
+witruimte tussen regels kosten hoogte. Leesbaarheid gaat hier voor compactheid.
+
+### Wat ik heb gedaan, per bevinding
+
+| # | Wat | Waarom |
+| --- | --- | --- |
+| 1 | Eén typografieschaal; broodtekst 16 px, kaarten 15 px, niets eronder behalve labels | 60 stukken tekst onder 15 px lazen als kleine lettertjes — precies het tegendeel van wat een nuchter vakbedrijf uitstraalt |
+| 2 | De bewijsketen stapelt nu onder 1000 px in plaats van 680 px | Tussen 1000 en 1100 px brak hij af met een pijl aan het regeleinde die nergens heen wees |
+| 3 | Grids vanaf 1024 px: de vier stappen 2×2, de foto naast de tekst, het Fase 1-blok in drie kolommen | Op laptopbreedte stond een uitgerekte mobiele indeling met een lege rechterhelft |
+| 4 | Eén spacingschaal (4/8/12/16/24/32/48/64/96) overal toegepast | De sectiepadding wisselde per sectie; dat leest als onrust zonder dat je ziet waarom |
+| 5 | Eén leesbreedte van ±65 tekens voor alle lopende tekst | In "Wie zit erachter" was de eerste alinea smaller dan de rest |
+| 6 | `<title>` en meta description uitgeschreven | "HelderBeveiligd" alleen zegt een zoeker niets |
+| 7 | FAQ op volle breedte | Hij stond op driekwart zonder reden |
+| 8 | Roadmap compacter: drie kaarten naast elkaar in plaats van groot onder elkaar | De roadmap woog zwaarder dan het pilotaanbod, terwijl die dingen nog niet bestaan |
+| 9 | FAQPage- en Organization-structured data (JSON-LD, met de bestaande teksten letterlijk) | Zoekmachines konden de FAQ niet als FAQ lezen |
+| 10 | Eén hover- en focusregel voor knoppen, kaarten en FAQ-rijen; zichtbare focusring overal | Het gedrag verschilde per onderdeel; met het toetsenbord was niet altijd te zien waar je was |
+| 11 | Onderschriften en rekenregels naar 13 px met hoger contrast | Ze waren 11–12 px en te licht om te lezen |
+| 12 | Zachte overgang tussen secties met dezelfde achtergrond | Twee secties met dezelfde tint liepen in elkaar over |
+| 13 | `prefers-reduced-motion` dekt nu ook de inschuifanimaties en het scrollgedrag | De instelling werd maar half gerespecteerd |
+
+### Tekstvoorstellen — oud → nieuw
+
+Deze heb ik **niet** doorgevoerd; dat is aan jou.
+
+| Waar | Oud | Voorstel | Waarom |
+| --- | --- | --- | --- |
+| Hero, eyebrow | AI SECURITY & COMPLIANCE COCKPIT — BOLLENSTREEK MKB | AI-COMPLIANCECOCKPIT VOOR HET MKB IN DE BOLLENSTREEK | De enige Engelse zin op een site die verder nuchter Nederlands spreekt, en meteen de eerste die je leest |
+| Hero, knop | Bekijk het product in beeld | Bekijk de schermen | Korter, en "in beeld" staat al in de naam van de pagina |
+| Contact, kop | Praat met mij over een pilot | Doe mee aan de eerste pilot | "Praat met mij" vraagt een gesprek; dit vraagt een beslissing |
+| Contact, e-mail | levihekman21@gmail.com | een adres op helderbeveiligd.nl | Een gmail-adres bij een product dat over compliance gaat, is de eerste indruk bij "mail me" |
+| Roadmap, kop | Drie uitbreidingen die nog niet bestaan | Wat er nog niet is | Dezelfde boodschap, minder woorden |
+
+### Echte productbeelden — voorstel
+
+Er staan nu mini-schermafdrukken op de startpagina. Waar een groter, echt beeld het meeste
+zou opleveren:
+
+1. **Onder "Elke score is te herleiden naar een document"** staat al het beeld met de
+   toetsvragen en citaten. Dat is de sterkste van allemaal; laat die staan.
+2. **Bij "Wat er vandaag werkt", de kaart Maandrapport** — een uitsnede van een vastgelegd
+   rapport mét de SHA-256 in beeld. Dat maakt "het verandert niet meer" zichtbaar in plaats
+   van beweerd.
+3. **Bij het Fase 1-blok** — het overzichtsscherm met de score 35/100, groot. Nu staat daar
+   alleen tekst, terwijl dit het moment is waarop iemand wil zien wat hij krijgt.
+
+Alle drie bestaan al als opname in `img/product/`; er hoeft niets nieuws te worden gemaakt.
+
+---
+
 ## Buiten scope
 
 - **Testopstelling van het product.** Kwam ik tegen (de e2e-ronde struikelde over een te
