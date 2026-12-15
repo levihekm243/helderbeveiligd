@@ -580,6 +580,36 @@
                    border: 1px solid var(--line); box-shadow: 0 20px 44px -26px rgba(20,24,31,0.3); }
   .over-foto figcaption { margin-top: 10px; font-size: 13px; color: var(--slate); }
   @media (max-width: 900px) { .over-foto { max-width: 280px; } }
+  /* ---------------- Print ----------------
+     Op papier hoort alleen de inhoud. Navigatie, knoppen en de voetkolommen zijn
+     bedieningselementen: die kun je niet aanklikken op een vel papier. Dezelfde aanpak als
+     in pagina.css, zodat een uitdraai van de startpagina en van de voorwaarden op elkaar
+     lijken. */
+  @media print {
+    :root {
+      --paper: #fff; --surface: #fff; --surface-alt: #fff;
+      --ink: #000; --slate: #1a1a1a; --slate-soft: #444;
+      --line: #bbb; --line-strong: #999; --seal-ink: #000; --track: #ddd;
+    }
+    body { background: #fff; color: #000; font-size: 10.5pt; }
+    header.site { position: static; border-bottom: 1px solid #bbb; backdrop-filter: none; }
+    nav.primary, .nav-cta, .menu-btn, #mobile-panel, .foot-row, #toast { display: none; }
+    .hero-actions, .rm-link, .sprongen { display: none; }
+    header.site .wrap { height: auto; padding: 10pt 0; }
+    section { padding: 14pt 0; }
+    .wrap { max-width: 100%; padding: 0; }
+    footer.site { background: #fff; border-top: 1px solid #bbb; padding: 10pt 0 0; }
+    .foot-note { margin: 0; padding: 0; border: 0; color: #444; }
+    /* Zonder dit blijft alles wat met javascript inschuift onzichtbaar op papier. */
+    .reveal { opacity: 1 !important; transform: none !important; }
+    /* Een beeld dat over twee bladzijden valt, is op papier niets waard. */
+    img { max-height: 11cm; width: auto; break-inside: avoid-page; }
+    .scherm-kader, .rm-card, .fw-card, .diff-card, .breed-kaart, .chain-card,
+    .faq-item, .band { break-inside: avoid-page; }
+    h1, h2, h3 { break-after: avoid-page; }
+    /* Een verwijzing zonder adres is op papier een dood woord. */
+    a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8.5pt; color: #444; word-break: break-all; }
+  }
 </style>
 <noscript>
   <style>

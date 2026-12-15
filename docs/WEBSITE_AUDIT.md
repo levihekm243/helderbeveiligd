@@ -119,6 +119,24 @@ herokader loopt nog wel.
 
 ---
 
+### 14. Startpagina en "het product in beeld" hadden geen printstijlen · S
+
+**Gevonden na de eerste eindmeting**, bij het aflopen van "licht, donker en print kloppen op
+alle pagina's". De drie juridische pagina's en de 404 printten netjes (die delen
+`pagina.css`), maar de twee hoofdpagina's hadden geen enkele printregel: de navigatie, de
+knoppen en de hele voet gingen mee naar papier, op een grijze achtergrond, met een
+basisgrootte van 16 px.
+
+**Opgelost.** Beide pagina's hebben nu hetzelfde printblok als `pagina.css`: wit papier,
+zwarte tekst, 10,5 pt, bedieningselementen verborgen, koppen blijven bij hun tekst, en
+afbeeldingen hoogstens 11 cm hoog zodat een scherm niet over twee bladzijden valt. Externe
+links krijgen hun adres achter de tekst — een verwijzing zonder adres is op papier een dood
+woord.
+
+**Eén valkuil onderweg:** het printblok belandde eerst in het `<noscript>`-blok onderaan de
+stijl (ik voegde het vóór de láátste `</style>` in). Daar geldt het alleen als javascript
+uitstaat, dus in de meting veranderde er niets. Gemeten, niet aangenomen — anders was dit
+ongemerkt doorgegaan.
 ---
 
 ## Resultaat
@@ -175,6 +193,7 @@ witruimte tussen regels kosten hoogte. Leesbaarheid gaat hier voor compactheid.
 | 11 | Onderschriften en rekenregels naar 13 px met hoger contrast | Ze waren 11–12 px en te licht om te lezen |
 | 12 | Zachte overgang tussen secties met dezelfde achtergrond | Twee secties met dezelfde tint liepen in elkaar over |
 | 13 | `prefers-reduced-motion` dekt nu ook de inschuifanimaties en het scrollgedrag | De instelling werd maar half gerespecteerd |
+| 14 | Printstijlen voor de startpagina en "het product in beeld" | Die twee printten de navigatie, de knoppen en de voet mee op een grijze achtergrond |
 
 ### Tekstvoorstellen — oud → nieuw
 

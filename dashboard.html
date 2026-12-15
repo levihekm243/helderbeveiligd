@@ -175,6 +175,31 @@ footer.site { border-top: 1px solid var(--line); background: var(--surface-alt);
 .foot-kolom a:hover { color: var(--ink); }
 .foot-kolom a[aria-current="page"] { color: var(--ink); font-weight: 600; }
 .foot-note { font-size: 12px; color: var(--slate-soft); margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--line); }
+/* ---------------- Print ----------------
+   Deze pagina bestaat uit schermafdrukken; die blijven staan, maar begrensd op hoogte zodat
+   elk scherm op één bladzijde past. De balk, de knoppen, de sprongenlijst en de voetkolommen
+   gaan eruit: dat zijn bedieningselementen. */
+@media print {
+  :root {
+    --paper: #fff; --surface: #fff; --surface-alt: #fff;
+    --ink: #000; --slate: #1a1a1a; --slate-soft: #444;
+    --line: #bbb; --line-strong: #999; --seal-ink: #000;
+  }
+  body { background: #fff; color: #000; font-size: 10.5pt; }
+  header.site { position: static; border-bottom: 1px solid #bbb; backdrop-filter: none; }
+  nav.primary, .kop-acties, .menu-btn, #mobile-panel, .foot-row, .sprongen, .acties { display: none; }
+  header.site .wrap { padding: 10pt 0; }
+  .wrap { max-width: 100%; padding: 0; }
+  .intro { padding: 14pt 0 10pt; }
+  .tour { gap: 18pt; }
+  .venster { max-height: 11cm; overflow: hidden; }
+  .venster img { max-height: 11cm; width: auto; }
+  figure, .scherm, .merk-balk, .slot li { break-inside: avoid-page; }
+  h1, h2, figure h2 { break-after: avoid-page; }
+  footer.site { background: #fff; border-top: 1px solid #bbb; padding: 10pt 0 0; }
+  .foot-note { margin: 0; padding: 0; border: 0; color: #444; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8.5pt; color: #444; word-break: break-all; }
+}
 </style>
 </head>
 <body>
