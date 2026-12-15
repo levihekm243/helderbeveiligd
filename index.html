@@ -434,6 +434,23 @@
           border: 1px solid var(--line-strong); color: var(--slate); background: var(--surface-alt); }
   .pill-medium { color: var(--seal-ink); border-color: var(--seal-soft-border); background: var(--seal-soft); }
   .pill-good { color: var(--good); border-color: color-mix(in srgb, var(--good) 35%, #fff); background: color-mix(in srgb, var(--good) 8%, #fff); }
+  /* Het blok was tekst plus drie getallen met een lege rechterhelft. Het scherm dat een
+     deelnemer krijgt, hoort hier te staan: dit is de plek waar iemand besluit mee te doen. */
+  @media (min-width: 1024px) {
+    /* Tekst en cijfers links onder elkaar, het scherm rechts over beide regels. Met drie
+       kolommen naast elkaar brak de kop in drieën en stonden de cijfers geklemd. */
+    .band { grid-template-columns: 1.15fr 0.85fr; grid-template-rows: auto auto;
+            column-gap: 48px; row-gap: 28px; align-items: center; }
+    .band-tekst { grid-column: 1; grid-row: 1; }
+    .band-stats { grid-column: 1; grid-row: 2; }
+    .band-beeld { grid-column: 2; grid-row: 1 / span 2; }
+  }
+  .band-beeld { margin: 0; }
+  .band-beeld img { display: block; width: 100%; height: auto; border-radius: 12px;
+                    border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 18px 40px -22px rgba(0,0,0,0.6); }
+  .band-beeld figcaption { margin-top: 10px; font-size: 12.5px; color: var(--navy-dim); }
+  @media (max-width: 1023px) { .band-beeld { max-width: 420px; } }
+
   .band-stats div b { display: block; font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; color: #fff; }
   .band-stats div span { font-size: var(--tekst-klein); color: var(--navy-ink); }
 
@@ -826,9 +843,9 @@
 
         <article class="rm-card">
           <a class="rm-beeld" href="dashboard.html#rapporten">
-            <img src="img/product/rapporten-mini.webp"
-                 srcset="img/product/rapporten-mini.webp 1x, img/product/rapporten-mini@2x.webp 2x"
-                 width="720" height="480" loading="lazy" decoding="async" alt="Het rapportenscherm met vastgelegde rapporten en hun hashwaarde.">
+            <img src="img/product/rapport-hash.webp"
+                 srcset="img/product/rapport-hash.webp 1x, img/product/rapport-hash@2x.webp 2x"
+                 width="720" height="480" loading="lazy" decoding="async" alt="Twee vastgelegde rapporten in het product, elk met de datum, wie het vastlegde, de score en de sha256 van de inhoud.">
           </a>
           <h3>Maandrapport voor de directie</h3>
           <p>Eén pagina: de score met zijn opbouw, het verschil met vorige maand, de stand per norm, de drie acties die het meeste opleveren en wat er verlopen is.</p>
@@ -1029,7 +1046,7 @@
   <section>
     <div class="wrap reveal">
       <div class="band">
-        <div>
+        <div class="band-tekst">
           <h2>Fase 1: eerst bewijzen, dan opschalen.</h2>
           <p>Er loopt nog geen pilot: ik zoek de eerste deelnemers, en het liefst via accountantskantoren en IT-dienstverleners in de Bollenstreek. Geen landelijke uitrol, maar een paar bedrijven écht goed geholpen.</p>
         </div>
@@ -1038,6 +1055,13 @@
           <div><b>5</b><span>gemeenten in scope</span></div>
           <div><b>10–150</b><span>fte doelgroep</span></div>
         </div>
+        <figure class="band-beeld">
+          <img src="img/product/hero-overzicht.webp"
+               srcset="img/product/hero-overzicht.webp 1x, img/product/hero-overzicht@2x.webp 2x"
+               width="700" height="350" loading="lazy" decoding="async"
+               alt="Het overzichtsscherm van de demo-organisatie: beveiligingsscore 35 van 100 met de opbouw eronder.">
+          <figcaption>Wat een deelnemer ziet &mdash; cijfers van de demo-organisatie</figcaption>
+        </figure>
       </div>
     </div>
   </section>
