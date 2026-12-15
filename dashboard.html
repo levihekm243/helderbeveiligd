@@ -75,7 +75,9 @@ header.site {
   background: color-mix(in srgb, var(--paper) 86%, transparent);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
-.head-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 0; }
+/* padding-block, niet padding: de korte notatie zette de zijmarge van .wrap op nul,
+   waardoor alles onder 1120 px tegen de schermrand plakte. */
+.head-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 14px; }
 /* Dezelfde balk als op de startpagina: vijf links en één knop, menu onder 1000 px. Een
    bezoeker die hierheen klikt, hoort niet ineens een andere kop te zien. */
 nav.primary { display: flex; align-items: center; gap: 22px; }
@@ -120,7 +122,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--seal); outline-
   color: var(--seal-ink); margin: 0 0 14px;
 }
 
-.intro { padding: 56px 0 32px; }
+.intro { padding-block: 56px 32px; }
 .intro h1 { font-size: clamp(30px, 4.6vw, 44px); line-height: 1.12; }
 .intro .lede { max-width: 66ch; color: var(--slate); font-size: 17.5px; margin: 16px 0 0; }
 .merk-balk {
@@ -138,7 +140,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--seal); outline-
 .sprongen a:hover { border-color: var(--seal); color: var(--ink); background: var(--seal-soft); }
 figure[id] { scroll-margin-top: 84px; }
 
-.tour { display: grid; gap: 40px; padding: 20px 0 10px; }
+.tour { display: grid; gap: 40px; padding-block: 20px 10px; }
 figure { margin: 0; }
 figure h2 { font-size: 23px; }
 figure .uitleg { color: var(--slate); margin: 8px 0 14px; max-width: 70ch; font-size: 15.5px; }
@@ -158,7 +160,9 @@ figure .uitleg { color: var(--slate); margin: 8px 0 14px; max-width: 70ch; font-
 figcaption { font-size: 14px; color: var(--slate); margin-top: 10px; max-width: 70ch; }
 figcaption b { color: var(--ink); }
 
-.slot { margin: 56px 0 0; padding: 28px 0 70px; border-top: 1px solid var(--line); }
+/* margin-block-start, niet de korte notatie: `margin: 56px 0 0` zette ook de
+   `margin: 0 auto` van .wrap terug, waardoor deze sectie niet meer gecentreerd stond. */
+.slot { margin-block-start: 56px; padding-block: 28px 70px; border-top: 1px solid var(--line); }
 .slot h2 { font-size: 24px; }
 .slot ul { margin: 14px 0 0; padding-left: 20px; color: var(--slate); max-width: 70ch; }
 .slot li { margin: 7px 0; }

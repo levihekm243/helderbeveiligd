@@ -62,7 +62,7 @@
       "name": "Waar staat mijn data, en wie heeft er toegang toe?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Op dit moment verwerkt HelderBeveiligd nog geen klantdocumenten. Wat je hier ziet is een conceptprototype met voorbeelddata; er is nog geen productieomgeving waar je iets naartoe uploadt. Dat is bewust: ik wil eerst met de eerste pilotdeelnemers vaststellen welke waarborgen nodig zijn, en die daarna vastleggen in plaats van ze te beloven. De uitgangspunten voor die productieomgeving: verwerking en opslag binnen de EU, versleuteld, toegang alleen voor jou en de mensen die je zelf toevoegt, en je documenten worden niet gebruikt om AI-modellen te trainen. Zodra de leverancierskeuze vastligt, staat precies hier wie wat verwerkt en waar — met naam. Hoe het contactformulier nu werkt, staat in het privacybeleid."
+        "text": "Op dit moment verwerkt HelderBeveiligd nog geen klantdocumenten. Wat je hier ziet is een conceptprototype met voorbeelddata; er is nog geen productieomgeving waar je iets naartoe uploadt. Dat is bewust: ik wil eerst met de eerste pilotdeelnemers vaststellen welke waarborgen nodig zijn, en die daarna vastleggen in plaats van ze te beloven. De uitgangspunten voor die productieomgeving: verwerking en opslag binnen de EU, versleuteld, toegang alleen voor jou en de mensen die je zelf toevoegt, en je documenten worden niet gebruikt om AI-modellen te trainen. Zodra de leverancierskeuze vastligt, staat precies hier wie wat verwerkt en waar — met naam. Er staat bewust geen contactformulier op deze site; wat er met je mail gebeurt, staat in het privacybeleid."
       }
     },
     {
@@ -182,15 +182,6 @@
   a { color: inherit; }
   img, svg { display: block; max-width: 100%; }
 
-  /* Alleen tekenen wat in beeld komt of bijna in beeld is.
-     Deze pagina is lang; zonder dit rekent de browser bij het laden de opmaak van alle
-     secties door. Gemeten met Lighthouse (desktop, mediaan van drie rondes): de tijd dat
-     de hoofddraad bezet is zakt van 0,50 naar 0,38 s en de Speed Index van 2,2 naar 1,7 s.
-     `contain-intrinsic-size: auto 900px` geeft een schatting van de hoogte tot een sectie
-     één keer is getekend; daarna onthoudt de browser de echte hoogte. Dat de sprongen uit
-     het menu daardoor niet verschuiven, is nagemeten: elke #verwijzing komt op dezelfde
-     84 px uit als zonder deze regel. Browsers die dit niet kennen, negeren het. */
-  main > section:not(.hero) { content-visibility: auto; contain-intrinsic-size: auto 900px; }
   ::selection { background: var(--seal-soft); color: var(--ink); }
   button, input, textarea, select { font-family: inherit; font-size: inherit; color: inherit; }
   button { cursor: pointer; }
@@ -295,6 +286,8 @@
                  background: var(--surface-alt); border-bottom: 1px solid var(--line); }
   .scherm-balk span { width: 9px; height: 9px; border-radius: 99px; background: var(--line-strong); }
   .scherm-kader img { display: block; width: 100%; height: auto; }
+  .scherm-link { display: block; text-decoration: none; }
+  .scherm-link:hover img { opacity: 0.94; }
   .scherm-kader figcaption { font-size: var(--tekst-klein); color: var(--slate); padding: 10px 14px;
                              border-top: 1px solid var(--line); background: var(--surface); }
   @media (prefers-reduced-motion: no-preference) {
@@ -355,9 +348,12 @@
      onder elkaar — nooit half. */
   .chain-row { display: grid; grid-template-columns: repeat(7, auto); justify-content: start;
                align-items: center; gap: 10px; margin-bottom: 22px; }
-  .chain-node { background: var(--surface-alt); border: 1px solid var(--line); border-radius: 9px; padding: 10px 14px; }
+  /* "Informatiebeveiligingsbeleid.docx" in monospace breekt nergens af en stak op 360 px
+     8 px buiten het scherm. Die overloop was er al; content-visibility hield hem uit beeld
+     van de controle, want die sectie werd dan niet getekend. */
+  .chain-node { background: var(--surface-alt); border: 1px solid var(--line); border-radius: 9px; padding: 10px 14px; min-width: 0; }
   .chain-node .k { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--slate-soft); display: block; margin-bottom: 3px; }
-  .chain-node .v { font-size: var(--tekst-kaart); font-weight: 600; }
+  .chain-node .v { font-size: var(--tekst-kaart); font-weight: 600; overflow-wrap: anywhere; }
   .chain-node.mono .v { font-family: 'IBM Plex Mono', monospace; }
   .chain-arrow { color: var(--slate-soft); flex-shrink: 0; }
   /* Op een telefoon paste de rij niet: de pijltjes belandden los op een eigen regel en de
@@ -411,7 +407,9 @@
                              margin-top: 11px; background: var(--seal); border-radius: 2px; }
 
   /* ---------------- Onderscheid ---------------- */
-  .diff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  /* Vast 2×2 in plaats van auto-fit: met auto-fit viel de vierde kaart op sommige
+     breedtes alleen op een tweede rij, en dat oogt alsof er iets mist. */
+  .diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   @media (max-width: 980px) { .diff-grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 560px) { .diff-grid { grid-template-columns: 1fr; } }
   .diff-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
@@ -645,13 +643,13 @@
 
 <header class="site">
   <div class="wrap nav-row">
-    <div class="brand">
+    <a class="brand" href="index.html" aria-label="HelderBeveiligd, naar boven">
       <picture>
         <source srcset="img/logo-wit.webp 1x, img/logo-wit@2x.webp 2x" media="(prefers-color-scheme: dark)">
         <img class="logo" src="img/logo.webp" srcset="img/logo.webp 1x, img/logo@2x.webp 2x"
              width="125" height="26" alt="HelderBeveiligd">
       </picture>
-    </div>
+    </a>
     <nav class="primary">
       <a class="navlink" href="#hoe-het-werkt">Hoe het werkt</a>
       <a class="navlink" href="#nu-werkt">Wat er werkt</a>
@@ -688,7 +686,7 @@
         <p class="lede">HelderBeveiligd leest je beleid, koppelt elke uitspraak aan ISO 27001, NIS2, de AVG en de Cyberbeveiligingswet, en maakt daar de documenten en rapporten van die je auditor, verzekeraar en toezichthouder willen zien — met het citaat erbij, zodat je het kunt nakijken.</p>
         <div class="hero-actions">
           <a class="btn btn-primary btn-lg" href="#contact">Pilot aanvragen</a>
-          <a class="btn btn-ghost btn-lg" href="dashboard.html" target="_blank" rel="noopener">
+          <a class="btn btn-ghost btn-lg" href="dashboard.html">
             Bekijk het product in beeld
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
           </a>
@@ -696,12 +694,14 @@
       </div>
       <div class="hero-visual">
         <figure class="scherm-kader">
+          <a href="dashboard.html" class="scherm-link" aria-label="Bekijk alle schermen van het product">
           <div class="scherm-balk" aria-hidden="true"><span></span><span></span><span></span></div>
           <img src="img/product/hero-overzicht.webp"
                srcset="img/product/hero-overzicht.webp 700w, img/product/hero-overzicht-800.webp 800w, img/product/hero-overzicht@2x.webp 1400w"
                sizes="(max-width: 900px) calc(100vw - 2 * clamp(20px, 5vw, 48px)), 46vw"
                width="700" height="350" fetchpriority="high" decoding="async"
                alt="Het overzichtsscherm van HelderBeveiligd: beveiligingsscore 35 van 100 met de opbouw eronder, en de eerstvolgende actie.">
+          </a>
           <figcaption>Demo-organisatie, cijfers berekend door het product</figcaption>
         </figure>
       </div>
@@ -1115,7 +1115,7 @@
           <summary>Waar staat mijn data, en wie heeft er toegang toe?
             <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
           </summary>
-          <p class="faq-a"><strong>Op dit moment verwerkt HelderBeveiligd nog geen klantdocumenten.</strong> Wat je hier ziet is een conceptprototype met voorbeelddata; er is nog geen productieomgeving waar je iets naartoe uploadt. Dat is bewust: ik wil eerst met de eerste pilotdeelnemers vaststellen welke waarborgen nodig zijn, en die daarna vastleggen in plaats van ze te beloven.<br><br>De uitgangspunten voor die productieomgeving: verwerking en opslag binnen de EU, versleuteld, toegang alleen voor jou en de mensen die je zelf toevoegt, en je documenten worden niet gebruikt om AI-modellen te trainen. Zodra de leverancierskeuze vastligt, staat precies hier wie wat verwerkt en waar — met naam. Hoe het contactformulier nu werkt, staat in het <a href="privacy.html" style="color:var(--seal-ink);">privacybeleid</a>.</p>
+          <p class="faq-a"><strong>Op dit moment verwerkt HelderBeveiligd nog geen klantdocumenten.</strong> Wat je hier ziet is een conceptprototype met voorbeelddata; er is nog geen productieomgeving waar je iets naartoe uploadt. Dat is bewust: ik wil eerst met de eerste pilotdeelnemers vaststellen welke waarborgen nodig zijn, en die daarna vastleggen in plaats van ze te beloven.<br><br>De uitgangspunten voor die productieomgeving: verwerking en opslag binnen de EU, versleuteld, toegang alleen voor jou en de mensen die je zelf toevoegt, en je documenten worden niet gebruikt om AI-modellen te trainen. Zodra de leverancierskeuze vastligt, staat precies hier wie wat verwerkt en waar — met naam. Er staat bewust geen contactformulier op deze site; wat er met je mail gebeurt, staat in het <a href="privacy.html" style="color:var(--seal-ink);">privacybeleid</a>.</p>
         </details>
         <details class="faq-item">
           <summary>Wat kost HelderBeveiligd na de pilot?
